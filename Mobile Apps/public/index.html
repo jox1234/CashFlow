@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Cashflow &amp; Invest FX</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Utility Bar (Ultra-Clean) -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="dot-live" id="netDot" title="Status"></span>
+        <strong>Cashflow</strong>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn notif-btn" id="btnNotif" title="Notifikasi Tenang" aria-label="Notifikasi">🔔<span id="notifDot" class="notif-dot hidden"></span></button>
+        <button class="icon-btn" id="btnBlur" title="Sembunyikan Angka" aria-label="Privacy Blur">👁</button>
+        <button class="icon-btn" id="btnMenu" title="Menu &amp; Wi-Fi QR" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Calm Interactive Notification Tray (Non-Intrusive) -->
+    <div id="notifTray" class="notif-tray hidden" role="region" aria-label="Notifikasi Tenang"></div>
+
+    <!-- Quick Tools Drawer (Hidden by default) -->
+    <div id="quickMenu" class="quick-menu hidden">
+      <button class="mini-chip" id="btnQrConnect" type="button">📱 HP QR</button>
+      <button class="mini-chip" id="btnAudio" type="button">🔊 Suara</button>
+      <button class="mini-chip" id="btnLang" type="button">ID</button>
+      <button class="mini-chip" id="btnTheme" type="button">◐ Tema</button>
+      <span class="pill-mini" id="netBadge">16,800</span>
+    </div>
+
+    <!-- Main Scroll Area -->
+    <main class="main-scroll" id="mainScroll">
+      <!-- TAB 1: HOME (CASHFLOW) -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="card hero-card" id="homeSummaryCard"></div>
+        <div id="ccReminderBanner"></div>
+
+        <!-- Ultra-Clean Entry Card -->
+        <div class="card entry-card">
+          <div class="seg-row" id="entryTypeRow">
+            <button class="seg-btn active spend" data-type="OUTFLOW">Keluar</button>
+            <button class="seg-btn inflow" data-type="INFLOW">Masuk</button>
+            <button class="seg-btn invest" data-type="INVEST">Invest</button>
+          </div>
+
+          <div class="input-row">
+            <input id="nominalInput" type="text" inputmode="decimal" autocomplete="off"
+                   placeholder="45 → Rp 45.000" aria-label="Nominal">
+            <button id="btnSaveEntry" class="save-btn" type="button" disabled>Simpan</button>
+          </div>
+          <div class="preview-line" id="nominalPreview">
+            <span class="muted">Ketik angka lalu Simpan</span>
+          </div>
+
+          <div class="quick-amt-row" id="quickAmtRow">
+            <button type="button" class="amt-chip" data-quick-amt="25">+25rb</button>
+            <button type="button" class="amt-chip" data-quick-amt="50">+50rb</button>
+            <button type="button" class="amt-chip" data-quick-amt="100">+100rb</button>
+            <button type="button" class="amt-chip" data-quick-amt="250">+250rb</button>
+          </div>
+
+          <div class="preset-row" id="presetRow"></div>
+
+          <div class="more-bar">
+            <button id="btnCurrencyMode" class="link-pill" type="button">IDR x1k</button>
+            <button id="btnToggleMore" class="link-pill" type="button">▾ Bayar / CC / Promo</button>
+          </div>
+
+          <div id="moreOptionsBox" class="more-box hidden">
+            <div class="pay-row" id="payMethodRow">
+              <label class="chip-radio"><input type="radio" name="payMethod" value="CASH" checked><span>Tunai</span></label>
+              <label class="chip-radio"><input type="radio" name="payMethod" value="CREDIT_CARD"><span>CC</span></label>
+              <label class="chip-radio"><input type="radio" name="payMethod" value="EWALLET"><span>E-Wallet</span></label>
+              <label class="chip-radio"><input type="radio" name="payMethod" value="DEBIT"><span>Bank</span></label>
+            </div>
+            <div class="cicilan-row hidden" id="cicilanRow">
+              <span class="muted small">Cicilan:</span>
+              <button class="mini-chip active" data-cicilan="1" type="button">Full</button>
+              <button class="mini-chip" data-cicilan="3" type="button">3x</button>
+              <button class="mini-chip" data-cicilan="6" type="button">6x</button>
+              <button class="mini-chip" data-cicilan="12" type="button">12x</button>
+            </div>
+            <div class="pay-row">
+              <input id="promoSaveInput" class="mini-input" style="flex:1" type="text" inputmode="decimal" placeholder="Cashback / Diskon (opsional)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Cashflow Chart (Keluar / Masuk / Invest) -->
+        <div class="card" id="homeChartCard"></div>
+
+        <!-- Recent Transactions + Search + Filter + Group by Date + Multi-Select Delete -->
+        <div class="section-head">
+          <span id="txListTitle">TERBARU</span>
+          <div style="display:flex;gap:4px;align-items:center">
+            <button type="button" class="link-pill" id="btnToggleSearch" title="Cari Catatan">🔍</button>
+            <button type="button" class="link-pill" id="btnTxGroupDate">📅 Per Tanggal</button>
+            <button type="button" class="link-pill" id="btnMultiSelect">☑ Pilih</button>
+          </div>
+        </div>
+        <div id="txSearchWrap" class="hidden" style="margin-bottom:8px">
+          <input id="txSearchInput" class="search-input" type="search" placeholder="Cari catatan (cth: kopi, bensin, gaji)...">
+        </div>
+        <div class="chip-scroll" id="txFilterRow" style="margin-bottom:8px">
+          <button type="button" class="mini-chip active" data-tx-filter="ALL">Semua</button>
+          <button type="button" class="mini-chip" data-tx-filter="OUTFLOW">Keluar</button>
+          <button type="button" class="mini-chip" data-tx-filter="INFLOW">Masuk</button>
+          <button type="button" class="mini-chip" data-tx-filter="INVEST">Invest</button>
+          <button type="button" class="mini-chip" data-tx-filter="CC">CC</button>
+        </div>
+        <div id="multiActionBar" class="multi-bar hidden">
+          <button type="button" class="btn-ghost-sm" id="btnSelectAllTx">Pilih Semua</button>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn-danger-sm" id="btnDeleteSelectedTx" disabled>Hapus (0)</button>
+            <button type="button" class="btn-ghost-sm" id="btnCancelMulti">Batal</button>
+          </div>
+        </div>
+        <div id="txList" class="list-stack"></div>
+      </section>
+
+      <!-- TAB 2: INVEST (FX P/L, GOLD, BANK p.a., P/E, PROMO RADAR) -->
+      <section id="tab-invest" class="tab-panel">
+        <div class="card hero-card" id="investSummaryCard"></div>
+
+        <div class="toolbar-row">
+          <div class="chip-scroll" id="assetFilterRow">
+            <button class="mini-chip active" data-filter="ALL">Semua</button>
+            <button class="mini-chip" data-filter="GOLD">Emas</button>
+            <button class="mini-chip" data-filter="BANK">Bank/SBN</button>
+            <button class="mini-chip" data-filter="STOCK">Saham</button>
+            <button class="mini-chip" data-filter="CRYPTO">Kripto</button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="mini-chip" id="btnGroupBy">Per Aset</button>
+            <button class="btn-accent-sm" id="btnToggleAddAsset">+ Tambah Aset</button>
+          </div>
+        </div>
+
+        <!-- Inline Add Asset Form -->
+        <div class="card hidden" id="addAssetCard"></div>
+
+        <div id="assetList" class="list-stack"></div>
+
+        <!-- Promo Radar (Collapsible so user's own assets stay spotless) -->
+        <div class="card">
+          <button type="button" class="collapse-head" id="btnTogglePromos">
+            <span>🎁 Promo Pilihan (Aman LPS / OJK)</span>
+            <span class="muted small" id="promoChevron">Lihat ▾</span>
+          </button>
+          <div id="promoRadarList" class="list-stack hidden" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MACRO & ADVICE -->
+      <section id="tab-macro" class="tab-panel">
+        <div class="card hero-card" id="macroScoreCard"></div>
+        <div class="card" id="spendingReviewCard"></div>
+        <div class="card" id="sahamScreenerCard"></div>
+        <div class="card" id="actionAdviceCard"></div>
+        <div class="card" id="settingsCard"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Thumb-Zone Navigation (3 Tabs Max) -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-ico">💳</span><span class="nav-lbl" data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-btn" data-tab="invest">
+        <span class="nav-ico">📈</span><span class="nav-lbl" data-i18n="navInvest">Invest FX</span>
+      </button>
+      <button class="nav-btn" data-tab="macro">
+        <span class="nav-ico">🌐</span><span class="nav-lbl" data-i18n="navMacro">Macro</span>
+      </button>
+    </nav>
+
+    <!-- 3-Second Undo Toast -->
+    <div id="undoToast" class="toast hidden" role="status" aria-live="polite">
+      <span id="toastMsg"></span>
+      <button id="btnUndo" class="undo-btn" type="button">UNDO</button>
+    </div>
+
+    <!-- Delete Confirmation Modal (Prevents Accidental Tap on X) -->
+    <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Konfirmasi Hapus">
+      <div class="modal-card">
+        <strong id="confirmTitle">Konfirmasi Hapus</strong>
+        <div id="confirmBody" class="muted small mt8"></div>
+        <div class="flex-between mt8" style="padding-top:8px">
+          <button id="btnConfirmCancel" class="btn-ghost-sm" type="button" style="flex:1">Batal</button>
+          <button id="btnConfirmOk" class="btn-danger-sm" type="button" style="flex:1">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto Mobile Wi-Fi QR & Connection Modal -->
+    <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mobile Wi-Fi Connect">
+      <div class="modal-card">
+        <div class="flex-between">
+          <strong>📱 Auto Mobile Wi-Fi Connect</strong>
+          <button id="btnCloseQr" class="icon-btn" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="muted small mt6">Scan with iPhone / Android camera (same Wi-Fi) → tap "Add to Home Screen".</div>
+        <div id="qrBox" class="qr-box mt8"></div>
+        <div id="qrUrlText" class="qr-url mt6"></div>
+        <div id="wifiDiagBox" class="kpi-box mt8 small"></div>
+        <div class="flex-between mt8">
+          <button id="btnCopyUrl" class="btn-ghost-sm" type="button">Copy URL</button>
+          <button id="btnTestWifi" class="btn-accent-sm" type="button">Re-Test Wi-Fi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>

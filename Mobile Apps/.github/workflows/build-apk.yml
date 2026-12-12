@@ -1,0 +1,27 @@
+name: Build Cashflow FX APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node build_standalone.js
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - working-directory: android-apk
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cashflow-FX-APK
+          path: android-apk/app/build/outputs/apk/debug/app-debug.apk

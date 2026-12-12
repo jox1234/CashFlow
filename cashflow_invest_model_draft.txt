@@ -1,0 +1,1230 @@
+================================================================================
+PERSONAL FINANCE, AUTO-CALCULATION, INVESTMENT FX & MACRO ASSISTANT
+DRAFT SYSTEM MODEL (v1.7 - ZERO-CONFIG RUN & CLICK, ZERO-LAG MOBILE, CALM NOTIFICATIONS, PROMO RADAR, GOLD, P.A. & P/E)
+================================================================================
+Target Platforms : iOS, Android, Apple CarPlay, Android Auto
+Core Philosophy  : Super Light, Ultra-Low Memory, Instant Launch, Very User-Friendly,
+                   To-The-Point Info, Real-Time Updates, 1-2 Tap Click-Edit-Delete,
+                   Auto-Scale Input (45 -> 45,000), Offline-First, Real USD/IDR P&L,
+                   STRICT ZERO-CONFLICT DESIGN BETWEEN ALL FEATURES
+================================================================================
+
+
+1. PRODUCT VISION, CORE GOALS & NON-CONFLICT LAW
+--------------------------------------------------------------------------------
+1.1 Core Goals
+Build an ultra-lightweight, blazing-fast personal finance & investment companion
+app that tracks:
+  - All cash inflows (Gaji / Salary, bonus, side income, dividends, refunds)
+  - All cash outflows (Daily needs, bills, credit card spend, investments)
+  - Real-time Investment Portfolio Profit/Loss (UNTUNG vs RUGI) adjusted for
+    IDR-to-USD exchange rate depreciation ("dropdown Rupiah ke Dollar")
+  - Automated monthly Credit Card payment reminders BEFORE the 5th of every month
+  - Smart recommendations for ideal spending (Week / Month / Year) & Global Macro fit
+  - Low-risk / high-return probability Stock (Saham) screener & Macro-economic analysis
+
+1.2 CORE LAW: ZERO FEATURE CONFLICTS (FEATURE HARMONY MATRIX)
+Every feature in this system MUST follow a Single Source of Truth and strict
+boundary rules so NO two features ever contradict, double-count, or break each other:
+
+  Rule #1 - Credit Card Spend vs. CC Payment (Zero Double-Counting)
+    * Weekly/Monthly/Yearly spending ONLY counts actual OUTFLOW transactions
+      (Cash, Debit, E-Wallet, Credit Card) on spend/cicilan date.
+    * Paying the Credit Card bill before Date 5 (`CC_PAY`) is strictly an internal
+      liability settlement (reduces Liquid Cash & clears `CC_Bill_Pending`), NEVER
+      counted again as a new expense.
+
+  Rule #2 - Investments vs. Consumption Spending (Zero False Overspend Alerts)
+    * `INVEST` is a wealth transfer (Liquid Cash -> Portfolio Asset), NOT consumption
+      spending (`Pengeluaran`).
+    * Buying stocks/USD/gold NEVER triggers "Overspending" in Weekly/Monthly/Yearly
+      spending reviews or Global Macro lifestyle checks; it only raises your
+      Invest Rate and Portfolio valuation.
+
+  Rule #3 - Pure Derived State for Click-Edit-Delete (Zero Stale Totals)
+    * Safe Daily Spend, CC_Bill_Pending, Week/Month/Year totals, Portfolio IDR/USD
+      P/L, and Macro Fit are ALWAYS recomputed reactively from raw ledger tables.
+    * Editing, deleting, or pressing 3-sec `[UNDO]` on ANY row instantly keeps
+      every tab, chart, reminder, and recommendation 100% synchronized.
+
+  Rule #4 - Nominal-Required & Optional-Preset Harmony (Mobile + Car Mode)
+    * Mobile: Presets/labels are 100% optional (can stay empty); nominal > 0 is
+      ALWAYS mandatory before saving.
+    * CarPlay / Android Auto: Voice logging requires spoken nominal ("log 50 ribu
+      bensin"); optional Car tap buttons exist ONLY if the user explicitly created
+      personal shortcuts—otherwise Car Mode defaults to Voice + Audio Briefing.
+
+  Rule #5 - Deterministic Input Priority (Auto-Scale IDR vs. USD vs. Edit)
+    * Explicit symbol (`$45`, `45k`, `1.5jt`) > Active Toggle (`IDR x1k` / `USD $`
+      / `IDR Exact`), always showing live dual preview (`=> Rp 45,000 = $2.68`)
+      before `[SAVE]`.
+    * Inline Edit ALWAYS opens in the transaction's original currency so editing
+      a Rp 45,000 row never accidentally turns it into $45.
+
+  Rule #6 - Real-Time Updates vs. Offline Speed (< 300ms) & Tiny Memory Footprint
+    * Local calculations (Add/Edit/Delete, Safe Daily, CC Reserve, P/L) update in
+      REAL TIME (< 16 ms / 1 frame) 100% locally with ZERO network dependency.
+    * Live USD/IDR & owned-asset prices update in REAL TIME ONLY while the app is
+      open in foreground via a tiny (< 20 KB) symbol-filtered delta stream/poll
+      (15-60s) and pause IMMEDIATELY when backgrounded (0% idle RAM/battery drain).
+    * Slow macro feeds (BI/Fed Rate, CPI, Saham Screener) cache 1-2x/day (< 50 KB).
+      Network outages NEVER freeze, slow down, or bloat the app.
+
+  Rule #7 - Global Macro Recommendations vs. User Custom Budget
+    * Global Macro analysis NEVER silently overwrites the user's active budget or
+      Safe Daily Spend. It displays its recommended Macro-Safe target side-by-side
+      with a reversible 1-tap `[Apply Macro-Safe Budget]` button.
+
+  Rule #8 - Custom Payday Cycle (Tanggal Gajian) vs. Credit Card Date-5 Clock
+    * Budget Clock resets on `payday_date` (e.g., 25th -> 24th).
+    * Credit Card Clock runs independently on each card's `cutoff_day` &
+      `reminder_before_day` (Date 5). Payday reset NEVER wipes unpaid CC bills.
+
+  Rule #9 - Financial Safety Priority Hierarchy (CC & Cash First, Saham Second)
+    * Priority 1: Cover Unpaid Credit Card Bill before Date 5.
+    * Priority 2: Maintain Liquid Emergency Buffer.
+    * Priority 3: Invest ONLY Free Surplus into High-Probability Saham / USD assets.
+    * If Free Liquid Cash <= 0, the Saham Screener remains viewable as a watchlist,
+      while Action Advice pauses buy suggestions until CC & buffer are covered.
+
+  Rule #10 - Privacy Blur vs. CarPlay / Android Auto Audio Briefing
+    * When 1-tap Privacy Blur is active (e.g., passengers in car), audio briefings
+      automatically switch to status/percentage mode ("On track; CC due in 3 days")
+      and suppress exact Rp / $ amounts.
+
+
+2. ULTRA-FAST UX & SPEED ARCHITECTURE ("SUPER LIGHT & FAST CLICK")
+--------------------------------------------------------------------------------
+2.1 Performance, Real-Time & Ultra-Low Memory Budget
+  - Cold start time       : < 300 ms
+  - Tap-to-log transaction: <= 2 seconds (1-2 taps)
+  - Local reactive update : < 16 ms (instant real-time recalculation on every tap)
+  - Local database write  : < 10 ms (Offline-first SQLite / Drift / Isar / MMKV)
+  - Active RAM footprint  : Target < 45-65 MB (vs. 250-500 MB+ typical finance apps)
+  - Local storage size    : < 5 MB even after 5+ years of daily transactions
+  - App binary size       : < 20 MB (minimal dependencies, ZERO embedded WebViews)
+  - Real-time market sync : Foreground-only lightweight delta updates (15-60s or
+                            single-channel SSE/WebSocket strictly for USD/IDR +
+                            user's owned symbols; auto-pauses on background)
+
+  Low-Memory Engineering Rules (How RAM Stays Tiny Forever):
+    1. Windowed Ledger in RAM  : Keep only recent 50-100 rows loaded in UI memory;
+       all Week/Month/Year totals run as fast on-disk SQLite SUM/GROUP BY queries.
+    2. Tiny Market Cache       : Keep ONLY USD/IDR + owned assets + ~10-15 screened
+       Saham in memory (< 20 KB RAM total — never load thousands of unused tickers).
+    3. Zero Heavy UI Libraries : Use lightweight native/Canvas sparklines & bars;
+       NO WebViews, NO bloated chart SDKs, NO heavy animations/GIFs/Lottie files.
+    4. Lazy Tab Release        : Inactive tabs release temporary view buffers;
+       NO persistent background daemon eating RAM when the app is closed.
+    5. Compact Value Objects   : Lightweight numeric structs & cached formatted
+       strings to minimize garbage collection pauses on older/budget phones.
+
+2.2 Simple Front UI & Ultra-Fast Click-Edit-Delete Design
+  Design Rule: NO cluttered menus, NO multi-page forms, NO confirmation popup delays.
+  The entire front screen fits cleanly on 1 simple view with 3 bottom tabs max:
+    [ Home (Cashflow) ]   [ Invest (FX P/L) ]   [ Macro & Advice ]
+
+  FRONT SCREEN WIREFRAME (MOBILE - SIMPLE & CLEAN):
+  +--------------------------------------------------+
+  |  SAFE DAILY: Rp 145,000   |  USD/IDR: 16,800     |
+  |  Cash: Rp 8.4M  |  CC Due (<5th): Rp 1.2M [PAY]  |
+  |  Portfolio: +Rp 2.1M / -$42 USD  [FX RUGI !]     |
+  +--------------------------------------------------+
+  |  [ - SPEND ]   [ + GAJI/IN ]   [ -> INVEST ]     |
+  |                                                  |
+  |  [  45               ]  [IDR x1k v]  [ SAVE ]    |
+  |   => Rp 45,000   (= $2.68 USD)  *Nominal required|
+  |  Pay: (o)Cash  ( )CC  ( )E-Wallet                |
+  |  Preset (optional): [Makan] [Kopi] [Bensin] [+]  |
+  +--------------------------------------------------+
+  |  TODAY / RECENT (Tap any row to Edit | X Delete) |
+  |  ----------------------------------------------  |
+  |  - Rp 45,000   (no preset)   [Cash]  [Edit][X]   |
+  |  - Rp 45,000   Makan siang   [CC]    [Edit][X]   |
+  |  + Rp 15,000k  Gaji Bulanan  [Bank]  [Edit][X]   |
+  |  -> $100.00    VOO ETF       [USD]   [Edit][X]   |
+  +--------------------------------------------------+
+  |  [Home]           [Invest FX]          [Macro]   |
+  +--------------------------------------------------+
+
+  DIRECT CLICK -> EDIT -> DELETE INTERACTION (ZERO FRICTION):
+  1. ADD    : Type nominal (e.g., "45") -> Tap [SAVE]. Done!
+              Preset/label is 100% OPTIONAL (can stay completely empty).
+              Nominal is REQUIRED (must be > 0 before Save is allowed).
+  2. EDIT   : Click/Tap any transaction row -> Row expands inline right there:
+              [ 45 -> 50 ]  [Optional label/preset]  [Cash|CC]  [Update]
+              No separate screen needed. Instant recalculation of daily budget,
+              CC reserve, and portfolio totals.
+  3. DELETE : Tap [X] icon on the row (or swipe left) -> Deletes immediately
+              with a 3-second bottom toast: "Deleted Rp 45,000  [ UNDO ]".
+              (No annoying "Are you sure?" dialog blocking fast cleanup.)
+  4. Same simple Click-Edit-Delete pattern applies everywhere:
+     - Transactions (Inflow, Daily Spend, CC Spend)
+     - Quick Presets (can start empty; optional tag-only chips without forcing fixed nominal)
+     - Investment Lots (tap to edit units/buy price/FX or delete)
+
+2.3 Smart Auto-Multiplier Input ("Type 45 -> Auto Rp 45,000 or $45")
+  To make daily entry lightning fast, the number box has a 1-tap currency mode
+  switch right beside it:  [ IDR x1k ]  <->  [ USD $ ]  <->  [ IDR Exact ]
+
+  A. MODE 1: IDR AUTO-THOUSAND (Default for Daily Spend & Gaji)
+     User types short digits -> App automatically multiplies by 1,000 (Rupiah)
+     AND displays live USD conversion underneath before saving:
+       - Type "45"     --> Auto: Rp 45,000       (Preview: ≈ $2.68 USD)
+       - Type "12.5"   --> Auto: Rp 12,500       (Preview: ≈ $0.74 USD)
+       - Type "250"    --> Auto: Rp 250,000      (Preview: ≈ $14.88 USD)
+       - Type "15000"  --> Auto: Rp 15,000,000   (Gaji Rp 15 juta in 5 keystrokes!)
+       - Type "1.5m"   --> Auto: Rp 1,500,000    (Shorthand m/jt always = million)
+
+     Smart Guardrail (Avoids Accidental Over-Scaling):
+       - If user pastes or types 5+ digits ending in "000" (e.g., "45000") AND
+         "Smart Auto-Detect" setting is enabled, app detects it is already in full
+         Rupiah -> shows Rp 45,000 with a 1-tap toggle chip: [Rp 45,000] vs [Rp 45,000,000].
+       - Need exact small Rupiah (e.g., Rp 500 or Rp 2,500)? Tap [Exact] or type "0.5"
+         (0.5 x 1,000 = Rp 500).
+
+  B. MODE 2: USD DOLLAR MODE (1-Tap Switch to [ USD $ ])
+     User types number -> Treated directly as US Dollars AND auto-calculates
+     exact Rupiah equivalent at live USD/IDR rate:
+       - Type "45"     --> Auto: $45.00 USD      (Preview: ≈ Rp 756,000 @ 16,800)
+       - Type "45.5"   --> Auto: $45.50 USD      (Preview: ≈ Rp 764,400 @ 16,800)
+       - Type "1000"   --> Auto: $1,000.00 USD   (Preview: ≈ Rp 16,800,000)
+
+  C. INLINE MINI-MATH & INSTANT SHORTHAND OVERRIDES (POWER-USER SPEED)
+     Users can type quick math or currency prefixes directly inside the box:
+       - "45+15"   --> Auto-evaluates to 60   --> Rp 60,000 (or $60.00 in USD mode)
+       - "25*3"    --> Auto-evaluates to 75   --> Rp 75,000 (splitting / multi-item)
+       - "$45"     --> Instantly switches to USD mode --> $45.00 (≈ Rp 756,000)
+       - "45k"/"45rb" --> Always Rp 45,000 regardless of active toggle
+       - "1.5m"/"1.5jt" --> Always Rp 1,500,000 regardless of active toggle
+       - Decimal tolerance: Both "." and "," work seamlessly (12.5 or 12,5 -> Rp 12,500)
+
+  D. STRICT INPUT VALIDATION RULE (PRESET OPTIONAL, NOMINAL REQUIRED)
+     - Nominal (Amount) : MANDATORY. Must be inputted and evaluate to > 0.
+       * [SAVE] stays disabled (or softly shakes + focuses nominal box with hint
+         "Input nominal first") if nominal is blank, 0, or invalid.
+       * Tapping a preset chip (e.g., [Makan]) NEVER auto-saves with a blind
+         hardcoded amount unless user explicitly types/confirms the nominal;
+         it tags the entry and immediately focuses the nominal box.
+     - Preset / Label / Category : OPTIONAL (can be completely empty).
+       * User can have ZERO presets configured or leave preset unselected.
+       * Saving with only nominal (e.g., "45" -> [SAVE]) succeeds immediately
+         and defaults cleanly to uncategorized ("Spend" / "Inflow" / "Invest"),
+         which can always be tapped and labeled later via inline Edit.
+
+  E. DUAL STORAGE ON SAVE (ALWAYS BOTH IDR & USD)
+     Whenever user hits SAVE in either mode, the app saves:
+       - input_currency    (IDR or USD)
+       - amount_idr        (e.g., 45000)
+       - amount_usd        (e.g., 2.68)
+       - fx_rate_snapshot  (e.g., 16800)
+       - category / note   (nullable / empty allowed)
+     This guarantees that both cashflow and investments can always be viewed
+     in IDR or USD instantly with historical accuracy.
+
+  F. Quick Real-Life Click Walkthroughs
+     - Fastest Possible Spend (Empty Preset, Nominal Only):
+       Type "45" -> Tap [SAVE]  (auto saves Rp 45,000 / $2.68 with empty preset!)
+     - Log Lunch Rp 45,000 (With Optional Preset):
+       Type "45" -> Tap [Makan] -> Tap [SAVE]  (auto saves Rp 45,000 / $2.68)
+     - Log Lunch + Drink Together:
+       Type "45+18" -> Tap [SAVE]  (auto saves Rp 63,000 / $3.75)
+     - Fix Typo or Add Label Later (45 -> 55):
+       Tap the row -> Change "45" to "55" (or add note) -> Tap [Update]
+     - Delete Wrong Entry:
+       Tap [X] on the row -> Gone immediately (tap [UNDO] within 3s if accidental)
+     - Log Monthly Gaji Rp 15,000,000:
+       Tap [+ GAJI/IN] -> Type "15000" -> Tap [SAVE]
+       (auto saves Rp 15,000,000 / $892.86 and updates Safe Daily Spend instantly)
+     - Log $100 US ETF Investment:
+       Tap [-> INVEST] -> Type "$100" (or switch [USD $]) -> Tap [SAVE]
+       (auto saves $100.00 / Rp 1,680,000 with FX snapshot 16,800)
+
+  G. Home Screen / Lock Screen Widgets
+     - iOS WidgetKit & Android App Widgets for 1-tap logging without opening app
+     - Quick summary widget: "Safe Daily Spend Today: Rp XXX | CC Due in X days"
+
+2.4 User-Friendliness, Human Clarity & Effortless Comfort Design
+  Goal: Anyone—from a finance beginner to an active investor—can open the app
+  and understand everything in 3 seconds with zero learning curve.
+
+  A. Zero-Friction Onboarding (Start in < 10 Seconds, No Login Wall)
+     - Opens straight into the clean Home screen—NO account signup, NO email
+       verification, NO forced bank connection, NO 10-step wizard.
+     - Optional 1-card welcome prompt (both skippable):
+       "Monthly Gaji (optional)" & "Payday Date (default 25 / 1)".
+     - Friendly empty-state whisper inside the nominal box on Day 1:
+       "Type 45 -> auto Rp 45,000, then tap Save" (auto-hides after 1st entry).
+
+  B. Plain Everyday Language (ID / EN Toggle + Zero Confusing Jargon)
+     - Instant 1-tap [ ID | EN ] language switch (Bahasa Indonesia & English).
+     - Translates technical metrics into human sentences right next to numbers:
+       * Instead of only "Real USD Return -3.1%" ->
+         "RUGI di Dollar (-3.1%) — Rupiah melemah lebih cepat dari profit saham"
+       * Tiny (?) tap-to-explain 1-sentence tooltip on FX Break-Even, Macro Score,
+         and Saham Probability so nothing ever feels intimidating.
+
+  C. One-Handed Thumb-Zone Layout & Visual Comfort
+     - All frequent actions (Spend/Inflow/Invest tabs, Nominal box, [SAVE], and
+       3 bottom nav tabs) are placed in natural bottom-half thumb reach for
+       effortless one-handed clicking.
+     - Large, forgiving tap targets (min 48x48 dp) with clean spacing—no tiny
+       buttons or accidental mis-taps.
+     - Light Mode, Dark Mode, and OLED Pure-Black Mode (comfortable at night & in car).
+     - Colorblind-safe indicators: Always pair colors with clear symbols & words
+       ([▲ UNTUNG], [▼ RUGI], [! PERLU BAYAR CC], [✓ AMAN]).
+
+  D. Progressive Simplicity ("Simple View" Default vs. "Detail View")
+     - Default Simple View shows only essential numbers (Safe Daily, CC <5th,
+       Untung/Rugi IDR & USD, simple Advice).
+     - 1-tap "Show Details" expands deeper breakdowns (attribution formulas,
+       P/E ratios, BI-Fed spread, FX Break-Even) ONLY when the user wants them.
+
+  E. Forgiving & Supportive Experience (Zero Anxiety)
+     - Every Delete, Edit, or [Mark CC Paid] has an instant 3-second [ UNDO ] bar.
+     - Friendly, encouraging coaching tone (never scolding or stressful when
+       spending exceeds budget—always shows the easiest concrete recovery step).
+     - Smart memory: Remembers last used currency mode & payment toggle so daily
+       usage requires minimal tapping.
+
+  F. To-The-Point Information Rule ("3-Second Glance Format")
+     - NO long paragraphs, NO cluttered tables, NO noisy news feeds.
+     - Every card follows one crisp scannable formula:
+         [STATUS]  ·  [KEY NUMBER]  ·  [1 CLEAR ACTION]
+     - Concrete Examples:
+         * Cashflow  : "AMAN · Safe Today: Rp 145k · CC <5th: Rp 1.2M"
+         * Invest FX : "FX RUGI · IDR +5.0% | USD -3.1% · Hedge USD/Gold"
+         * Macro Fit : "TIGHTEN · Lifestyle 26% (Cap 15%) · Cut Rp 35k/day"
+         * Saham Pick: "VOO · LOW RISK · 78% 12M Prob · USD Gain +"
+     - Deeper math or explanations stay tucked inside a 1-tap [Details / ?] drawer
+       so the front view always stays razor-sharp and instant to read.
+
+2.5 Guaranteed Offline Mode (Always Openable with Core Minimum Features)
+  Goal: Even in Airplane Mode, basement parking, toll roads, or zero-signal areas,
+  the app ALWAYS opens cleanly in < 300ms with ZERO blocking "No Internet" popups
+  and ZERO loading spinners.
+
+  A. 100% WORKING OFFLINE (Guaranteed Minimum Core Features):
+     1. Instant Launch & Full Simple Front UI (tiny status badge: [Offline · FX 16,800])
+     2. Add, Inline Edit, Delete & 3-sec Undo (Spend, Gaji/Inflow, CC Spend, Invest)
+     3. Smart Auto-Input ("45" -> Rp 45,000 / "$45" -> $45.00 / "45+15" mini-math)
+     4. Real-Time Local Auto-Calculations (< 16ms):
+        * Safe Daily Spend, Liquid Cash, CC Reserve, Free Surplus
+        * Per-Week, Per-Month & Per-Year spending totals & pace recommendations
+     5. Local Credit Card Date-5 Reminders & 1-Tap [Mark CC Paid]
+        (scheduled natively via iOS UNUserNotificationCenter & Android Alarm/WorkManager)
+     6. Investment Portfolio IDR/USD P/L (Untung/Rugi) using last cached USD/IDR &
+        prices — PLUS 1-tap manual USD/IDR or asset price override while offline!
+     7. Privacy Blur Mode, Local Audio Summary, and Local CSV/JSON Export.
+
+  B. GRACEFULLY CACHED WHEN OFFLINE (Auto-Refreshes on Reconnect):
+     - Live USD/IDR ticker, live stock (Saham) prices, Saham Probability Screener,
+       and Global Macro feeds display their last cached snapshot with a clear tiny
+       timestamp (e.g., "Offline · Cached 3h ago") — never blank or crashing.
+     - Optional encrypted iCloud / Google Drive backup waits silently and syncs
+       once internet returns.
+
+  C. Zero-Conflict Reconnect Rule:
+     - When signal returns, ONLY market/FX/macro caches refresh silently in the
+       background (< 50 KB). Offline transactions stored in local SQLite are the
+       master truth and are NEVER overwritten or duplicated.
+
+2.6 Zero-Lag Mobile Runtime & Instant-Reload Architecture Layer
+  Goal: Guarantee instantaneous app reload (< 50 ms warm resume, < 250 ms cold
+  start) and locked 60/120 FPS interactions with ZERO freeze, stutter, or lag
+  spikes — even on budget/older Android & iOS devices with 5+ years of data.
+
+  A. Instant-Reload Hydration Pipeline (Zero Splash Stall / Zero Blank Screen)
+     1. First-Frame Binary Snapshot (< 4 KB in MMKV / SharedPreferences):
+        - Stores pre-computed Home header metrics (Safe Daily Spend, Liquid Cash,
+          CC_Bill_Pending, Portfolio IDR/USD P/L, cached USD/IDR) + latest 15 rows.
+        - On cold start or OS kill-and-reload, Frame 1 renders directly from this
+          snapshot in < 30 ms BEFORE SQLite finishes opening.
+        - SQLite initializes asynchronously off the main thread and reconciles
+          silently (zero blocking spinners).
+     2. Warm Resume Diff-Only Reload (< 50 ms):
+        - Returning from background NEVER triggers a full UI tree rebuild or
+          blocking network fetch.
+        - Background worker checks `now - last_fx_sync > 15s`; if stale, fetches
+          a tiny (< 20 KB) delta and updates ONLY bound leaf price nodes.
+     3. Deferred Post-Frame-1 Module Boot:
+        - Non-critical subsystems (CarPlay/Android Auto bridges, Promo Radar,
+          Macro parser, Cloud Backup, Analytics/Export) lazy-load ONLY after
+          Frame 1 is painted and touch-responsive.
+
+  B. Strict Thread Isolation & Non-Blocking Storage (0 ms UI Block)
+     1. Main/UI Thread Purity Rule:
+        - UI thread handles ONLY touch input, layout, and GPU paint.
+        - ALL SQLite I/O, FX/P&L math, Macro scoring, Saham screening, JSON
+          decoding, and CSV export run on dedicated background workers
+          (Flutter Isolates / Swift structured concurrency / Kotlin Dispatchers.IO).
+     2. Optimistic UI State Commits (Instant Tactile Feedback):
+        - Tapping [SAVE], [Update], or [X] mutates the lightweight in-memory
+          state and paints on the very next frame (< 4 ms).
+        - Atomic SQLite write + First-Frame Snapshot update executes asynchronously
+          in the background (rolls back automatically only on rare disk error).
+     3. High-Speed SQLite Tuning & O(1) Rollups:
+        - Run SQLite in `WAL` mode (`journal_mode=WAL`, `synchronous=NORMAL`,
+          `temp_store=MEMORY`, `mmap_size`) for lock-free concurrent reads/writes.
+        - Covering indexes on `(timestamp DESC)`, `(type, cc_cycle_month)`, and
+          `(asset_type, buy_date)`.
+        - Incremental `monthly_rollup_cache` updated inside the same write
+          transaction so Week/Month/Year totals read in O(1) (< 1 ms) even at
+          50,000+ rows.
+
+  C. Anti-Jank Rendering & Input Pipeline (Locked 60/120 FPS)
+     1. Leaf-Only Reactive Repaints:
+        - Wrap volatile nodes (USD/IDR ticker, input dual-preview, Safe Daily
+          counter) in isolated `RepaintBoundary` / fine-grained selectors so a
+          live FX tick NEVER re-layouts the transaction list or bottom nav.
+     2. Virtualized Fixed-Height Lists:
+        - Ledger & portfolio lists use strict lazy virtualization with fixed row
+          extents (`itemExtent` / recycled view holders) and immutable/const row
+          templates -> zero layout thrashing while flinging fast.
+     3. Zero-Allocation Keystroke Path:
+        - Reuse pre-allocated currency `NumberFormat` singletons and O(1) inline
+          math parser (`45+15`, `25*3`) on every keystroke; zero regex compilation
+          or disk reads while typing.
+        - Pre-warm numeric keyboard / lightweight built-in keypad on Home mount
+          for instant first-tap entry.
+
+  D. Memory Pressure, Thermal & Low-End Device Guardrails
+     1. OS Memory Trim Handler (`onTrimMemory` / `didReceiveMemoryWarning`):
+        - Immediately releases inactive tab view caches and off-screen scroll
+          buffers while keeping the < 4 KB First-Frame Snapshot pinned, avoiding
+          OS background app-kill reloads.
+     2. Network & Radio Coalescing:
+        - Batch foreground FX/price updates into a single compressed request
+          with exponential backoff on weak mobile signal (zero retry storms or
+          thermal throttling).
+     3. Hard Performance Regression Budgets (CI / Release Gates):
+        - Cold start to interactive Frame 1 : < 250 ms
+        - Warm reload from background       : < 50 ms
+        - P99 UI frame build time           : < 8 ms (120Hz) / < 16 ms (60Hz)
+        - Peak active RAM footprint         : < 65 MB (zero memory leaks)
+
+2.7 Zero-Config "Run & Click" Delivery & Clean Project Rules
+  Goal: End-user and developer experience must be frictionless — open/run and
+  click immediately on mobile with ZERO manual setup, ZERO extra downloads, and
+  a spotless, self-documented project structure inside `Mobile Apps/`.
+
+  A. Zero-Extra-Download & Zero-Config Rule:
+     - Single-command or double-click launch with zero external SDK downloads,
+       zero API key registration, zero database server install, and zero login walls.
+     - Pre-bundled offline-ready defaults (initial cached USD/IDR, Gold IDR/g,
+       Macro indicators, Promo Radar & Saham watchlist) so the app is 100%
+       functional the instant it opens.
+     - Progressive Mobile-Ready Delivery (Installable PWA / Single-Tap Mobile App):
+       * Runs natively on iOS & Android via mobile browser / "Add to Home Screen"
+         (full-screen standalone app, offline Service Worker, instant < 50 ms reload,
+         local IndexedDB + localStorage First-Frame Snapshot) with ZERO App Store
+         or Play Store sideloading hoops — AND clean enough to wrap in Capacitor/
+         Flutter whenever native store builds are desired.
+  B. Clean Project & Concise Boot Documentation:
+     - Strictly minimal, modular folder layout inside `Mobile Apps/` (zero bloat,
+       zero unused boilerplate, zero heavy third-party frameworks).
+     - Includes a concise `BOOT.md` / `README.md` with exact 1-step run & mobile
+       click instructions.
+
+
+3. AUTO-CALCULATION ENGINE (INFLOW, OUTFLOW & DAILY BUDGET)
+--------------------------------------------------------------------------------
+3.1 Cashflow Buckets
+  A. INFLOW (Cash In)
+     - Primary Income : Gaji (Salary - net take-home pay)
+     - Other Inflow   : Side income, bonus, cashback, dividends, transfers in
+     Total_Inflow_Month = SUM(Gaji + Other_Inflow)
+
+  B. OUTFLOW (Cash Out)
+     - Fixed Needs       : Rent/KPR, utilities, internet, insurance, subscriptions
+     - Daily Needs       : Food, transport, groceries, coffee, personal daily spend
+     - Credit Card Spend : Tracked as spending immediately AND accumulated into
+                           "CC_Bill_Pending" reserve so cash isn't double-spent!
+     - Investment Outflow: Capital allocated to stocks, ETFs, USD, gold, bonds, crypto
+
+  C. CORE FORMULAS (STRICTLY ZERO DOUBLE-COUNTING - OBEYS CORE LAW #1 & #2)
+     Total_Consumption_Spend_Month = Fixed_Needs + Daily_Needs
+       (Includes Cash/Debit/E-Wallet + Credit Card spend on spend/cicilan date;
+        NEVER includes CC_Paid or Investment_Outflow!)
+
+     True_Monthly_Surplus = Total_Inflow_Month - Total_Consumption_Spend_Month
+
+     Net_Liquid_Cash_Change =
+       Total_Inflow_Month - NonCC_Cash_Outflows - CC_Paid - Investment_Outflow
+       (Tracks exact real bank/wallet balance movement without double-counting CC!)
+
+     Cash_Reserved_For_CC = SUM(Unpaid Credit Card Transactions)
+
+     Free_Liquid_Cash = Total_Cash_Balance - Cash_Reserved_For_CC - Emergency_Fund_Floor
+
+     Daily_Safe_Spend_Limit =
+       (Monthly_Budget_For_Daily_Needs - Daily_Needs_Spent_So_Far)
+       / Remaining_Days_In_Month
+
+     Savings_And_Invest_Rate (%) =
+       True_Monthly_Surplus / Total_Inflow_Month * 100
+
+  D. Credit Card Double-Counting Prevention Rule
+     - When user logs a Rp 200,000 dinner using [Credit Card]:
+       1. Immediately deducted from "Daily Needs Budget" today (so user feels real impact).
+       2. Automatically moves Rp 200,000 virtually into "CC_Payment_Reserve".
+       3. When user pays the CC bill before date 5, it clears "CC_Bill_Pending"
+          without counting the Rp 200,000 expense a second time.
+
+3.2 Custom Payday Cycle (Tanggal Gajian) & Recurring Auto-Pilot
+  - Custom Budget Month Start:
+    Many users receive Gaji on the 25th or 28th (not the 1st).
+    User sets `payday_date` (e.g., Day 25 -> Budget cycle runs 25th to 24th).
+    Remaining_Days_In_Month automatically counts down to the next payday!
+  - Recurring Entries (1-Tap Confirm or Auto-Post):
+    * Recurring Inflow : Gaji Bulanan (e.g., 25th), Fixed side retainer
+    * Recurring Fixed  : Kos/KPR, Listrik, Internet, Streaming, Gym, Insurance
+    * Recurring Invest : Auto-DCA schedule (e.g., Rp 2,000,000 every payday)
+    -> On due date, shows a simple 1-tap banner: [Confirm Gaji Rp 15M Masuk]
+       (with inline edit if bonus/overtime changed the amount this month).
+
+
+4. INVESTMENT ENGINE: IDR-TO-USD DROPDOWN & UNTUNG / RUGI CALCULATOR
+--------------------------------------------------------------------------------
+This is a core differentiator: showing BOTH Nominal IDR return AND Real USD
+return so the user always knows whether they are truly UNTUNG (profit) or
+RUGI (loss) after Rupiah depreciation against the US Dollar.
+
+4.1 Stored Fields Per Investment Lot (Bank, Gold, Stocks & Crypto)
+  - asset_type            : BANK_DEPOSITO | SBN_BOND | GOLD | STOCK_ID | STOCK_US | ETF | CRYPTO | USD_CASH
+  - asset_name            : e.g., Deposito SeaBank, Antam Gold, BBCA, VOO ETF, BTC, USDT Earn
+  - bank_or_platform      : Optional bank/exchange/broker tag (e.g., BCA, Mandiri, SeaBank,
+                            Pegadaian, Antam, Stockbit, IBKR, Pintu, Binance)
+  - asset_currency        : IDR or USD
+  - buy_date              : YYYY-MM-DD
+  - units                 : Quantity (grams for Gold, shares/lots for Stocks, coins for Crypto,
+                            or principal IDR for Bank/Deposito)
+  - buy_price_native      : Buy price per unit (e.g., Rp 1,350,000/gram for Gold)
+  - expected_pa_pct       : Expected / promised return per annum (% p.a., e.g., 6.0% bank,
+                            8.0% gold target, 12.0% stock target, 10.0% crypto/staking)
+  - tax_pct               : Optional net tax rate (e.g., 20% PPh Deposito, 10% SBN, 0% default)
+  - fx_rate_at_buy        : USD/IDR exchange rate at purchase time (e.g., 15,500)
+  - cost_basis_idr        : Total IDR spent/deposited at buy time
+  - cost_basis_usd        : cost_basis_idr / fx_rate_at_buy
+
+4.2 Live Valuation Formulas
+  Given live market price (current_price_native) and live FX rate (fx_rate_now):
+
+  Case A: Asset Priced in IDR (Indonesian Stocks, Reksadana, SBN, Bank/Deposito)
+    current_value_idr = units * current_price_idr   (or principal + accrued interest for Bank)
+    current_value_usd = current_value_idr / fx_rate_now
+
+  Case B: Asset Priced in USD (US Stocks/ETFs, USD Deposit, Global Crypto)
+    current_value_usd = units * current_price_usd
+    current_value_idr = current_value_usd * fx_rate_now
+
+  Case C: Gold (Emas) Priced in Current Rupiah per Gram (IDR/gram)
+    - Uses live/cached Rupiah Gold Price per gram (`gold_price_idr_per_gram`, e.g., Antam /
+      Pegadaian spot or buyback price — with 1-tap manual override anytime, even offline!).
+    - Optional [Spot vs. Buyback] toggle so physical gold owners see REAL cash-out value!
+    current_value_idr = grams_owned * current_gold_price_idr_per_gram
+    current_value_usd = current_value_idr / fx_rate_now
+
+4.3 Profit / Loss (UNTUNG vs RUGI) Breakdown
+  1. Nominal IDR P/L:
+     pnl_idr     = current_value_idr - cost_basis_idr
+     pnl_idr_pct = (pnl_idr / cost_basis_idr) * 100
+
+  2. Real USD P/L (Adjusted for Rupiah Dropdown to Dollar):
+     pnl_usd     = current_value_usd - cost_basis_usd
+     pnl_usd_pct = (pnl_usd / cost_basis_usd) * 100
+
+  3. Rupiah FX Dropdown Impact (%):
+     fx_change_pct = ((fx_rate_now - fx_rate_at_buy) / fx_rate_at_buy) * 100
+     (Positive fx_change_pct = USD strengthened / IDR weakened / Rupiah dropped)
+
+     idr_purchasing_power_drop_pct = ((fx_rate_at_buy / fx_rate_now) - 1) * 100
+
+  4. Attribution Decomposition (Why am I Untung or Rugi?):
+     - Asset Performance Effect : Gain/loss from the asset price itself
+     - FX Currency Effect       : Gain/loss strictly caused by USD/IDR movement
+
+  5. Portfolio Status Tag (Clear Badge):
+     - [DOUBLE UNTUNG]     : pnl_idr > 0 AND pnl_usd > 0
+     - [ILLUSION / FX RUGI]: pnl_idr > 0 BUT pnl_usd < 0
+                             (Warning: Looks profitable in Rupiah, but LOST value in USD!)
+     - [FX HEDGED GAIN]    : asset flat/down slightly in USD, but pnl_idr > 0 via USD gain
+     - [RUGI]              : pnl_idr < 0 AND pnl_usd < 0
+
+4.4 Concrete Example (Illustrative Calculation)
+  User invests Rp 15,500,000 into an IDR asset when USD/IDR = 15,500.
+    -> cost_basis_idr = Rp 15,500,000
+    -> cost_basis_usd = $1,000.00
+
+  One year later:
+    - Asset rises +5% in IDR -> current_value_idr = Rp 16,275,000
+    - Rupiah drops to USD/IDR = 16,800 (+8.39% USD/IDR rise)
+    - current_value_usd = 16,275,000 / 16,800 = $968.75
+
+  App Output:
+    - Nominal IDR P/L : +Rp 775,000 (+5.00%)   [UNTUNG in IDR]
+    - Real USD P/L    : -$31.25 (-3.13%)       [RUGI in USD!]
+    - FX Dropdown     : Rupiah weakened -7.74% vs USD
+    - Status Alert    : [ILLUSION / FX RUGI] Your IDR gain (+5%) did not beat
+                        Rupiah depreciation (-7.74%). Consider USD/Gold hedge.
+
+4.5 Simple Invest FX Screen Wireframe (Tab 2 - Click / Edit / Delete)
+  +--------------------------------------------------+
+  |  TOTAL PORTFOLIO: Rp 72,400,000  ($4,310 USD)    |
+  |  IDR P/L: +Rp 5,200,000 (+7.7%)   [UNTUNG]       |
+  |  USD P/L: +$64.20 (+1.5%)         [UNTUNG USD]   |
+  |  USD/IDR: 16,800 | Gold: Rp 1,580,000/g (Edit)   |
+  +--------------------------------------------------+
+  |  Filter: [All] [Gold] [Bank] [Stocks] [Crypto]   |
+  |  [ + ADD ASSET ]   Input: [100] [USD $|IDR x1k]  |
+  +--------------------------------------------------+
+  |  ASSETS (Tap to Edit | X Delete)                 |
+  |  ----------------------------------------------  |
+  |  Gold 10g (Antam)   IDR: +17.0% | USD: +8.0%     |
+  |  Now: Rp 15.8M | p.a: 17.0% vs 8% [BEAT +Rp 1.2M]|
+  |  ----------------------------------------------  |
+  |  Deposito (SeaBank) Promised: 6.0% p.a (net 4.8%)|
+  |  Should: +Rp 480k | Got: +Rp 410k [BEHIND -70k!] |
+  |  ----------------------------------------------  |
+  |  BBCA (Stockbit)    IDR: +5.0% | USD: -3.1%      |
+  |  p.a: 5.0% vs 10% | P/E: 19.2x [FAIR] [FX RUGI]  |
+  |  ----------------------------------------------  |
+  |  BTC (Pintu/Earn)   IDR: +28.0% | USD: +18.1%    |
+  |  p.a: 28.0% vs 12% [BEAT +Rp 2.4M]   [Edit][X]   |
+  +--------------------------------------------------+
+
+4.6 Advanced Portfolio Metrics (DCA, Sells, Dividends & FX Break-Even)
+  1. Weighted Average Buy FX Rate (for Multiple DCA Purchases):
+     avg_buy_fx = SUM(cost_basis_idr) / SUM(cost_basis_usd)
+     -> Accurately tracks true USD cost basis even when buying every month at
+        different USD/IDR rates.
+
+  2. FX Break-Even Rate (For IDR Assets):
+     breakeven_usdidr = current_value_idr / cost_basis_usd
+     -> Tells the user clearly: "Your IDR asset stays UNTUNG in USD as long as
+        USD/IDR stays below 16,275. Above 16,275, you are RUGI in USD."
+
+  3. Realized vs Unrealized P/L & Dividends:
+     - Partial Sell: Uses FIFO or Weighted Average cost basis; records realized
+       profit/loss in BOTH IDR and USD and moves cash back to Liquid Cash.
+     - Dividends / Coupons (SBN/Stocks): Logged as Investment Inflow and included
+       in Total Return (Price P/L + Dividends) so IDR high-dividend assets are
+       measured fairly against USD depreciation!
+
+  4. Currency Exposure Gauge:
+     - Shows portfolio split: e.g., [ IDR Exposure: 68% ] vs [ USD/Gold Hedge: 32% ]
+     - Flags over-concentration if IDR exposure > 75% during Rupiah downtrend.
+
+4.7 Gold IDR/Gram Calculator & Universal p.a. + Bank/Platform Tracker
+    (Applies Across: Gold, Bank/Deposito/SBN, Stocks & Crypto)
+  Makes it effortless to see BOTH:
+    (1) What you SHOULD have gotten (based on promised/target % p.a. & time held)
+    (2) What you CURRENTLY get (actual market value + interest/dividends/staking)
+    (3) Exact Rupiah & % p.a. GAP — grouped easily by Bank / Broker / Exchange!
+
+  A. Universal "Should Have Gotten vs. Currently Get" Formulas:
+     Given:
+       cost_basis_idr     = Principal invested/deposited
+       days_held          = MAX(1, Today - buy_date)
+       expected_net_pa    = expected_pa_pct * (1 - tax_pct / 100)
+
+     1. What You SHOULD Have Gotten by Today (Expected Profit):
+        expected_profit_idr = cost_basis_idr * (expected_net_pa / 100) * (days_held / 365)
+        expected_value_idr  = cost_basis_idr + expected_profit_idr
+
+     2. What You CURRENTLY Get Today (Actual Total Profit):
+        actual_profit_idr = (current_value_idr - cost_basis_idr)
+                            + total_interest_or_dividends_or_staking_idr
+
+     3. Actual Annualized Return (% p.a. — IDR & USD):
+        - If days_held < 365  : actual_pa_pct = (actual_profit_idr / cost_basis_idr) * (365 / days_held) * 100
+        - If days_held >= 365 : actual_pa_pct = (((cost_basis_idr + actual_profit_idr) / cost_basis_idr)^(365 / days_held) - 1) * 100
+        (Same formula runs in USD so you also see Actual USD % p.a.!)
+
+     4. Performance Gap Verdict (3-Second Glance):
+        gap_idr    = actual_profit_idr - expected_profit_idr
+        gap_pa_pct = actual_pa_pct - expected_net_pa
+          * gap_idr >  0  -> [▲ BEAT TARGET]   (e.g., "+Rp 1.2M ahead of p.a. target")
+          * gap_idr ~= 0  -> [✓ ON TARGET]     (matching promised bank/asset p.a.)
+          * gap_idr <  0  -> [▼ BEHIND TARGET] (e.g., "-Rp 70k behind — check bank rate/fees!")
+
+  B. Asset-Specific Application Across All 4 Pillars:
+     1. GOLD (Emas — Antam / UBS / Pegadaian / Pluang):
+        - Calculates live value straight from current Rupiah gold price per gram
+          (with 1-tap Spot vs. Buyback price switch & offline manual price edit).
+        - Compares Gold's actual % p.a. vs. your target % p.a. (or Bank Deposito rate)
+          AND verifies real USD Untung/Rugi.
+        - Example: Bought 10g @ Rp 1,350,000/g (Rp 13.5M) 1 year ago; target 8% p.a.
+          -> Should Have Gotten: +Rp 1,080,000 (Rp 14.58M)
+          -> Current Gold Price: Rp 1,580,000/g -> Current Value: Rp 15,800,000 (+Rp 2,300,000 / 17.0% p.a.)
+          -> Verdict: [▲ BEAT TARGET +Rp 1,220,000] & [UNTUNG in USD]
+
+     2. BANK / DEPOSITO / SBN (BCA, Mandiri, SeaBank, Jago, Krom, Bibit):
+        - Tracks each bank's promised % p.a. (auto-applies optional 20% PPh Deposito
+          or 10% SBN tax) against actual interest received in your bank!
+        - Instantly flags if a bank dropped its promo rate or deducted hidden admin fees.
+        - Example: Rp 20M Deposito @ 6.0% p.a. (20% tax -> 4.8% net) held 6 months:
+          -> Should Have Gotten: +Rp 480,000 net
+          -> Currently Got     : +Rp 410,000
+          -> Verdict: [▼ BEHIND -Rp 70,000] ("Bank rate/admin fee lower than promised!")
+
+     3. STOCKS (Saham IDX & US — Stockbit, Ajaib, IPOT, IBKR):
+        - Combines share price gain/loss + dividends received to compute Actual % p.a.
+          (both IDR & USD) vs. your target % p.a. (e.g., 10-12% p.a. or Bank benchmark).
+        - Clearly shows whether holding a stock is beating risk-free Bank/SBN % p.a.
+          AND beating Rupiah-to-USD depreciation.
+
+     4. CRYPTO (Indodax, Pintu, Tokocrypto, Binance — Spot & Staking/Earn):
+        - Combines live crypto spot valuation (in IDR & USD) + staking/earn interest
+          to compute Actual % p.a. vs. promised Earn APY or target % p.a.
+        - Works seamlessly for both volatile coins (BTC, ETH) and USD stablecoin earn
+          (USDT/USDC @ e.g. 5-8% p.a. in USD + IDR FX gain!).
+
+  C. Bank & Platform Summary Rollup (1-Tap Group By Bank/Platform):
+     - Lets user toggle [By Asset] vs. [By Bank/Platform] to see exact total value,
+       average actual % p.a., and Should-vs-Actual gap per bank/broker/exchange
+       (e.g., "BCA: Rp 12M (3.2% p.a.) | Antam: Rp 15.8M (17.0% p.a.) | Stockbit: Rp 24M | Pintu: Rp 18M").
+
+4.8 Stock (Saham) P/E Ratio & Simple Valuation Analyzer (Equity-Only, Zero Clutter)
+  Shown cleanly ONLY on Stocks & ETFs (hidden for Gold, Bank & Crypto so zero clutter):
+
+  A. Core P/E Ratio Metrics Tracked Per Stock:
+     - Current P/E Ratio     : current_pe = current_price / eps_ttm
+                               (auto-fetched in lightweight cache + 1-tap offline edit!)
+     - Buy-Time P/E Snapshot : buy_pe_snapshot (captured on buy date so you know
+                               whether the stock got cheaper or pricier since purchase)
+     - 5Y Historical Median  : pe_5y_median (benchmark for fair valuation)
+     - Earnings Yield (% p.a.): earnings_yield_pct = (1 / current_pe) * 100
+       -> Easy comparison straight to Bank Deposito % p.a.!
+          (e.g., P/E 10x = 10.0% Earnings Yield vs. Bank Deposito 5.0% p.a.)
+
+  B. Instant 3-Second Valuation Badge:
+     - [CHEAP / DISCOUNT]    : current_pe > 0 AND current_pe < 0.85 * pe_5y_median
+     - [FAIR VALUE]          : current_pe within 0.85x - 1.15x of pe_5y_median
+     - [EXPENSIVE / PRICY]   : current_pe > 1.15 * pe_5y_median (higher pullback risk)
+     - [LOSS / NEGATIVE EPS] : eps_ttm <= 0 (no positive P/E -> flagged higher risk!)
+
+  C. Plain-Language Tooltip (?) for Everyday Users:
+     - "P/E 12x means you pay Rp 12 for every Rp 1 of annual profit (~8.3% earnings
+        yield). Lower than its 5-year median (15x) = buying at a 20% discount!"
+
+4.9 Promotion Valuation & True Effective Yield Tracker (Bank, Gold, Stocks, Crypto & CC)
+  Measures the REAL Rupiah & % p.a. value of promotions (cashback, boosted interest,
+  bonus gold/coins, CC discounts, 0% cicilan fees) so you always know if a promo is
+  genuinely WORTH IT or a hidden TRAP!
+
+  A. Investment & Bank Promo Valuation (Optional 1-Tap [+ Promo] on Any Lot):
+     Fields:
+       - promo_type          : BOOSTED_PA | CASHBACK | BONUS_UNITS | VOUCHER | ZERO_FEE
+       - promo_bonus_idr     : Direct cashback / bonus gold / coin value in IDR
+       - promo_rate_pa_pct   : Temporary boosted rate (e.g., 8.5% p.a. Bank/Staking)
+       - base_rate_pa_pct    : Normal rate after promo expires (e.g., 4.5% p.a.)
+       - promo_end_date      : Expiry date of promo (optional)
+       - promo_cost_fee_idr  : Any admin fee, spread, or lock-up fee (default: 0)
+
+     Formulas:
+       net_promo_gain_idr = promo_bonus_idr + extra_promo_interest_idr - promo_cost_fee_idr
+
+       effective_pa_with_promo (%) =
+         ((net_base_profit_idr + net_promo_gain_idr) / cost_basis_idr)
+         * (365 / days_held) * 100
+
+     Instant 3-Second Promo Verdict:
+       - [▲ WORTH IT]  : Effective % p.a. beats base benchmark after tax & fees
+                         (e.g., "Rp 20M locked 90d + Rp 200k cashback = +4.0% extra p.a.!")
+       - [▼ TRAP / LOW]: Hidden admin fee, cap, or spread cancels out the promo
+                         (e.g., "0% Cicilan + Rp 250k admin fee = actually 8.3% effective cost!")
+
+     Promo Expiry Alert (Automatic Local Reminder):
+       - Fires 3 days before `promo_end_date` (offline-capable!):
+         "SeaBank 8.5% promo ends in 3 days -> drops to 4.5% p.a. Review Rp 20M?"
+
+  B. Daily Spending & Credit Card Promo Savings Valuation (Optional):
+     - Optional 1-tap [Promo/Cashback] field on any Spend/CC row:
+       * Paid Rp 100k, Cashback Rp 20k -> Net Effective Cost: Rp 80k (20% saved).
+       * Rolls up Total Promo Value Earned (Per Month & Per Year) on the dashboard.
+     - Zero-Conflict Guarantee: Verified cashback/discount NEVER inflates `Gaji`
+       and NEVER double-counts against `CC_Bill_Pending`.
+
+  C. Web-Sourced "Most Worth-It Promo" Auto-Recommender (Promo Radar)
+     Automatically discovers and ranks the MOST WORTH-IT active promotions from
+     official web sources across Banks/Deposito, SBN, Gold, Stocks, Crypto & CC:
+
+     1. How It Stays Ultra-Light & Offline-Safe (Obeys Core Law #6):
+        - The mobile app NEVER scrapes websites directly (0% RAM/battery bloat).
+        - Lightweight Edge backend aggregates & verifies public official promo pages
+          (Bank promos, SBN offers, Pegadaian/Antam/Pluang Gold, Stockbit/Ajaib/IBKR,
+          OJK/Bappebti-regulated Crypto earn, CC dining/fuel cashbacks) once daily
+          into a tiny (< 20 KB) `promo_radar_cache` JSON synced to device!
+        - Works offline from last cached list with source link & expiry date.
+
+     2. Strict Objective Ranking Formula (ZERO Paid Ads / ZERO Sponsored Bias):
+        - Ranks strictly by TRUE NET EFFECTIVE VALUE after tax, lock-up, min deposit,
+          cashback cap, and admin/spread fees:
+            Promo_Worth_Score (0-100) =
+                0.45 * Net_Effective_PA_Or_Cashback_Pct
+              + 0.25 * Safety_Regulation_Score (OJK / Bappebti / LPS Guarantee Check)
+              + 0.20 * Liquidity_And_Low_Friction (Short lock-up, no hidden fees)
+              + 0.10 * Personal_Fit (Matches user's Free_Liquid_Cash & top spend categories!)
+
+     3. Built-In Safety & LPS / OJK Guardrails (Obeys Core Law #9):
+        - Every bank/deposito promo displays an automatic safety badge:
+            * [LPS GUARANTEED]       : Rate <= LPS ceiling & bank is LPS member
+            * [ABOVE LPS CAP - RISK] : High promo rate (> LPS cap) clearly warned!
+            * [OJK / REGULATED]      : Verified licensed broker / exchange / SBN
+        - Never recommends locking money into promos if `Free_Liquid_Cash <= 0`
+          or if Date-5 Credit Card bill is not yet covered!
+
+     4. Personalized 3-Second Glance Output (Examples):
+        * BANK   : "SBN / Deposito Promo · Net 6.1% p.a. [LPS/GOV SAFE] · +Rp 305k/6mo on Rp 10M"
+        * GOLD   : "Gold Cashback Promo  · +2.5% Bonus [OJK] · Cuts Buyback Spread in half"
+        * CC/PAY : "Fuel/Dining CC Promo · 10% Cashback (Cap 50k) · Saves ~Rp 150k/mo on your spend"
+        * CRYPTO : "USDT Earn Promo      · 7.5% p.a. USD (30d) · Auto-alerts 3d before drop to 3.5%"
+        - Includes 1-tap [Source Link] to verify official T&C and 1-tap [+ Track Promo]
+          to copy it straight into your personal Promo Tracker (Section 4.9A)!
+
+
+5. CREDIT CARD REMINDER SYSTEM (BEFORE DATE 5 EVERY MONTH)
+--------------------------------------------------------------------------------
+5.1 Calm Automated Schedule Rules (Polite, Never Spammy)
+  Every month, ONLY if CC_Bill_Pending > 0 (stops immediately once marked Paid):
+    - Day 28-31 (Prev Month) : In-App Banner ONLY (zero push notification)
+    - Day 1 (09:00)          : 1 soft reminder ("CC bill Rp X due before Date 5 — 4d left")
+    - Day 3 (09:00)          : 1 gentle reminder (ONLY if still unpaid)
+    - Day 4 (09:00)          : 1 clear reminder ("Tomorrow is Date 5 — CC bill Rp X")
+    - Day 5 (09:00)          : 1 final due-date reminder (only if still unpaid)
+    * Lock-screen quick actions: [Mark Paid] | [Snooze 1 Day] (zero need to open app!)
+    * NEVER pings multiple times per day unless user explicitly turns on "Strict Mode".
+
+5.2 Smart Payment Readiness Check
+  - Compares Cash_Available vs CC_Bill_Pending.
+  - If Cash_Available < CC_Bill_Pending:
+    Triggers early warning on Day 25+ ("Cash shortage of Rp Y for upcoming CC bill!").
+  - One-tap [MARK CC PAID] button:
+    - Records payment, resets monthly CC reminder until next cycle, updates cash balance.
+  - Supports multiple Credit Cards (each with customizable statement date & due date,
+    defaulting to "Pay Before Date 5").
+
+5.3 Billing Cycle Cut-Off & Credit Card Installments (Cicilan 0%)
+  - Statement Cut-Off Date Support (per card):
+    * Example: Card cut-off = Date 20, Pay Reminder = Before Date 5.
+    * Spending on Date 18 -> Added to CURRENT bill due before next Date 5.
+    * Spending on Date 22 -> Automatically routed to NEXT month's CC cycle so
+      your current bill before Date 5 stays 100% accurate.
+  - Installment (Cicilan) Auto-Splitter:
+    * When logging a CC purchase, optional 1-tap toggle: [Full] | [3x] | [6x] | [12x].
+    * Example: Laptop Rp 12,000,000 on 6x Cicilan -> Automatically adds Rp 2,000,000
+      to each of the next 6 monthly CC bills and factors it into future cashflow
+      recommendations!
+  - Multi-Card Unified View:
+    * Top banner shows combined total across all cards ("Total CC Due <5th: Rp X").
+    * Tapping expands simple list: [BCA Rp 800k [Paid]] [Mandiri Rp 400k [Paid]].
+
+5.4 Global Calm Notification Policy (Zero Spam Across All Features)
+  Rule: Notifications MUST be helpful, minimal, and NEVER disturbing.
+    1. Hard Cap (Max 1 Push / Day):
+       - Even if multiple reminders fall on the same day (e.g., CC reminder +
+         Promo Expiry), they bundle into ONE single concise notification.
+    2. Automatic Quiet Hours (Default 21:00 - 08:00):
+       - Zero pings at night, during Do Not Disturb, or while driving in CarPlay /
+         Android Auto (car audio plays ONLY when user taps Daily Briefing).
+    3. Silent In-App Badges by Default for Non-Urgent Insights:
+       - Promo Radar, Macro Risk shifts, FX Break-Even, Saham Screener, and
+         Weekly/Monthly spending tips live quietly inside the app (NO push ping
+         unless the user explicitly opts in per category).
+    4. 1-Tap Notification Control (3 Simple Modes in Settings):
+       - [ Calm (Default) ] : Unpaid CC before Date 5 (max 1/day) + 3-day Promo Expiry
+       - [ Essential Only ] : ONLY unpaid CC on Day 3 & Day 4; zero other pushes
+       - [ Silent / Off   ] : Zero push notifications ever (100% in-app badges only)
+
+
+6. APPLE CARPLAY & ANDROID AUTO INTEGRATION
+--------------------------------------------------------------------------------
+Driving safety rules (Apple CarPlay Entitlements & Android Auto Car App Library)
+restrict complex text/charts while driving. Therefore, CarPlay & Android Auto
+must be Voice-First, Glanceable, and Ultra-Minimal:
+
+6.1 Supported Car Modes & Features
+  A. Voice Quick-Logging (Siri Shortcuts / App Intents & Google Assistant)
+     - User says: "Hey Siri / Hey Google, log spend 100 ribu bensin credit card"
+     - App parses amount, category (Transport/Fuel), payment method (CC),
+       saves locally, and speaks confirmation: "Logged 100,000 Rupiah for Fuel
+       on Credit Card. Remaining daily budget is 150,000 Rupiah."
+
+  B. Car Dashboard Glanceable Summary (Audio Briefing + Simple List Template)
+     - 1-Tap "Daily Money Briefing" (Text-to-Speech while driving):
+       * Today's remaining safe daily spend (status-only if Privacy Blur is ON)
+       * Credit card bill countdown (especially days 1-4 before date 5)
+       * USD/IDR quick rate & portfolio Untung/Rugi headline
+     - Voice-First Nominal Input (Default, respects Core Law #4):
+       * Tap [Voice Log] -> speak nominal + optional tag ("50 ribu bensin").
+     - Optional User-Defined Car Shortcuts (Empty by default; max 4 buttons ONLY
+       if user explicitly creates personal shortcuts in Settings).
+
+  C. Technical Integration Note
+     - iOS: SiriKit / App Intents + CarPlay Information/Quick-Action Template
+       (Note: Apple requires CarPlay entitlement approval; App Intents / Siri
+       works natively in CarPlay immediately without special entitlement barriers,
+       making Voice + Audio Briefing the fastest Phase-1 release!).
+     - Android: Android for Cars App Library (Template-based UI) + Google Assistant
+       App Actions.
+
+
+7. SMART RECOMMENDATIONS: SPENDING (WEEK/MONTH/YEAR), GLOBAL MACRO FIT & SAHAM PROBABILITY
+--------------------------------------------------------------------------------
+7.1 Multi-Timeframe Spending (Pengeluaran) Review & Recommendations
+  The app analyzes what you have ALREADY SPENT across 3 instant tabs:
+    [ Per Week ]   [ Per Month ]   [ Per Year ]
+
+  A. PER WEEK (Weekly Course-Correction)
+     - Compares actual 7-day spending vs. Ideal Weekly Allowance & 4-week average.
+     - Detects micro-leaks early (e.g., "Coffee & Delivery jumped +32% this week").
+     - Actionable Output:
+       "You spent Rp 1,150,000 this week (Rp 200k over ideal weekly target).
+        Hold daily spend to Rp 110,000/day next week to auto-recover."
+
+  B. PER MONTH (Payday Cycle & CC Control)
+     - Compares full-month spending against monthly Gaji + other inflows.
+     - Tracks Burn Rate Pace:
+         Pace_Ratio = (% of Monthly Budget Spent) / (% of Month Elapsed)
+           * <= 0.90   : [ON TRACK / SURPLUS]
+           * 0.91-1.10 : [BALANCED]
+           * > 1.10    : [OVERSPENDING WARNING] -> auto-tightens daily safe limit
+     - Checks Credit Card share vs. safe cap (recommended <= 20-25% of Gaji before Date 5).
+     - Identifies fastest-growing expense category compared to prior 3 months.
+
+  C. PER YEAR (Rolling 12-Month & YTD Wealth Impact)
+     - Aggregates total annual Pengeluaran vs. annual Gaji, bonus/THR & dividends.
+     - Lifestyle Creep Detector:
+       Flags if yearly spending growth % > yearly income growth % or > inflation %.
+     - Annualized Opportunity Cost Engine:
+       "Your discretionary/non-essential spend averaged Rp 2.2M/month = Rp 26.4M/year
+        ($1,571/yr). Trimming just 15% (Rp 330k/mo) and investing into high-probability
+        quality stocks/ETFs (~10% CAGR) builds ~Rp 25.5M extra wealth in 5 years."
+     - Seasonal Memory: Reminds ahead of recurring annual spikes (holidays, taxes, insurance).
+
+7.2 Global Macroeconomics Spending Alignment ("Is My Spending Ideal for Global Macro?")
+  Directly evaluates your actual Weekly / Monthly / Yearly spending against live
+  Global Macroeconomic conditions and gives a clear verdict:
+    - [ IDEAL FOR GLOBAL MACRO ]          (Green)  : Safe to maintain normal ratios
+    - [ CAUTION: TIGHTEN SPENDING ]       (Yellow) : Trim lifestyle, increase cash/USD
+    - [ NOT IDEAL: DEFENSIVE MODE NEEDED ] (Red)   : High macro risk + overspending
+
+  Dynamic Macro-Adjusted Ideal Budget Ratios (Auto-Shifts with Global Economy):
+    1. Calm Global Expansion (Low inflation, stable/falling Fed rate, stable USD/IDR):
+         Needs 50% | Lifestyle/CC 20% | Invest 20% | Cash Buffer 10%
+    2. Global Tightening / FX Stress (High Fed rate, rising DXY, USD/IDR weakening, oil up):
+         Needs 48% | Lifestyle/CC 12-15% | Quality/USD Invest 25% | Liquid Buffer 12-15%
+    3. Global Recession / High Inflation Warning (Macro Score >= 70):
+         Needs 45-48% | Lifestyle/CC <= 10% | Defensive/USD/Gold 22% | Cash Buffer 20%
+
+  Example Verdict Output:
+    "GLOBAL MACRO SPENDING VERDICT: [NOT IDEAL - TIGHTEN LIFESTYLE]
+     Why: US Fed rates remain elevated, DXY & USD/IDR are trending up (+4.1% 90D),
+     and global energy/food inflation risk is rising. Your monthly lifestyle+CC spend
+     is 26% of Gaji (ideal cap in this global macro regime is 15%).
+     Action: Cut Rp 275k/week from discretionary spend -> add Rp 600k/mo to liquid
+     cash reserve and Rp 500k/mo to USD-resilient investments."
+
+7.3 Stock (Saham) Investment Probability Engine ("Low-Risk, High-Return Asymmetric Screener")
+  Important Principle: No stock has zero risk or guaranteed return. Instead, the
+  engine screens Indonesian (IDX / IHSG) & Global/US stocks/ETFs for HIGH PROBABILITY,
+  ASYMMETRIC RISK-REWARD setups (strong downside protection + solid upside potential).
+
+  A. Quantitative Scoring Factors per Saham (0-100 Composite Score):
+     1. Downside Safety / Low-Risk Score (35% weight):
+        - Low Debt-to-Equity (DER), positive Free Cash Flow, high ROE consistency
+        - Lower historical volatility (Beta <= 1.0) & shallower 3-year max drawdown
+        - Reliable dividend yield cushion (e.g., 4-7% dividend on IDX blue chips)
+     2. Valuation Margin of Safety (25% weight):
+        - Current P/E & P/BV trading below 5-year historical median ("buying at discount")
+     3. Return & Earnings Momentum (25% weight):
+        - Consistent 3-5Y revenue/EPS growth + total return (price + dividend CAGR)
+     4. FX / Macro Resilience Bonus (15% weight):
+        - Favors USD-denominated ETFs/stocks (e.g., S&P 500, US Dividend/Quality ETFs)
+          OR Indonesian exporters / commodity / strong-moat banks that hold up well
+          against Rupiah depreciation!
+
+  B. Probability & Risk-Reward Output Per Stock (Simple Card):
+     - Risk Rating            : [LOW RISK] | [MODERATE] | [HIGH RISK]
+     - Asymmetric Score       : e.g., 84 / 100 (High Risk-Adjusted Efficiency / Sharpe)
+     - Est. 12M Win Probability: e.g., "~76% historical 12M positive-return probability"
+                                (calculated from rolling 12M historical win rate + valuation band)
+     - Expected Range (12M)   : e.g., "Est. Upside +12% to +18% vs Downside -5% to -7%"
+     - USD-Adjusted Check     : "Beats 5Y avg Rupiah depreciation? [YES - REAL USD GAIN]"
+     - Suggested Entry Style  : "DCA gradually (e.g., Rp 1M/mo) - avoid all-in lump sum"
+
+  C. Built-In Guardrail / Disclaimer
+     - Clearly displayed as a quantitative probability & screening tool (not guaranteed
+       profit or licensed financial advice); always pairs suggestions with diversification
+       and position-size caps (e.g., max 10-15% per single stock).
+
+
+8. MACRO-ECONOMICS ANALYSIS ENGINE
+--------------------------------------------------------------------------------
+Lightweight background data fetcher (caches locally, refreshes 1-2x/day so app
+stays super light and works offline).
+
+8.1 Key Macro Indicators Tracked
+  - USD/IDR Spot Rate & Trends (7D, 30D, 90D, 1Y % change, 52-week high/low)
+  - US Dollar Index (DXY) & US 10-Year Treasury Yield (global liquidity pressure)
+  - Bank Indonesia Rate (BI-Rate) vs US Federal Reserve Rate (Fed Funds Rate)
+    -> Computes Interest Rate Spread (BI Rate - Fed Rate)
+  - Indonesia CPI Inflation, US CPI Inflation & Global PMI / Recession Stress
+  - Gold Price (XAU/USD & IDR per gram)
+  - Equity Benchmarks: IHSG (IDX Composite) & S&P 500
+  - Crude Oil (Brent/WTI) -> leading indicator for domestic transport/food costs
+
+8.2 Macro-to-Personal Impact Rules (Auto-Analyzer)
+  The app does NOT just dump news; it translates macro numbers into personal
+  finance actions:
+
+  Rule 1: Rupiah Weakening Alert (USD/IDR rises > 3% in 90 days)
+    - Impact on Portfolio: Re-evaluates all IDR investments in USD terms.
+    - Recommendation: "Rupiah weakened X% vs USD. Increase USD-denominated
+      assets or Gold allocation via DCA (Dollar-Cost Averaging) rather than lump sum."
+
+  Rule 2: Shrinking BI-Fed Interest Spread / Hawkish Fed
+    - Signal: Capital outflow risk -> potential IDR volatility ahead.
+    - Recommendation: "Keep higher liquidity in high-yield IDR money market / SBN
+      or USD deposits; avoid over-leveraging Credit Card debt."
+
+  Rule 3: Rising Inflation / Oil Price Spike
+    - Signal: Daily needs (food, fuel, logistics) likely to creep up 3-8%.
+    - Recommendation: "Macro inflation trend rising. Consider adding a +5% buffer
+      to next month's Daily Needs ideal budget."
+
+  Rule 4: High Real Interest Rate Environment (BI Rate >> Indonesia Inflation)
+    - Signal: Fixed income / SBN / Deposito offers strong real IDR yield.
+    - Recommendation: "Safe IDR yields are attractive relative to inflation for
+      short-term cash & CC reserve funds."
+
+  Rule 5: Macro Risk Score (Simple 0-100 Gauge)
+    - Combines FX volatility, inflation trend, and rate spread into a simple
+      traffic-light summary:
+        [GREEN: Calm]  |  [YELLOW: Caution / Hedge FX]  |  [RED: Defensive Cash & USD]
+
+8.3 Simple Macro & Advice Screen Wireframe (Tab 3)
+  +--------------------------------------------------+
+  |  GLOBAL MACRO: [YELLOW: HEDGE FX]   Score: 62/100|
+  |  USD/IDR: 16,800 (+4.1% 90D) | DXY: 105.4        |
+  |  BI Rate: 6.00% | Fed: 4.50% | ID/US CPI: 2.8/3.1|
+  +--------------------------------------------------+
+  |  SPENDING REVIEW:  [Week]  (o)[Month]  [Year]    |
+  |  Global Macro Fit: [NOT IDEAL - TIGHTEN 10%]     |
+  |  Spent: Rp 11.4M / Rp 15M  | CC: 26% (Cap: 15%)  |
+  |  Yearly Pace: +Rp 18M/yr saveable if trimmed 15% |
+  +--------------------------------------------------+
+  |  LOW-RISK / HIGH-PROBABILITY SAHAM PICKS (DCA)   |
+  |  * VOO (US)  P/E 22x [FAIR]  | 78% Prob | USD +  |
+  |  * BBCA (ID) P/E 19x [CHEAP] | 74% Prob | Div +  |
+  |  * SCHD (US) P/E 15x [CHEAP] | 76% Prob | USD +  |
+  +--------------------------------------------------+
+  |  TOP ACTION RECOMMENDATIONS                      |
+  |  1. Pay CC Rp 1.2M before Date 5 (3 days left).  |
+  |  2. Weekly spend +22% high -> cap Rp 115k/day.   |
+  |  3. Global macro tight -> raise cash/USD buffer. |
+  +--------------------------------------------------+
+
+8.4 Macro Risk Score Formula & Lightweight Data Feeds
+  A. Deterministic Macro Risk Score (0 = Very Calm, 100 = High Defensive Risk):
+     Macro_Score =
+         0.35 * FX_Pressure_Score       (USD/IDR 90D depreciation & distance to 52W high)
+       + 0.25 * Rate_Spread_Score       (Narrowing BI Rate - Fed Rate spread risk)
+       + 0.25 * Inflation_Cost_Score    (ID CPI + Oil 90D trend impacting daily needs)
+       + 0.15 * Market_Stress_Score     (IHSG drawdown vs Gold/USD safe-haven surge)
+
+     Traffic-Light Mapping:
+       -  0 - 39 : [GREEN  - CALM]          Normal growth & balanced IDR/USD invest
+       - 40 - 69 : [YELLOW - HEDGE FX]      Gradually increase USD/Gold DCA & watch CC
+       - 70 -100 : [RED    - DEFENSIVE]     Prioritize liquid cash, USD/Gold hedge, cut lifestyle
+
+  B. Lightweight Offline-Resilient Data Feeds (Refreshed 1-2x/day):
+     - USD/IDR Spot & History   : Open FX / BI Kurs / ECB fallback API
+     - Market Prices            : Yahoo Finance / Stooq lightweight JSON proxy
+                                  (BBCA.JK, VOO, XAUUSD, ^JKSE, ^GSPC, BZ=F)
+     - Policy Rates & CPI       : Cached lightweight monthly JSON (BI Rate, Fed Rate,
+                                  BPS Indonesia CPI, US CPI)
+     - Offline Behavior         : App NEVER blocks on network. Always computes instantly
+                                  from last cached rates and shows tiny timestamp ("FX: 2h ago").
+                                  User can also manually override USD/IDR rate in 1 tap!
+
+
+9. PROPOSED LIGHTWEIGHT DATA MODEL (LOCAL SQLITE SCHEMA DRAFT)
+--------------------------------------------------------------------------------
+  Table: transactions
+    - id, timestamp, type (INFLOW | OUTFLOW | INVEST | CC_PAY)
+    - input_currency (IDR | USD), amount_idr (REQUIRED > 0), amount_usd (REQUIRED > 0), fx_rate_snapshot
+    - category (NULLABLE / optional), payment_method (CASH, DEBIT, CREDIT_CARD, EWALLET), card_id (nullable)
+    - installment_plan_id (nullable), promo_savings_idr (default 0), note (NULLABLE), is_recurring, cc_cycle_month
+
+  Table: credit_cards
+    - id, card_name (e.g., BCA, Mandiri), cutoff_day, reminder_before_day (default: 5)
+    - credit_limit_idr, is_active
+
+  Table: recurring_rules
+    - id, label, type, amount_idr, currency, category, payment_method
+    - frequency (MONTHLY | WEEKLY), trigger_day, auto_post_flag, remaining_months (for cicilan)
+
+  Table: investment_lots
+    - id, asset_symbol, asset_name
+    - asset_type (BANK_DEPOSITO, SBN_BOND, GOLD, STOCK_ID, STOCK_US, ETF, CRYPTO, USD_CASH)
+    - bank_or_platform (NULLABLE, e.g., BCA, SeaBank, Antam, Pegadaian, Stockbit, IBKR, Pintu, Binance)
+    - native_currency (IDR | USD), units (grams / shares / coins / principal), buy_price_native
+    - expected_pa_pct (NULLABLE), tax_pct (default 0, e.g., 20 for deposito, 10 for SBN)
+    - buy_pe_snapshot (NULLABLE, equity-only), buy_fx_rate_usdidr, cost_basis_idr, cost_basis_usd, buy_date
+
+  Table: investment_events (Dividends, Interest, Staking & Partial Sells)
+    - id, lot_id, event_type (DIVIDEND | INTEREST | STAKING | PROMO_BONUS | SELL), event_date
+    - units_sold, amount_native, fx_rate_at_event, realized_pnl_idr, realized_pnl_usd
+
+  Table: promotions (Optional Promo Valuation & Expiry Tracking)
+    - id, linked_type (INVEST_LOT | TRANSACTION), linked_id
+    - promo_type (BOOSTED_PA | CASHBACK | BONUS_UNITS | VOUCHER | CICILAN_FEE)
+    - promo_bonus_idr, promo_cost_fee_idr, promo_rate_pa_pct, base_rate_pa_pct
+    - promo_end_date (NULLABLE - triggers 3-day local expiry reminder), effective_pa_pct
+
+  Table: promo_radar_cache (Web-Sourced Verified "Most Worth-It" Promos - < 20 KB)
+    - id, category (BANK | SBN | GOLD | STOCK | CRYPTO | CC_SPEND), provider_name
+    - title, promo_rate_pa_pct, base_rate_pa_pct, cashback_pct, cashback_cap_idr
+    - min_deposit_idr, lockup_days, admin_fee_idr, true_effective_pa_pct
+    - safety_badge (LPS_SAFE | ABOVE_LPS_RISK | GOV_SBN | OJK_REGULATED)
+    - worth_score (0-100), valid_until_date, official_source_url, updated_at
+
+  Table: market_fx_cache
+    - symbol (USDIDR, GOLD_IDR_GRAM, GOLD_BUYBACK_IDR_GRAM, DXY, US10Y, XAUUSD, IHSG, SPX, BTCUSD, ETHUSD, BI_RATE, FED_RATE, ID_CPI, US_CPI, BRENT)
+    - latest_value, change_7d_pct, change_30d_pct, change_90d_pct, updated_at
+
+  Table: stock_screener_cache (Low-Risk / High-Return Probability Saham Watchlist)
+    - symbol, market (IDX | US), risk_tier (LOW | MODERATE | HIGH)
+    - composite_score (0-100), win_prob_12m_pct, est_upside_pct, est_downside_pct
+    - current_pe, pe_5y_median, pe_vs_5y_median, eps_ttm, earnings_yield_pct
+    - roe_pct, der_ratio, dividend_yield_pct, max_drawdown_3y_pct
+    - beats_idr_depreciation_flag, updated_at
+
+  Table: budget_rules & app_settings
+    - payday_date (default: 25 or 1), default_input_mode (IDR_X1K | USD | IDR_EXACT)
+    - smart_autodetect_idr_flag, privacy_blur_flag
+    - notification_mode (CALM | ESSENTIAL | OFF), quiet_hours_start (21:00), quiet_hours_end (08:00)
+    - language (ID | EN), theme_mode (SYSTEM | LIGHT | DARK | OLED), ui_density (SIMPLE | DETAIL)
+    - month_key, expected_gaji_idr, needs_pct, lifestyle_pct, invest_pct, buffer_pct
+    - cc_reminder_day (default: 5), cc_bill_paid_flag
+
+  Table: quick_presets (OPTIONAL - can be completely empty)
+    - id, label, type, default_amount_idr (NULLABLE - nominal still entered by user)
+    - default_currency, category, payment_method, show_in_car_mode
+
+
+10. PRIVACY, SECURITY & LIGHTWEIGHT BACKUP
+--------------------------------------------------------------------------------
+  - Local-First Privacy   : Financial data lives on the user's phone by default;
+                            NO forced cloud account required to start using the app.
+  - Fast Biometric Lock   : Optional Face ID / Touch ID / Fingerprint (< 150ms unlock).
+  - 1-Tap Privacy Blur    : Eye icon on top bar hides all Rp / $ amounts instantly
+                            when opening the app in public or in the car with passengers.
+  - Zero-Lock-In Export   : 1-tap export to CSV (Excel-ready) or JSON backup;
+                            optional encrypted iCloud / Google Drive personal backup.
+
+
+11. RECOMMENDED TECH STACK (SUPER LIGHT, CROSS-PLATFORM, CAR-READY)
+--------------------------------------------------------------------------------
+  Option A (Recommended - Best Balance of Speed, Single Codebase & Native Feel):
+    - Mobile App  : Flutter (compiles to native ARM machine code, 60/120fps, tiny runtime)
+                    with native Swift/Kotlin bridges for CarPlay / Android Auto & Widgets
+    - Local DB    : SQLite (via Drift) + SharedPreferences/MMKV for instant startup cache
+    - Backend/API : Optional lightweight Edge API (Cloudflare Workers / FastAPI)
+                    only for cached FX, market prices, and macro economic feeds
+                    (user financial data stays private & local-first on device)
+
+  Option B (Ultra-Native Minimum Size):
+    - iOS         : Swift + SwiftUI + SwiftData + App Intents (CarPlay/Siri native)
+    - Android     : Kotlin + Jetpack Compose + Room + Car App Library
+    - Shared Logic: Kotlin Multiplatform (KMP) or Rust core calculation library
+                    for identical auto-calculation, FX P&L, and macro rules.
+
+
+12. IMPLEMENTATION ROADMAP (PHASED BUILD PLAN)
+--------------------------------------------------------------------------------
+  Phase 1 - Core Speed, Simple Front UI & Cashflow MVP
+    [ ] Ultra-fast local DB & single-screen simple front UI
+    [ ] Smart Auto-Multiplier input ("45" -> Rp 45,000 / "$45" -> $45 / "45+15" math)
+    [ ] Inline 1-tap Click-Edit-Delete (with 3-sec Undo, no blocking popups)
+    [ ] Custom payday cycle (Gaji date), recurring rules & safe daily spend calculation
+    [ ] Credit Card tracking (cut-off date, cicilan) + reminders before Date 5 every month
+
+  Phase 2 - Investment FX, Gold IDR/Gram & Universal p.a. / Bank Engine
+    [ ] Simple Click-Edit-Delete portfolio tracker (Gold, Bank/Deposito, Stocks, Crypto)
+    [ ] Live USD/IDR + Rupiah Gold/gram (Spot & Buyback) fetch + offline manual override
+    [ ] Universal p.a. & Bank/Platform tracker ("Should Have Gotten vs. Currently Get" gap)
+    [ ] Dual P/L engine (Nominal IDR vs Real USD, FX Break-Even rate & Exposure Gauge)
+
+  Phase 3 - Recommendations, Saham Probability & Global Macro Analyzer
+    [ ] Multi-timeframe spending analyzer & recommendations (Per Week, Per Month, Per Year)
+    [ ] Global Macro Spending Alignment verdict ("Ideal vs Caution vs Not Ideal for Global Macro")
+    [ ] Low-Risk / High-Return Probability Saham Screener (IDX & US quality/dividend/FX-resilient)
+    [ ] Macro dashboard & deterministic 0-100 Risk Score (USD/IDR, DXY, BI/Fed, CPI, Gold, IHSG, S&P)
+
+  Phase 4 - CarPlay, Android Auto, Widgets & Backup
+    [ ] iOS Siri App Intents + Home/Lock Screen Widgets + Privacy Blur mode
+    [ ] Android Auto Car App Library + Google Assistant voice logging
+    [ ] Hands-free "Daily Money & CC Briefing" audio mode + CSV/Encrypted Drive backup
+
+
+13. FUTURE EXPANSION ROADMAP (POST-MVP OPTIONAL MODULES & ANTI-BLOAT LAW)
+--------------------------------------------------------------------------------
+All future modules below are strictly OPT-IN (off by default unless enabled by
+user) so the core front UI stays ultra-simple, < 300ms fast, and 100% compliant
+with Core Law Section 1.2 (Zero Feature Conflicts).
+
+13.1 Phase 5 - Even Faster Zero-Friction Capture
+  A. On-Device Payment Notification Auto-Draft (BCA / Mandiri / CC / QRIS / E-Wallet)
+     - Reads bank/e-wallet/CC push notifications locally on device (zero bank login
+       or password sharing!).
+     - Creates a non-intrusive 1-tap [Confirm Rp 45,000] draft chip; if ignored or
+       dismissed, it NEVER modifies the ledger (obeys Core Law #3 & #4).
+  B. Offline Receipt Nominal Snap (On-Device OCR)
+     - Uses native Apple Vision (iOS) / Google ML Kit (Android) locally offline.
+     - Extracts ONLY the total nominal straight into the input box so user can
+       verify and tap [SAVE] in 1 tap (zero cloud upload, zero latency).
+  C. Apple Watch & Wear OS Quick Companion
+     - Wrist glance: Safe Daily Spend + Date-5 CC countdown + USD/IDR headline.
+     - Quick voice dictate ("45 ribu kopi") synced straight to local phone ledger.
+
+13.2 Phase 6 - Smarter FX, Macro & Decision Simulators
+  A. "Can I Afford This?" ("Boleh Beli Gak?") What-If Simulator
+     - Sandbox calculator (NEVER writes to ledger): enter any planned purchase
+       (cash or 3x/6x/12x cicilan) to preview exact impact on:
+         * Upcoming Date-5 Credit Card bill & cash readiness
+         * Remaining Safe Daily Spend
+         * Global Macro Spending Alignment Verdict (Ideal / Caution / Not Ideal)
+  B. FX Break-Even & Smart DCA Opportunity Alerts
+     - Alert when any IDR investment nears its USD/IDR Break-Even Rate (about to
+       flip from UNTUNG to RUGI in USD).
+     - Alert when USD/IDR dips into a favorable 30D/90D zone for USD/Gold DCA.
+  C. Real Net Worth Timeline (IDR vs. USD vs. Inflation-Adjusted)
+     - Single clean chart of Total Net Worth = (Liquid Cash + Investments - Unpaid CC)
+       across 1Y-5Y in Nominal IDR, Real USD, and Inflation-Adjusted Purchasing Power.
+  D. Indonesia SPT Tahunan Tax & Dividend Helper
+     - 1-tap annual summary grouping year-end holdings (Daftar Harta), dividends,
+       SBN coupons, and realized gains into clean CSV/PDF export for SPT reporting.
+
+13.3 Phase 7 - Optional Life & Household Separation
+  A. Goal Pockets ("Kantong Tujuan")
+     - Lock dedicated funds (Emergency Fund, Travel/USD, House/Car DP, THR/Holiday).
+     - Strictly excluded from `Free_Liquid_Cash` so goal savings are never spent by
+       mistake and never conflict with Date-5 CC coverage (obeys Core Law #9).
+  B. Shared Household / Partner Pocket (Opt-In)
+     - Share ONLY a chosen joint spending pocket (e.g., groceries/utilities) with a
+       partner via lightweight encrypted sync while personal Gaji, CC, and portfolio
+       remain 100% private.
+
+13.4 Anti-Bloat Guardrails (Permanently Excluded Features)
+  To guarantee the app stays super light (< 20 MB), < 300ms launch, and distraction-free:
+    - NO brokerage custody, payment gateway, or crypto wallet execution
+    - NO ads, paylater offers, loan upsells, or credit promotions
+    - NO social feeds, leaderboards, or gamified notification spam
+    - NO heavy 3D charts, webviews, or mandatory cloud account walls
+
+================================================================================
+END OF DRAFT MODEL v1.7
+================================================================================

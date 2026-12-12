@@ -1,0 +1,3696 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Cashflow &amp; Invest FX</title>
+  <style>
+/* Family-Friendly Clean Mobile UI — Light (Default), Soft Dark & OLED */
+:root {
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --card-2: #f4f6fa;
+  --border: #ebeef5;
+  --shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #0f9d8a;
+  --accent-soft: #e7f6f3;
+  --good: #16a34a;
+  --good-soft: #eaf8ef;
+  --warn: #d97706;
+  --warn-soft: #fef5e7;
+  --bad: #dc2626;
+  --bad-soft: #feeeed;
+  --blue: #0284c7;
+  --blue-soft: #e8f5fe;
+  --radius: 18px;
+  --nav-h: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f141b;
+  --card: #171f2b;
+  --card-2: #1e2938;
+  --border: #283548;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --good: #4ade80;
+  --good-soft: rgba(74, 222, 128, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.14);
+  --blue: #38bdf8;
+  --blue-soft: rgba(56, 189, 248, 0.14);
+}
+
+[data-theme="oled"] {
+  --bg: #000000;
+  --card: #0c1016;
+  --card-2: #131922;
+  --border: #202a37;
+  --shadow: none;
+  --text: #f8fafc;
+  --muted: #8b9bb0;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --good: #4ade80;
+  --good-soft: rgba(74, 222, 128, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.14);
+  --blue: #38bdf8;
+  --blue-soft: rgba(56, 189, 248, 0.14);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  font-size: 14px; line-height: 1.45;
+  overscroll-behavior-y: none;
+}
+
+.app-shell {
+  max-width: 480px; margin: 0 auto; height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--bg); position: relative;
+}
+
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; background: var(--card);
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.dot-live.offline { background: var(--warn); }
+.pill-mini {
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+  background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+}
+.top-actions { display: flex; gap: 6px; }
+.notif-btn { position: relative; }
+.notif-dot {
+  position: absolute; top: 6px; right: 6px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--warn); border: 1.5px solid var(--card);
+}
+.notif-tray {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 10px 14px 12px; box-shadow: var(--shadow);
+}
+.notif-item {
+  background: var(--card-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin-top: 8px;
+}
+.notif-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.banner-soft {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: 14px; margin-bottom: 10px;
+  border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow); font-size: 12px;
+}
+.quick-menu {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 8px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.more-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border);
+}
+.link-pill {
+  border: none; background: transparent; color: var(--muted);
+  font-size: 12px; font-weight: 600; padding: 4px 6px; border-radius: 8px; cursor: pointer;
+}
+.link-pill:hover { color: var(--accent); background: var(--accent-soft); }
+.more-box { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); }
+.hero-stats {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  font-size: 13px;
+}
+.icon-btn {
+  min-width: 36px; height: 36px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+  font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.text-btn { font-size: 12px; font-weight: 700; }
+
+.main-scroll {
+  flex: 1; overflow-y: auto; padding: 14px 14px calc(var(--nav-h) + 22px);
+  -webkit-overflow-scrolling: touch;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 15px 16px; margin-bottom: 14px;
+  box-shadow: var(--shadow); contain: layout style;
+}
+.hero-card { background: var(--card); }
+
+.hero-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.hero-big-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.hero-big-val { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi-box {
+  background: var(--card-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px 11px;
+}
+.kpi-label { font-size: 11px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.kpi-val { font-size: 15px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 11px 13px; border-radius: 14px; margin-bottom: 12px;
+  border: 1px solid var(--warn); background: var(--warn-soft); font-size: 12px;
+}
+.banner.danger { border-color: var(--bad); background: var(--bad-soft); }
+
+.seg-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  margin-bottom: 10px; padding: 4px; border-radius: 14px; background: var(--card-2);
+}
+.seg-btn {
+  min-height: 38px; border-radius: 10px; border: none;
+  background: transparent; color: var(--muted); font-weight: 700; font-size: 12px; cursor: pointer;
+}
+.seg-btn.active.spend { background: var(--card); color: var(--bad); box-shadow: var(--shadow); }
+.seg-btn.active.inflow { background: var(--card); color: var(--good); box-shadow: var(--shadow); }
+.seg-btn.active.invest { background: var(--card); color: var(--blue); box-shadow: var(--shadow); }
+
+.input-row { display: flex; gap: 7px; }
+#nominalInput {
+  flex: 1; min-width: 0; height: 50px; padding: 0 14px;
+  border-radius: 14px; border: 1.5px solid var(--border); background: var(--card-2);
+  color: var(--text); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+#nominalInput:focus { outline: none; border-color: var(--accent); background: var(--card); }
+.mode-btn {
+  height: 50px; padding: 0 11px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.save-btn {
+  height: 50px; padding: 0 18px; border-radius: 14px; border: none;
+  background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+.save-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.preview-line {
+  margin: 8px 2px 6px; font-size: 12px; min-height: 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.preset-row {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  flex-wrap: nowrap; margin-top: 8px; padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.preset-row::-webkit-scrollbar, .chip-scroll::-webkit-scrollbar { display: none; }
+.pay-row, .cicilan-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px;
+}
+.chip-radio {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card-2); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.chip-radio input { margin: 0; accent-color: var(--accent); }
+.mini-input {
+  width: 120px; height: 32px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px;
+}
+
+.mini-chip {
+  min-height: 32px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+  font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.mini-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+.section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 14px 4px 8px; font-size: 12px; font-weight: 800; color: var(--muted);
+}
+
+.list-stack { display: flex; flex-direction: column; gap: 9px; }
+.row-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 12px 13px; box-shadow: var(--shadow); contain: layout style;
+}
+.row-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+.row-left { min-width: 0; display: flex; align-items: center; gap: 10px; }
+.row-ico {
+  width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 17px;
+  background: var(--card-2); border: 1px solid var(--border);
+}
+.row-amt { font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.row-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.btn-del, .btn-pay, .btn-accent-sm, .btn-ghost-sm, .btn-danger-sm {
+  min-height: 32px; padding: 5px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.btn-danger-sm { border: none; background: var(--bad); color: #fff; }
+.btn-danger-sm:disabled { opacity: 0.4; cursor: not-allowed; }
+.multi-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; margin-bottom: 8px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.tx-check { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.chart-stack {
+  height: 12px; border-radius: 999px; background: var(--border);
+  overflow: hidden; display: flex; gap: 2px; margin: 8px 0 10px;
+}
+.chart-seg { height: 100%; transition: width 0.2s ease; }
+.chart-seg.in { background: var(--good); }
+.chart-seg.out { background: var(--bad); }
+.chart-seg.inv { background: var(--blue); }
+.chart-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.chart-item {
+  background: var(--card-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 7px 8px;
+}
+.chart-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+.date-group-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; font-weight: 800; color: var(--muted);
+  padding: 6px 4px 2px; margin-top: 4px;
+}
+.quick-amt-row { display: flex; gap: 6px; overflow-x: auto; margin: 4px 0 4px; scrollbar-width: none; }
+.quick-amt-row::-webkit-scrollbar { display: none; }
+.amt-chip {
+  height: 28px; padding: 0 11px; border-radius: 999px; flex-shrink: 0;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+  font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.amt-chip:active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.collapse-head {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 700; padding: 2px 0; cursor: pointer; text-align: left;
+}
+.search-input {
+  width: 100%; height: 38px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px;
+}
+.spark-7d {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+  align-items: end; height: 54px; margin-top: 10px; padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.spark-col { display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.spark-bar { width: 100%; max-width: 24px; min-height: 4px; border-radius: 5px; background: var(--accent); opacity: 0.75; }
+.spark-bar.peak { background: var(--bad); opacity: 0.9; }
+.spark-bar.empty { background: var(--border); opacity: 0.5; }
+.spark-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+.btn-del { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); }
+.btn-del:hover { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+.btn-pay { border: none; background: var(--warn); color: #fff; }
+.btn-accent-sm { border: none; background: var(--accent); color: #fff; }
+.btn-ghost-sm { border: 1px solid var(--border); background: var(--card-2); color: var(--text); }
+
+.inline-edit {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.inline-edit input, .inline-edit select {
+  height: 38px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 13px; width: 100%;
+}
+.inline-edit .full { grid-column: 1 / -1; }
+
+.badge {
+  display: inline-block; padding: 3px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.2px;
+}
+.badge.good { background: var(--good-soft); color: var(--good); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.info { background: var(--blue-soft); color: var(--blue); }
+
+.toolbar-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.chip-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.toolbar-actions { display: flex; justify-content: space-between; align-items: center; }
+
+.gauge-bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 8px 0; display: flex; }
+.gauge-idr { background: var(--warn); }
+.gauge-usd { background: var(--accent); }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; height: var(--nav-h);
+  background: var(--card); border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0); z-index: 20;
+}
+.nav-btn {
+  border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.nav-btn.active { color: var(--accent); }
+.nav-ico { font-size: 19px; line-height: 1; }
+
+.toast {
+  position: fixed; bottom: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%);
+  width: calc(100% - 28px); max-width: 452px;
+  background: #1e293b; color: #fff; border-radius: 14px; padding: 11px 14px; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+}
+.undo-btn {
+  border: none; background: var(--accent); color: #fff;
+  font-weight: 800; padding: 6px 13px; border-radius: 10px; cursor: pointer;
+}
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 40;
+}
+.modal-card {
+  width: 100%; max-width: 360px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 20px; padding: 16px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+}
+.qr-box {
+  display: flex; justify-content: center; padding: 10px;
+  background: #fff; border: 1px solid var(--border); border-radius: 14px;
+}
+.qr-url {
+  text-align: center; font-weight: 800; font-size: 13px;
+  color: var(--accent); word-break: break-all;
+}
+
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+.bad { color: var(--bad); }
+.info { color: var(--blue); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.hidden { display: none !important; }
+.blur-num { filter: blur(6px); user-select: none; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mt6 { margin-top: 6px; }
+.mt8 { margin-top: 8px; }
+
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Utility Bar (Ultra-Clean) -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="dot-live" id="netDot" title="Status"></span>
+        <strong>Cashflow</strong>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn notif-btn" id="btnNotif" title="Notifikasi Tenang" aria-label="Notifikasi">🔔<span id="notifDot" class="notif-dot hidden"></span></button>
+        <button class="icon-btn" id="btnBlur" title="Sembunyikan Angka" aria-label="Privacy Blur">👁</button>
+        <button class="icon-btn" id="btnMenu" title="Menu &amp; Wi-Fi QR" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Calm Interactive Notification Tray (Non-Intrusive) -->
+    <div id="notifTray" class="notif-tray hidden" role="region" aria-label="Notifikasi Tenang"></div>
+
+    <!-- Quick Tools Drawer (Hidden by default) -->
+    <div id="quickMenu" class="quick-menu hidden">
+      <button class="mini-chip" id="btnQrConnect" type="button">📱 HP QR</button>
+      <button class="mini-chip" id="btnAudio" type="button">🔊 Suara</button>
+      <button class="mini-chip" id="btnLang" type="button">ID</button>
+      <button class="mini-chip" id="btnTheme" type="button">◐ Tema</button>
+      <span class="pill-mini" id="netBadge">16,800</span>
+    </div>
+
+    <!-- Main Scroll Area -->
+    <main class="main-scroll" id="mainScroll">
+      <!-- TAB 1: HOME (CASHFLOW) -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="card hero-card" id="homeSummaryCard"></div>
+        <div id="ccReminderBanner"></div>
+
+        <!-- Ultra-Clean Entry Card -->
+        <div class="card entry-card">
+          <div class="seg-row" id="entryTypeRow">
+            <button class="seg-btn active spend" data-type="OUTFLOW">Keluar</button>
+            <button class="seg-btn inflow" data-type="INFLOW">Masuk</button>
+            <button class="seg-btn invest" data-type="INVEST">Invest</button>
+          </div>
+
+          <div class="input-row">
+            <input id="nominalInput" type="text" inputmode="decimal" autocomplete="off"
+                   placeholder="45 → Rp 45.000" aria-label="Nominal">
+            <button id="btnSaveEntry" class="save-btn" type="button" disabled>Simpan</button>
+          </div>
+          <div class="preview-line" id="nominalPreview">
+            <span class="muted">Ketik angka lalu Simpan</span>
+          </div>
+
+          <div class="quick-amt-row" id="quickAmtRow">
+            <button type="button" class="amt-chip" data-quick-amt="25">+25rb</button>
+            <button type="button" class="amt-chip" data-quick-amt="50">+50rb</button>
+            <button type="button" class="amt-chip" data-quick-amt="100">+100rb</button>
+            <button type="button" class="amt-chip" data-quick-amt="250">+250rb</button>
+          </div>
+
+          <div class="preset-row" id="presetRow"></div>
+
+          <div class="more-bar">
+            <button id="btnCurrencyMode" class="link-pill" type="button">IDR x1k</button>
+            <button id="btnToggleMore" class="link-pill" type="button">▾ Bayar / CC / Promo</button>
+          </div>
+
+          <div id="moreOptionsBox" class="more-box hidden">
+            <div class="pay-row" id="payMethodRow">
+              <label class="chip-radio"><input type="radio" name="payMethod" value="CASH" checked><span>Tunai</span></label>
+              <label class="chip-radio"><input type="radio" name="payMethod" value="CREDIT_CARD"><span>CC</span></label>
+              <label class="chip-radio"><input type="radio" name="payMethod" value="EWALLET"><span>E-Wallet</span></label>
+              <label class="chip-radio"><input type="radio" name="payMethod" value="DEBIT"><span>Bank</span></label>
+            </div>
+            <div class="cicilan-row hidden" id="cicilanRow">
+              <span class="muted small">Cicilan:</span>
+              <button class="mini-chip active" data-cicilan="1" type="button">Full</button>
+              <button class="mini-chip" data-cicilan="3" type="button">3x</button>
+              <button class="mini-chip" data-cicilan="6" type="button">6x</button>
+              <button class="mini-chip" data-cicilan="12" type="button">12x</button>
+            </div>
+            <div class="pay-row">
+              <input id="promoSaveInput" class="mini-input" style="flex:1" type="text" inputmode="decimal" placeholder="Cashback / Diskon (opsional)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Cashflow Chart (Keluar / Masuk / Invest) -->
+        <div class="card" id="homeChartCard"></div>
+
+        <!-- Recent Transactions + Search + Filter + Group by Date + Multi-Select Delete -->
+        <div class="section-head">
+          <span id="txListTitle">TERBARU</span>
+          <div style="display:flex;gap:4px;align-items:center">
+            <button type="button" class="link-pill" id="btnToggleSearch" title="Cari Catatan">🔍</button>
+            <button type="button" class="link-pill" id="btnTxGroupDate">📅 Per Tanggal</button>
+            <button type="button" class="link-pill" id="btnMultiSelect">☑ Pilih</button>
+          </div>
+        </div>
+        <div id="txSearchWrap" class="hidden" style="margin-bottom:8px">
+          <input id="txSearchInput" class="search-input" type="search" placeholder="Cari catatan (cth: kopi, bensin, gaji)...">
+        </div>
+        <div class="chip-scroll" id="txFilterRow" style="margin-bottom:8px">
+          <button type="button" class="mini-chip active" data-tx-filter="ALL">Semua</button>
+          <button type="button" class="mini-chip" data-tx-filter="OUTFLOW">Keluar</button>
+          <button type="button" class="mini-chip" data-tx-filter="INFLOW">Masuk</button>
+          <button type="button" class="mini-chip" data-tx-filter="INVEST">Invest</button>
+          <button type="button" class="mini-chip" data-tx-filter="CC">CC</button>
+        </div>
+        <div id="multiActionBar" class="multi-bar hidden">
+          <button type="button" class="btn-ghost-sm" id="btnSelectAllTx">Pilih Semua</button>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn-danger-sm" id="btnDeleteSelectedTx" disabled>Hapus (0)</button>
+            <button type="button" class="btn-ghost-sm" id="btnCancelMulti">Batal</button>
+          </div>
+        </div>
+        <div id="txList" class="list-stack"></div>
+      </section>
+
+      <!-- TAB 2: INVEST (FX P/L, GOLD, BANK p.a., P/E, PROMO RADAR) -->
+      <section id="tab-invest" class="tab-panel">
+        <div class="card hero-card" id="investSummaryCard"></div>
+
+        <div class="toolbar-row">
+          <div class="chip-scroll" id="assetFilterRow">
+            <button class="mini-chip active" data-filter="ALL">Semua</button>
+            <button class="mini-chip" data-filter="GOLD">Emas</button>
+            <button class="mini-chip" data-filter="BANK">Bank/SBN</button>
+            <button class="mini-chip" data-filter="STOCK">Saham</button>
+            <button class="mini-chip" data-filter="CRYPTO">Kripto</button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="mini-chip" id="btnGroupBy">Per Aset</button>
+            <button class="btn-accent-sm" id="btnToggleAddAsset">+ Tambah Aset</button>
+          </div>
+        </div>
+
+        <!-- Inline Add Asset Form -->
+        <div class="card hidden" id="addAssetCard"></div>
+
+        <div id="assetList" class="list-stack"></div>
+
+        <!-- Promo Radar (Collapsible so user's own assets stay spotless) -->
+        <div class="card">
+          <button type="button" class="collapse-head" id="btnTogglePromos">
+            <span>🎁 Promo Pilihan (Aman LPS / OJK)</span>
+            <span class="muted small" id="promoChevron">Lihat ▾</span>
+          </button>
+          <div id="promoRadarList" class="list-stack hidden" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MACRO & ADVICE -->
+      <section id="tab-macro" class="tab-panel">
+        <div class="card hero-card" id="macroScoreCard"></div>
+        <div class="card" id="spendingReviewCard"></div>
+        <div class="card" id="sahamScreenerCard"></div>
+        <div class="card" id="actionAdviceCard"></div>
+        <div class="card" id="settingsCard"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Thumb-Zone Navigation (3 Tabs Max) -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-ico">💳</span><span class="nav-lbl" data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-btn" data-tab="invest">
+        <span class="nav-ico">📈</span><span class="nav-lbl" data-i18n="navInvest">Invest FX</span>
+      </button>
+      <button class="nav-btn" data-tab="macro">
+        <span class="nav-ico">🌐</span><span class="nav-lbl" data-i18n="navMacro">Macro</span>
+      </button>
+    </nav>
+
+    <!-- 3-Second Undo Toast -->
+    <div id="undoToast" class="toast hidden" role="status" aria-live="polite">
+      <span id="toastMsg"></span>
+      <button id="btnUndo" class="undo-btn" type="button">UNDO</button>
+    </div>
+
+    <!-- Delete Confirmation Modal (Prevents Accidental Tap on X) -->
+    <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Konfirmasi Hapus">
+      <div class="modal-card">
+        <strong id="confirmTitle">Konfirmasi Hapus</strong>
+        <div id="confirmBody" class="muted small mt8"></div>
+        <div class="flex-between mt8" style="padding-top:8px">
+          <button id="btnConfirmCancel" class="btn-ghost-sm" type="button" style="flex:1">Batal</button>
+          <button id="btnConfirmOk" class="btn-danger-sm" type="button" style="flex:1">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto Mobile Wi-Fi QR & Connection Modal -->
+    <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mobile Wi-Fi Connect">
+      <div class="modal-card">
+        <div class="flex-between">
+          <strong>📱 Auto Mobile Wi-Fi Connect</strong>
+          <button id="btnCloseQr" class="icon-btn" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="muted small mt6">Scan with iPhone / Android camera (same Wi-Fi) → tap "Add to Home Screen".</div>
+        <div id="qrBox" class="qr-box mt8"></div>
+        <div id="qrUrlText" class="qr-url mt6"></div>
+        <div id="wifiDiagBox" class="kpi-box mt8 small"></div>
+        <div class="flex-between mt8">
+          <button id="btnCopyUrl" class="btn-ghost-sm" type="button">Copy URL</button>
+          <button id="btnTestWifi" class="btn-accent-sm" type="button">Re-Test Wi-Fi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function(){
+'use strict';
+// Zero-Conflict Financial, FX, Gold, p.a., P/E, Macro & Saham Engine (v1.7)
+// Pre-allocated formatters for zero-allocation keystroke rendering
+
+const fmtIDR = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+const fmtUSD = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function formatIDR(n, blur = false) {
+  if (blur) return 'Rp ••••';
+  const sign = n < 0 ? '-' : '';
+  return `${sign}Rp ${fmtIDR.format(Math.round(Math.abs(n || 0)))}`;
+}
+
+function formatIDRShort(n, blur = false) {
+  if (blur) return 'Rp •••';
+  const sign = n < 0 ? '-' : '';
+  const a = Math.abs(n || 0);
+  if (a >= 1e9) return `${sign}Rp ${(a / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${sign}Rp ${(a / 1e6).toFixed(1)}M`;
+  if (a >= 1e3) return `${sign}Rp ${Math.round(a / 1e3)}k`;
+  return `${sign}Rp ${Math.round(a)}`;
+}
+
+function formatUSD(n, blur = false) {
+  if (blur) return '$•••';
+  const sign = n < 0 ? '-' : '';
+  return `${sign}$${fmtUSD.format(Math.abs(n || 0))}`;
+}
+
+// O(1) safe mini-math evaluator (supports +, -, *, / only, no eval)
+function evalSimpleMath(expr) {
+  const clean = expr.replace(/,/g, '.').replace(/\s+/g, '');
+  if (!/^[0-9.+*/()-]+$/.test(clean)) return NaN;
+  const tokens = clean.match(/\d*\.?\d+|[+*/-]/g);
+  if (!tokens || !tokens.length) return NaN;
+  // Pass 1: * and /
+  const stack = [];
+  let i = 0;
+  while (i < tokens.length) {
+    const t = tokens[i];
+    if (t === '*' || t === '/') {
+      const prev = stack.pop();
+      const next = parseFloat(tokens[++i]);
+      if (isNaN(prev) || isNaN(next) || (t === '/' && next === 0)) return NaN;
+      stack.push(t === '*' ? prev * next : prev / next);
+    } else if (t === '+' || t === '-') {
+      stack.push(t);
+    } else {
+      stack.push(parseFloat(t));
+    }
+    i++;
+  }
+  // Pass 2: + and -
+  let total = typeof stack[0] === 'number' ? stack[0] : NaN;
+  for (let j = 1; j < stack.length; j += 2) {
+    const op = stack[j];
+    const val = stack[j + 1];
+    if (typeof val !== 'number' || isNaN(val)) return NaN;
+    total = op === '+' ? total + val : total - val;
+  }
+  return Number.isFinite(total) ? total : NaN;
+}
+
+// Rule #5: Deterministic Input Priority
+// Explicit symbol ($45, 45k, 1.5jt) > Active Toggle (IDR_X1K | USD | IDR_EXACT)
+function parseSmartInput(raw, activeMode, fxRate, smartAutoDetect = true) {
+  const s = (raw || '').trim().toLowerCase();
+  if (!s) return { valid: false };
+
+  let currency = activeMode === 'USD' ? 'USD' : 'IDR';
+  let mult = activeMode === 'IDR_X1K' ? 1000 : 1;
+  let body = s;
+  let autoDetectedFull = false;
+
+  if (body.startsWith('$') || body.endsWith('usd')) {
+    currency = 'USD';
+    mult = 1;
+    body = body.replace(/^\$|usd$/g, '');
+  } else if (body.startsWith('rp') || body.endsWith('idr')) {
+    currency = 'IDR';
+    mult = 1;
+    body = body.replace(/^rp\.?|idr$/g, '');
+  } else if (body.endsWith('jt') || body.endsWith('m')) {
+    currency = 'IDR';
+    mult = 1e6;
+    body = body.replace(/(jt|m)$/, '');
+  } else if (body.endsWith('rb') || body.endsWith('k')) {
+    currency = 'IDR';
+    mult = 1000;
+    body = body.replace(/(rb|k)$/, '');
+  } else if (activeMode === 'IDR_X1K' && smartAutoDetect && /^\d{5,}$/.test(body) && body.endsWith('000')) {
+    mult = 1;
+    autoDetectedFull = true;
+  }
+
+  const num = evalSimpleMath(body);
+  if (!Number.isFinite(num) || num <= 0) return { valid: false };
+
+  if (currency === 'USD') {
+    const amountUsd = num;
+    return {
+      valid: true,
+      currency: 'USD',
+      amount_usd: amountUsd,
+      amount_idr: Math.round(amountUsd * fxRate),
+      autoDetectedFull
+    };
+  }
+  const amountIdr = Math.round(num * mult);
+  return {
+    valid: true,
+    currency: 'IDR',
+    amount_idr: amountIdr,
+    amount_usd: amountIdr / fxRate,
+    autoDetectedFull
+  };
+}
+
+// Rule #8: Payday cycle window (e.g., 25th -> 24th next month)
+function getPaydayCycle(now, paydayDate = 25) {
+  const y = now.getFullYear();
+  const m = now.getMonth();
+  const d = now.getDate();
+  const clampedPay = Math.min(28, Math.max(1, Number(paydayDate) || 1));
+
+  let start, end;
+  if (d >= clampedPay) {
+    start = new Date(y, m, clampedPay, 0, 0, 0);
+    end = new Date(y, m + 1, clampedPay, 0, 0, 0);
+  } else {
+    start = new Date(y, m - 1, clampedPay, 0, 0, 0);
+    end = new Date(y, m, clampedPay, 0, 0, 0);
+  }
+  const totalDays = Math.max(1, Math.round((end - start) / 86400000));
+  const elapsedDays = Math.max(1, Math.ceil((now - start) / 86400000));
+  const remainingDays = Math.max(1, Math.ceil((end - now) / 86400000));
+  return { start, end, totalDays, elapsedDays, remainingDays };
+}
+
+// Core Laws #1, #2, #3, #8, #9: Pure Derived Cashflow State
+function computeCashflowMetrics(state) {
+  const now = new Date();
+  const { settings, transactions } = state;
+  const cycle = getPaydayCycle(now, settings.paydayDate);
+  const weekAgo = now.getTime() - 7 * 86400000;
+  const yearAgo = now.getTime() - 365 * 86400000;
+
+  let monthExtraInflow = 0;
+  let monthConsumption = 0;
+  let monthCCSpend = 0;
+  let monthInvest = 0;
+  let weekSpend = 0;
+  let yearSpend = 0;
+  let yearInflow = 0;
+  let promoSavingsMonth = 0;
+
+  const baseGaji = Math.max(0, Number(settings.expectedGajiIdr) || 0);
+  let liquidCash = baseGaji + (Number(settings.openingCashIdr) || 0);
+  let ccPending = 0;
+
+  for (const tx of transactions) {
+    const t = new Date(tx.timestamp).getTime();
+    const inCycle = t >= cycle.start.getTime() && t < cycle.end.getTime();
+    const amt = Number(tx.amount_idr) || 0;
+    const promo = Number(tx.promo_savings_idr) || 0;
+
+    // Liquid cash movement (Rule #1: CC spend doesn't reduce liquid cash until CC_PAY)
+    if (tx.type === 'INFLOW') {
+      liquidCash += amt;
+      if (inCycle) monthExtraInflow += amt;
+      if (t >= yearAgo) yearInflow += amt;
+    } else if (tx.type === 'OUTFLOW') {
+      if (tx.payment_method === 'CREDIT_CARD') {
+        if (!tx.cc_paid) ccPending += amt;
+        if (inCycle) monthCCSpend += amt;
+      } else {
+        liquidCash -= amt;
+      }
+      if (inCycle) {
+        monthConsumption += amt;
+        promoSavingsMonth += promo;
+      }
+      if (t >= weekAgo) weekSpend += amt;
+      if (t >= yearAgo) yearSpend += amt;
+    } else if (tx.type === 'CC_PAY') {
+      // Strictly internal liability settlement, NEVER consumption spend
+      liquidCash -= amt;
+      ccPending = Math.max(0, ccPending - amt);
+    } else if (tx.type === 'INVEST') {
+      // Rule #2: Wealth transfer, NEVER consumption spend
+      liquidCash -= amt;
+      if (inCycle) monthInvest += amt;
+    }
+  }
+
+  const effectiveInflow = baseGaji + monthExtraInflow;
+  const needsLifestylePct = ((settings.needsPct || 50) + (settings.lifestylePct || 20)) / 100;
+  const monthlySpendBudget = effectiveInflow * needsLifestylePct;
+  const remainingBudget = monthlySpendBudget - monthConsumption;
+  const safeDailySpend = Math.max(0, remainingBudget / cycle.remainingDays);
+  const freeLiquidCash = liquidCash - ccPending - (settings.emergencyFloorIdr || 0);
+
+  const pctBudgetSpent = monthlySpendBudget > 0 ? monthConsumption / monthlySpendBudget : 0;
+  const pctMonthElapsed = cycle.elapsedDays / cycle.totalDays;
+  const paceRatio = pctMonthElapsed > 0 ? pctBudgetSpent / pctMonthElapsed : 0;
+
+  const dayOfMonth = now.getDate();
+  const ccReminderDue = ccPending > 0 && dayOfMonth <= 5;
+  const ccDaysLeft = dayOfMonth <= 5 ? Math.max(0, 5 - dayOfMonth) : null;
+
+  return {
+    cycle,
+    baseGaji,
+    monthExtraInflow,
+    effectiveInflow,
+    monthInflow: effectiveInflow,
+    monthConsumption,
+    monthCCSpend,
+    monthInvest,
+    weekSpend,
+    yearSpend,
+    yearInflow: baseGaji * 12 + yearInflow,
+    promoSavingsMonth,
+    liquidCash,
+    ccPending,
+    freeLiquidCash,
+    monthlySpendBudget,
+    safeDailySpend,
+    paceRatio,
+    savingsRatePct: effectiveInflow > 0 ? ((effectiveInflow - monthConsumption) / effectiveInflow) * 100 : 0,
+    ccSharePct: effectiveInflow > 0 ? (monthCCSpend / effectiveInflow) * 100 : 0,
+    ccReminderDue,
+    ccDaysLeft,
+    ccShortage: ccPending > liquidCash ? ccPending - liquidCash : 0
+  };
+}
+
+// Section 4: Portfolio Dual IDR/USD P/L, Gold IDR/g, Universal p.a. & Equity P/E
+function computePortfolio(state) {
+  const { market, investments } = state;
+  const fxNow = market.usdidr || 16800;
+  const goldPrice = market.goldMode === 'BUYBACK' ? market.goldBuybackIdr : market.goldSpotIdr;
+  const nowMs = Date.now();
+
+  let totalValueIdr = 0;
+  let totalCostIdr = 0;
+  let totalValueUsd = 0;
+  let totalCostUsd = 0;
+  let idrExposedIdr = 0;
+  let hedgeExposedIdr = 0;
+
+  const items = investments.map((lot) => {
+    const buyMs = new Date(lot.buy_date).getTime() || nowMs - 180 * 86400000;
+    const daysHeld = Math.max(1, Math.round((nowMs - buyMs) / 86400000));
+    const costIdr = Number(lot.cost_basis_idr) || 0;
+    const buyFx = Number(lot.buy_fx_rate_usdidr) || fxNow;
+    const costUsd = Number(lot.cost_basis_usd) || (costIdr / buyFx);
+
+    let valIdr = 0;
+    let valUsd = 0;
+
+    if (lot.asset_type === 'GOLD') {
+      valIdr = (Number(lot.units) || 0) * goldPrice;
+      valUsd = valIdr / fxNow;
+      hedgeExposedIdr += valIdr;
+    } else if (lot.native_currency === 'USD') {
+      const px = Number(lot.current_price_native) || Number(lot.buy_price_native) || 0;
+      valUsd = (Number(lot.units) || 0) * px;
+      valIdr = valUsd * fxNow;
+      hedgeExposedIdr += valIdr;
+    } else if (lot.asset_type === 'BANK_DEPOSITO' || lot.asset_type === 'SBN_BOND') {
+      valIdr = costIdr + (Number(lot.actual_interest_idr) || 0);
+      valUsd = valIdr / fxNow;
+      idrExposedIdr += valIdr;
+    } else {
+      const px = Number(lot.current_price_native) || Number(lot.buy_price_native) || 0;
+      valIdr = (Number(lot.units) || 0) * px;
+      valUsd = valIdr / fxNow;
+      idrExposedIdr += valIdr;
+    }
+
+    const extraCashflowIdr = (Number(lot.dividends_idr) || 0) + (Number(lot.promo_bonus_idr) || 0);
+    const totalValIdr = valIdr + extraCashflowIdr;
+    const totalValUsd = valUsd + (extraCashflowIdr / fxNow);
+
+    const pnlIdr = totalValIdr - costIdr;
+    const pnlIdrPct = costIdr > 0 ? (pnlIdr / costIdr) * 100 : 0;
+    const pnlUsd = totalValUsd - costUsd;
+    const pnlUsdPct = costUsd > 0 ? (pnlUsd / costUsd) * 100 : 0;
+
+    // Portfolio Status Badge
+    let fxStatus = 'RUGI';
+    let fxBadgeClass = 'bad';
+    if (pnlIdr >= 0 && pnlUsd >= 0) {
+      fxStatus = 'DOUBLE UNTUNG';
+      fxBadgeClass = 'good';
+    } else if (pnlIdr > 0 && pnlUsd < 0) {
+      fxStatus = 'FX RUGI !';
+      fxBadgeClass = 'warn';
+    } else if (pnlIdr > 0 && pnlUsd >= -0.01) {
+      fxStatus = 'FX HEDGED';
+      fxBadgeClass = 'info';
+    }
+
+    // Universal p.a. Should vs Actual
+    const taxPct = Number(lot.tax_pct) || 0;
+    const expectedNetPa = (Number(lot.expected_pa_pct) || 0) * (1 - taxPct / 100);
+    const expectedProfitIdr = costIdr * (expectedNetPa / 100) * (daysHeld / 365);
+    const actualPaPct = costIdr > 0
+      ? (daysHeld < 365
+          ? (pnlIdr / costIdr) * (365 / daysHeld) * 100
+          : (Math.pow(Math.max(0.01, totalValIdr / costIdr), 365 / daysHeld) - 1) * 100)
+      : 0;
+    const gapIdr = pnlIdr - expectedProfitIdr;
+
+    // FX Break-Even for IDR assets
+    const breakevenFx = costUsd > 0 ? totalValIdr / costUsd : fxNow;
+
+    // Equity-Only P/E Valuation Badge
+    const isEquity = lot.asset_type === 'STOCK_ID' || lot.asset_type === 'STOCK_US' || lot.asset_type === 'ETF';
+    let peBadge = null;
+    let earningsYield = null;
+    if (isEquity && lot.current_pe != null) {
+      const pe = Number(lot.current_pe);
+      const med = Number(lot.pe_5y_median) || pe;
+      if (pe <= 0) {
+        peBadge = { label: 'LOSS EPS', cls: 'bad' };
+      } else {
+        earningsYield = (1 / pe) * 100;
+        if (pe < 0.85 * med) peBadge = { label: 'CHEAP', cls: 'good' };
+        else if (pe <= 1.15 * med) peBadge = { label: 'FAIR', cls: 'info' };
+        else peBadge = { label: 'PRICY', cls: 'warn' };
+      }
+    }
+
+    totalValueIdr += totalValIdr;
+    totalCostIdr += costIdr;
+    totalValueUsd += totalValUsd;
+    totalCostUsd += costUsd;
+
+    return {
+      ...lot,
+      daysHeld,
+      valIdr: totalValIdr,
+      valUsd: totalValUsd,
+      pnlIdr,
+      pnlIdrPct,
+      pnlUsd,
+      pnlUsdPct,
+      fxStatus,
+      fxBadgeClass,
+      expectedNetPa,
+      expectedProfitIdr,
+      actualPaPct,
+      gapIdr,
+      breakevenFx,
+      isEquity,
+      peBadge,
+      earningsYield
+    };
+  });
+
+  const totalPnlIdr = totalValueIdr - totalCostIdr;
+  const totalPnlIdrPct = totalCostIdr > 0 ? (totalPnlIdr / totalCostIdr) * 100 : 0;
+  const totalPnlUsd = totalValueUsd - totalCostUsd;
+  const totalPnlUsdPct = totalCostUsd > 0 ? (totalPnlUsd / totalCostUsd) * 100 : 0;
+  const idrExposurePct = totalValueIdr > 0 ? (idrExposedIdr / totalValueIdr) * 100 : 0;
+
+  return {
+    items,
+    totalValueIdr,
+    totalValueUsd,
+    totalPnlIdr,
+    totalPnlIdrPct,
+    totalPnlUsd,
+    totalPnlUsdPct,
+    idrExposurePct,
+    hedgeExposurePct: 100 - idrExposurePct,
+    portfolioFxIllusion: totalPnlIdr > 0 && totalPnlUsd < 0
+  };
+}
+
+// Section 8.4: Deterministic Macro Risk Score (0-100) & Spending Fit
+function computeMacroAnalysis(state, cf) {
+  const m = state.market;
+  const fxPressure = Math.min(100, Math.max(0, 40 + (m.usdidr90dPct || 0) * 10));
+  const spread = (m.biRate || 6.0) - (m.fedRate || 4.5);
+  const rateSpreadScore = spread >= 2.0 ? 25 : spread >= 1.25 ? 55 : 85;
+  const inflationScore = Math.min(100, Math.max(0, ((m.idCpi || 2.8) + (m.usCpi || 3.1)) * 10));
+  const marketStress = Math.min(100, Math.max(0, 45 - (m.ihsg90dPct || 0) * 3));
+
+  const score = Math.round(
+    0.35 * fxPressure +
+    0.25 * rateSpreadScore +
+    0.25 * inflationScore +
+    0.15 * marketStress
+  );
+
+  let regime = 'CALM';
+  let badgeClass = 'good';
+  let idealRatios = { needs: 50, lifestyle: 20, invest: 20, buffer: 10 };
+  if (score >= 70) {
+    regime = 'DEFENSIVE';
+    badgeClass = 'bad';
+    idealRatios = { needs: 48, lifestyle: 10, invest: 22, buffer: 20 };
+  } else if (score >= 40) {
+    regime = 'HEDGE FX';
+    badgeClass = 'warn';
+    idealRatios = { needs: 48, lifestyle: 15, invest: 25, buffer: 12 };
+  }
+
+  const actualSpendPct = cf.effectiveInflow > 0 ? (cf.monthConsumption / cf.effectiveInflow) * 100 : 0;
+  const maxIdealSpendPct = idealRatios.needs + idealRatios.lifestyle;
+
+  let fitLabel = 'IDEAL FOR GLOBAL MACRO';
+  let fitClass = 'good';
+  if (actualSpendPct > maxIdealSpendPct + 5 || (score >= 70 && actualSpendPct > maxIdealSpendPct)) {
+    fitLabel = 'NOT IDEAL · TIGHTEN';
+    fitClass = 'bad';
+  } else if (actualSpendPct > maxIdealSpendPct - 3 || cf.ccSharePct > idealRatios.lifestyle) {
+    fitLabel = 'CAUTION · TRIM LIFESTYLE';
+    fitClass = 'warn';
+  }
+
+  return { score, regime, badgeClass, spread, idealRatios, actualSpendPct, maxIdealSpendPct, fitLabel, fitClass };
+}
+
+
+// Local-First State Store with < 4 KB First-Frame Snapshot & 3-Sec Undo Buffer
+const STATE_KEY = 'cf_state_v17';
+const SNAP_KEY = 'cf_snapshot_v17';
+
+function isoDaysAgo(days) {
+  return new Date(Date.now() - days * 86400000).toISOString();
+}
+
+function createDefaultState() {
+  return {
+    settings: {
+      language: 'ID',          // ID | EN
+      theme: 'light',          // light | dark | oled
+      privacyBlur: false,
+      defaultInputMode: 'IDR_X1K', // IDR_X1K | USD | IDR_EXACT
+      paydayDate: 25,
+      expectedGajiIdr: 15000000,
+      openingCashIdr: 0,
+      emergencyFloorIdr: 3000000,
+      needsPct: 50,
+      lifestylePct: 20,
+      investPct: 20,
+      bufferPct: 10,
+      macroAppliedBackup: null, // Reversible Rule #7 backup
+      notificationMode: 'CALM', // CALM | ESSENTIAL | OFF
+      autoDeletePolicy: 'OFF',  // OFF | DAILY | MONTHLY | YEARLY
+      snoozedUntil: {},         // { notifId: epochMs }
+      dismissedIds: []
+    },
+    market: {
+      usdidr: 16800,
+      usdidr90dPct: 4.1,
+      goldSpotIdr: 1580000,
+      goldBuybackIdr: 1465000,
+      goldMode: 'SPOT',        // SPOT | BUYBACK
+      dxy: 105.4,
+      biRate: 6.0,
+      fedRate: 4.5,
+      idCpi: 2.8,
+      usCpi: 3.1,
+      ihsg90dPct: -1.8,
+      updatedAt: new Date().toISOString(),
+      lastDailySyncAt: 0
+    },
+    presets: ['Makan', 'Kopi', 'Bensin', 'Groceries'],
+    transactions: [
+      {
+        id: 'tx-1',
+        timestamp: isoDaysAgo(0),
+        type: 'OUTFLOW',
+        input_currency: 'IDR',
+        amount_idr: 45000,
+        amount_usd: 2.68,
+        fx_rate_snapshot: 16800,
+        category: 'Makan',
+        payment_method: 'CASH',
+        cc_paid: false,
+        promo_savings_idr: 0,
+        note: ''
+      },
+      {
+        id: 'tx-2',
+        timestamp: isoDaysAgo(1),
+        type: 'OUTFLOW',
+        input_currency: 'IDR',
+        amount_idr: 1200000,
+        amount_usd: 71.43,
+        fx_rate_snapshot: 16800,
+        category: 'Groceries',
+        payment_method: 'CREDIT_CARD',
+        cc_paid: false,
+        promo_savings_idr: 50000,
+        note: 'CC BCA'
+      },
+      {
+        id: 'tx-4',
+        timestamp: isoDaysAgo(2),
+        type: 'INVEST',
+        input_currency: 'USD',
+        amount_idr: 1680000,
+        amount_usd: 100,
+        fx_rate_snapshot: 16800,
+        category: 'VOO ETF',
+        payment_method: 'DEBIT',
+        cc_paid: false,
+        promo_savings_idr: 0,
+        note: 'DCA'
+      }
+    ],
+    investments: [
+      {
+        id: 'inv-gold',
+        asset_type: 'GOLD',
+        asset_symbol: 'XAU-ANTAM',
+        asset_name: 'Gold 10g (Antam)',
+        bank_or_platform: 'Antam',
+        native_currency: 'IDR',
+        units: 10,
+        buy_price_native: 1350000,
+        current_price_native: 1580000,
+        expected_pa_pct: 8.0,
+        tax_pct: 0,
+        buy_fx_rate_usdidr: 15500,
+        cost_basis_idr: 13500000,
+        cost_basis_usd: 13500000 / 15500,
+        buy_date: isoDaysAgo(365).slice(0, 10),
+        dividends_idr: 0,
+        promo_bonus_idr: 0
+      },
+      {
+        id: 'inv-bank',
+        asset_type: 'BANK_DEPOSITO',
+        asset_symbol: 'DEP-SEA',
+        asset_name: 'Deposito SeaBank',
+        bank_or_platform: 'SeaBank',
+        native_currency: 'IDR',
+        units: 1,
+        buy_price_native: 20000000,
+        current_price_native: 20000000,
+        actual_interest_idr: 410000,
+        expected_pa_pct: 6.0,
+        tax_pct: 20,
+        buy_fx_rate_usdidr: 16000,
+        cost_basis_idr: 20000000,
+        cost_basis_usd: 20000000 / 16000,
+        buy_date: isoDaysAgo(183).slice(0, 10),
+        dividends_idr: 0,
+        promo_bonus_idr: 0
+      },
+      {
+        id: 'inv-bbca',
+        asset_type: 'STOCK_ID',
+        asset_symbol: 'BBCA',
+        asset_name: 'BBCA (Bank Central Asia)',
+        bank_or_platform: 'Stockbit',
+        native_currency: 'IDR',
+        units: 1500,
+        buy_price_native: 9600,
+        current_price_native: 10080,
+        expected_pa_pct: 10.0,
+        tax_pct: 0,
+        current_pe: 19.2,
+        pe_5y_median: 22.8,
+        buy_fx_rate_usdidr: 15500,
+        cost_basis_idr: 14400000,
+        cost_basis_usd: 14400000 / 15500,
+        buy_date: isoDaysAgo(365).slice(0, 10),
+        dividends_idr: 300000,
+        promo_bonus_idr: 0
+      },
+      {
+        id: 'inv-voo',
+        asset_type: 'ETF',
+        asset_symbol: 'VOO',
+        asset_name: 'VOO S&P 500 ETF',
+        bank_or_platform: 'IBKR',
+        native_currency: 'USD',
+        units: 2,
+        buy_price_native: 495,
+        current_price_native: 545,
+        expected_pa_pct: 10.0,
+        tax_pct: 0,
+        current_pe: 22.1,
+        pe_5y_median: 21.5,
+        buy_fx_rate_usdidr: 15800,
+        cost_basis_idr: 2 * 495 * 15800,
+        cost_basis_usd: 990,
+        buy_date: isoDaysAgo(300).slice(0, 10),
+        dividends_idr: 0,
+        promo_bonus_idr: 0
+      },
+      {
+        id: 'inv-btc',
+        asset_type: 'CRYPTO',
+        asset_symbol: 'BTC',
+        asset_name: 'Bitcoin (Spot)',
+        bank_or_platform: 'Pintu',
+        native_currency: 'USD',
+        units: 0.008,
+        buy_price_native: 72000,
+        current_price_native: 86500,
+        expected_pa_pct: 12.0,
+        tax_pct: 0,
+        buy_fx_rate_usdidr: 15900,
+        cost_basis_idr: 0.008 * 72000 * 15900,
+        cost_basis_usd: 0.008 * 72000,
+        buy_date: isoDaysAgo(240).slice(0, 10),
+        dividends_idr: 0,
+        promo_bonus_idr: 100000
+      }
+    ],
+    promoRadar: [
+      {
+        id: 'pr-1',
+        category: 'SBN/BANK',
+        provider: 'SBN Ritel / Deposito',
+        title: 'Net 6.1% p.a. Gov Bond',
+        netPa: '6.1% p.a.',
+        safety: 'LPS / GOV SAFE',
+        safetyCls: 'good',
+        worthScore: 92,
+        summary: '+Rp 305k / 6mo on Rp 10M · Tax 10%'
+      },
+      {
+        id: 'pr-2',
+        category: 'GOLD',
+        provider: 'Pegadaian / Pluang',
+        title: 'Gold Cashback +2.5% Bonus',
+        netPa: '+2.5% Bonus',
+        safety: 'OJK REGULATED',
+        safetyCls: 'info',
+        worthScore: 86,
+        summary: 'Cuts physical gold buyback spread in half'
+      },
+      {
+        id: 'pr-3',
+        category: 'CC/SPEND',
+        provider: 'Dining & Fuel CC',
+        title: '10% Cashback (Cap Rp 50k)',
+        netPa: '10% Save',
+        safety: 'ZERO FEE',
+        safetyCls: 'good',
+        worthScore: 84,
+        summary: 'Saves ~Rp 150k/mo on regular spending'
+      },
+      {
+        id: 'pr-4',
+        category: 'CRYPTO',
+        provider: 'USDT Earn (30d)',
+        title: '7.5% p.a. USD Promo',
+        netPa: '7.5% USD',
+        safety: 'ABOVE LPS - CHECK',
+        safetyCls: 'warn',
+        worthScore: 77,
+        summary: 'Drops to 3.5% after 30d · Set 3d alert'
+      }
+    ],
+    sahamScreener: [
+      {
+        symbol: 'VOO', market: 'US ETF', currency: 'USD', livePrice: 545, chgPct: 0.4,
+        risk: 'LOW RISK', riskCls: 'good',
+        score: 88, winProb: 78, upside: '+12% to +16%', downside: '-5% to -7%',
+        pe: 22.1, peTag: 'FAIR', beatsUsd: true, style: 'DCA Rp 1M/mo',
+        officialUrl: 'https://www.nyse.com/quote/ARCX:VOO'
+      },
+      {
+        symbol: 'SCHD', market: 'US Div ETF', currency: 'USD', livePrice: 82.5, chgPct: 0.2,
+        risk: 'LOW RISK', riskCls: 'good',
+        score: 85, winProb: 76, upside: '+10% to +14%', downside: '-4% to -6%',
+        pe: 15.2, peTag: 'CHEAP', beatsUsd: true, style: 'DCA USD Hedge',
+        officialUrl: 'https://www.nyse.com/quote/ARCX:SCHD'
+      },
+      {
+        symbol: 'BBCA', market: 'IDX Bluechip', currency: 'IDR', livePrice: 10080, chgPct: 0.5,
+        risk: 'LOW RISK', riskCls: 'good',
+        score: 82, winProb: 74, upside: '+11% to +17%', downside: '-6% to -8%',
+        pe: 19.2, peTag: 'CHEAP', beatsUsd: true, style: 'DCA + Div 3.1%',
+        officialUrl: 'https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/BBCA'
+      },
+      {
+        symbol: 'BBRI', market: 'IDX Bluechip', currency: 'IDR', livePrice: 4650, chgPct: -0.3,
+        risk: 'LOW RISK', riskCls: 'good',
+        score: 80, winProb: 72, upside: '+12% to +18%', downside: '-7% to -9%',
+        pe: 11.4, peTag: 'CHEAP', beatsUsd: true, style: 'DCA + Div 6.5%',
+        officialUrl: 'https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/BBRI'
+      }
+    ]
+  };
+}
+
+let state = loadState();
+let undoSnapshot = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { ...createDefaultState(), ...parsed };
+    }
+  } catch (_) {}
+  return createDefaultState();
+}
+
+function getState() {
+  return state;
+}
+
+function saveState(cfSummary, pfSummary) {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    // Maintain < 4 KB First-Frame Snapshot for instant < 30ms cold start
+    if (cfSummary && pfSummary) {
+      const snap = {
+        ts: Date.now(),
+        safeDaily: cfSummary.safeDailySpend,
+        cash: cfSummary.liquidCash,
+        ccDue: cfSummary.ccPending,
+        usdidr: state.market.usdidr,
+        pnlIdr: pfSummary.totalPnlIdr,
+        pnlUsd: pfSummary.totalPnlUsd,
+        recentCount: state.transactions.length
+      };
+      localStorage.setItem(SNAP_KEY, JSON.stringify(snap));
+    }
+  } catch (_) {}
+}
+
+function pushUndo(label) {
+  undoSnapshot = {
+    label,
+    raw: JSON.stringify(state)
+  };
+}
+
+function popUndo() {
+  if (!undoSnapshot) return null;
+  try {
+    state = JSON.parse(undoSnapshot.raw);
+    const lbl = undoSnapshot.label;
+    undoSnapshot = null;
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    return lbl;
+  } catch (_) {
+    undoSnapshot = null;
+    return null;
+  }
+}
+
+function resetAllData() {
+  pushUndo('Reset Data');
+  state = createDefaultState();
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  return state;
+}
+
+function restoreFromBackupJson(rawText) {
+  const parsed = JSON.parse(rawText);
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.transactions)) {
+    throw new Error('Format file backup tidak valid');
+  }
+  pushUndo('Pulihkan Backup');
+  state = { ...createDefaultState(), ...parsed };
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  return state;
+}
+
+// Auto-delete old transactions by retention policy (OFF | DAILY | MONTHLY | YEARLY)
+// Never deletes unpaid Credit Card rows before Date-5 settlement!
+function applyAutoDeletePolicy() {
+  const policy = (state.settings && state.settings.autoDeletePolicy) || 'OFF';
+  if (policy === 'OFF') return 0;
+
+  const days = policy === 'DAILY' ? 1 : policy === 'MONTHLY' ? 30 : policy === 'YEARLY' ? 365 : 0;
+  if (!days) return 0;
+
+  const cutoff = Date.now() - days * 86400000;
+  const before = state.transactions.length;
+  state.transactions = state.transactions.filter((tx) => {
+    const isUnpaidCC = tx.type === 'OUTFLOW' && tx.payment_method === 'CREDIT_CARD' && !tx.cc_paid;
+    if (isUnpaidCC) return true;
+    const t = new Date(tx.timestamp).getTime();
+    return Number.isNaN(t) || t >= cutoff;
+  });
+  const removed = before - state.transactions.length;
+  if (removed > 0) {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+  return removed;
+}
+
+// Foreground-only lightweight optional FX refresh (< 2 KB, never blocks UI)
+async function syncLiveFxIfOnline() {
+  if (!navigator.onLine) return false;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return false;
+    const data = await res.json();
+    const rate = data && data.rates && Number(data.rates.IDR);
+    if (rate && rate > 10000 && rate < 30000) {
+      state.market.usdidr = Math.round(rate);
+      state.market.updatedAt = new Date().toISOString();
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
+const CRYPTO_ID_MAP = {
+  BTC: 'bitcoin', BITCOIN: 'bitcoin',
+  ETH: 'ethereum', ETHEREUM: 'ethereum',
+  SOL: 'solana', SOLANA: 'solana',
+  BNB: 'binancecoin', XRP: 'ripple',
+  DOGE: 'dogecoin', ADA: 'cardano',
+  TON: 'the-open-network', SUI: 'sui',
+  USDT: 'tether', USDC: 'usd-coin'
+};
+
+function resolveCryptoId(lot) {
+  const sym = (lot.asset_symbol || '').toUpperCase().replace(/[^A-Z]/g, '');
+  const nameFirst = (lot.asset_name || '').toUpperCase().split(/[\s(]/)[0].replace(/[^A-Z]/g, '');
+  return CRYPTO_ID_MAP[sym] || CRYPTO_ID_MAP[nameFirst] || null;
+}
+
+function buildAutoAnalysis(meta, closes, fx90dPct, isUsd) {
+  const px = Number(meta.regularMarketPrice) || 0;
+  const hi52 = Number(meta.fiftyTwoWeekHigh) || px;
+  const lo52 = Number(meta.fiftyTwoWeekLow) || px;
+  const rangePos = hi52 > lo52 ? ((px - lo52) / (hi52 - lo52)) * 100 : 50;
+
+  // Compute 1Y return & max drawdown from monthly closes
+  const valid = (closes || []).filter((v) => typeof v === 'number' && v > 0);
+  const ret1y = valid.length >= 2 ? ((px - valid[0]) / valid[0]) * 100 : 0;
+  let peak = valid[0] || px;
+  let maxDd = 0;
+  for (const v of valid) {
+    if (v > peak) peak = v;
+    const dd = peak > 0 ? ((v - peak) / peak) * 100 : 0;
+    if (dd < maxDd) maxDd = dd;
+  }
+
+  const risk = maxDd < -25 ? 'HIGH RISK' : maxDd < -12 ? 'MODERATE' : 'LOW RISK';
+  const riskCls = risk === 'LOW RISK' ? 'good' : risk === 'MODERATE' ? 'warn' : 'bad';
+  const valTag = rangePos <= 35 ? 'DISCOUNT' : rangePos <= 75 ? 'FAIR' : 'NEAR HIGH';
+  const valCls = valTag === 'DISCOUNT' ? 'good' : valTag === 'FAIR' ? 'info' : 'warn';
+  const beatsUsd = isUsd ? ret1y >= 0 : ret1y > (fx90dPct || 4);
+
+  return {
+    risk, riskCls, valTag, valCls,
+    rangePos: Math.round(rangePos),
+    ret1y: Number(ret1y.toFixed(1)),
+    maxDd: Number(maxDd.toFixed(1)),
+    beatsUsd,
+    summary: `${valTag} (${Math.round(rangePos)}% 52W) · 1Y ${ret1y >= 0 ? '+' : ''}${ret1y.toFixed(1)}% · MaxDD ${maxDd.toFixed(0)}%`,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+// Auto-fetch live prices & quantitative analysis for Crypto + IDX/US Stocks
+async function syncAssetPricesAndAnalyze(onlyLotId = null) {
+  if (!navigator.onLine) return { updated: 0, offline: true };
+  let updated = 0;
+
+  const targets = onlyLotId
+    ? state.investments.filter((x) => x.id === onlyLotId)
+    : state.investments;
+
+  // 1. Batch Crypto via CoinGecko (CORS-friendly, fast, zero API key)
+  const cryptoPairs = [];
+  for (const lot of targets) {
+    if (lot.asset_type === 'CRYPTO') {
+      const cid = resolveCryptoId(lot);
+      if (cid) cryptoPairs.push({ lot, cid });
+    }
+  }
+  if (cryptoPairs.length) {
+    try {
+      const ids = [...new Set(cryptoPairs.map((p) => p.cid))].join(',');
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const data = await res.json();
+        for (const { lot, cid } of cryptoPairs) {
+          const info = data[cid];
+          if (info && Number(info.usd) > 0) {
+            lot.current_price_native = Number(info.usd);
+            const chg24 = Number(info.usd_24h_change) || 0;
+            const isStable = cid === 'tether' || cid === 'usd-coin';
+            lot.auto_analysis = {
+              risk: isStable ? 'LOW RISK' : 'HIGH RISK',
+              riskCls: isStable ? 'good' : 'warn',
+              valTag: chg24 <= -3 ? 'DIP 24H' : chg24 >= 3 ? 'RALLY 24H' : 'STABLE',
+              valCls: chg24 <= -3 ? 'good' : chg24 >= 3 ? 'info' : 'info',
+              summary: `Live $${Number(info.usd).toLocaleString('en-US')} · 24H ${chg24 >= 0 ? '+' : ''}${chg24.toFixed(1)}% · USD Asset`,
+              updatedAt: new Date().toISOString()
+            };
+            updated++;
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  // 2. Stocks & ETFs (IDX auto-appends .JK, e.g. SUPA -> SUPA.JK)
+  for (const lot of targets) {
+    if (lot.asset_type !== 'STOCK_ID' && lot.asset_type !== 'STOCK_US' && lot.asset_type !== 'ETF') continue;
+    const rawSym = (lot.asset_symbol || lot.asset_name || '').trim().split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9.-]/g, '');
+    if (!rawSym) continue;
+    const yahooSym = lot.asset_type === 'STOCK_ID' && !rawSym.endsWith('.JK') ? `${rawSym}.JK` : rawSym;
+
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=1y&interval=1mo`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!res.ok) continue;
+      const json = await res.json();
+      const result = json && json.chart && json.chart.result && json.chart.result[0];
+      if (!result || !result.meta || !result.meta.regularMarketPrice) continue;
+
+      lot.current_price_native = Number(result.meta.regularMarketPrice);
+      const prevClose = Number(result.meta.chartPreviousClose) || lot.current_price_native;
+      lot.live_chg_pct = prevClose > 0 ? ((lot.current_price_native - prevClose) / prevClose) * 100 : 0;
+      const closes = result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close;
+      lot.auto_analysis = buildAutoAnalysis(result.meta, closes, state.market.usdidr90dPct, lot.native_currency === 'USD');
+      updated++;
+    } catch (_) {}
+  }
+
+  // 3. Also refresh live market prices for Saham Screener (IDX & US)
+  if (!onlyLotId && Array.isArray(state.sahamScreener)) {
+    for (const s of state.sahamScreener) {
+      const isIdx = (s.market || '').includes('IDX') || s.currency === 'IDR';
+      const ySym = isIdx && !s.symbol.endsWith('.JK') ? `${s.symbol}.JK` : s.symbol;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4500);
+        const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=5d&interval=1d`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const meta = json && json.chart && json.chart.result && json.chart.result[0] && json.chart.result[0].meta;
+        if (meta && meta.regularMarketPrice) {
+          s.livePrice = Number(meta.regularMarketPrice);
+          const prev = Number(meta.chartPreviousClose) || s.livePrice;
+          s.chgPct = prev > 0 ? Number((((s.livePrice - prev) / prev) * 100).toFixed(2)) : 0;
+          updated++;
+        }
+      } catch (_) {}
+    }
+  }
+
+  if (updated > 0) {
+    state.market.lastDailySyncAt = Date.now();
+    state.market.updatedAt = new Date().toISOString();
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+  return { updated, offline: false };
+}
+
+// Lookup live market price for a single Stock (IDX/US) or Crypto symbol while typing
+async function lookupLivePrice(type, rawSymbol) {
+  if (!navigator.onLine) return { ok: false, offline: true };
+  const clean = (rawSymbol || '').trim().split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9.-]/g, '');
+  if (!clean) return { ok: false };
+
+  if (type === 'CRYPTO') {
+    const cid = CRYPTO_ID_MAP[clean.replace(/[^A-Z]/g, '')] || clean.toLowerCase();
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4000);
+      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cid)}&vs_currencies=usd`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const d = await res.json();
+        const px = d && d[cid] && Number(d[cid].usd);
+        if (px > 0) return { ok: true, price: px, currency: 'USD', symbol: clean };
+      }
+    } catch (_) {}
+    return { ok: false };
+  }
+
+  if (type === 'STOCK_ID' || type === 'STOCK_US' || type === 'ETF') {
+    const ySym = type === 'STOCK_ID' && !clean.endsWith('.JK') ? `${clean}.JK` : clean;
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4500);
+      const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=5d&interval=1d`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const j = await res.json();
+        const meta = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
+        if (meta && Number(meta.regularMarketPrice) > 0) {
+          return {
+            ok: true,
+            price: Number(meta.regularMarketPrice),
+            currency: type === 'STOCK_ID' ? 'IDR' : 'USD',
+            symbol: clean
+          };
+        }
+      }
+    } catch (_) {}
+  }
+  return { ok: false };
+}
+
+// Auto-refresh once every 24 hours when online; skipped silently when offline
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+async function autoDailySyncIfDue() {
+  if (!navigator.onLine) return false;
+  const last = Number(state.market.lastDailySyncAt) || 0;
+  if (Date.now() - last < ONE_DAY_MS) return false;
+  const [fxOk, assetRes] = await Promise.all([syncLiveFxIfOnline(), syncAssetPricesAndAnalyze()]);
+  if (fxOk || (assetRes && assetRes.updated > 0)) {
+    state.market.lastDailySyncAt = Date.now();
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    return true;
+  }
+  return false;
+}
+
+
+// Minimal Zero-Dependency ISO/IEC 18004 QR Code SVG Generator (Version 3-L, up to 53 bytes)
+const SIZE = 29;
+const DATA_CW = 55;
+const EC_CW = 15;
+const FORMAT_L_M0 = 0b111011111000100; // ECC-L, Mask 0
+
+// GF(256) with primitive polynomial 0x11D
+const EXP = new Uint8Array(512);
+const LOG = new Uint8Array(256);
+{
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x;
+    LOG[x] = i;
+    x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+}
+
+function gfMul(a, b) {
+  return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+}
+
+function rsGenerator(deg) {
+  let poly = [1];
+  for (let i = 0; i < deg; i++) {
+    const next = new Array(poly.length + 1).fill(0);
+    for (let j = 0; j < poly.length; j++) {
+      next[j] ^= poly[j];
+      next[j + 1] ^= gfMul(poly[j], EXP[i]);
+    }
+    poly = next;
+  }
+  return poly;
+}
+
+function rsEncode(data, ecLen) {
+  const gen = rsGenerator(ecLen);
+  const msg = new Uint8Array(data.length + ecLen);
+  msg.set(data);
+  for (let i = 0; i < data.length; i++) {
+    const coef = msg[i];
+    if (coef !== 0) {
+      for (let j = 1; j < gen.length; j++) {
+        msg[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+  }
+  return msg.slice(data.length);
+}
+
+function encodeDataV3L(text) {
+  const bytes = new TextEncoder().encode(text.slice(0, 53));
+  const bits = [];
+  const pushBits = (val, len) => {
+    for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+  };
+  pushBits(0b0100, 4); // Byte mode
+  pushBits(bytes.length, 8);
+  for (const b of bytes) pushBits(b, 8);
+  pushBits(0, Math.min(4, DATA_CW * 8 - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+
+  const cw = new Uint8Array(DATA_CW);
+  let idx = 0;
+  for (let i = 0; i < bits.length; i += 8) {
+    let v = 0;
+    for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+    cw[idx++] = v;
+  }
+  const pad = [0xec, 0x11];
+  let p = 0;
+  while (idx < DATA_CW) cw[idx++] = pad[p++ & 1];
+
+  const ec = rsEncode(cw, EC_CW);
+  const full = new Uint8Array(DATA_CW + EC_CW);
+  full.set(cw);
+  full.set(ec, DATA_CW);
+  return full;
+}
+
+function makeQrSvg(text) {
+  const mat = Array.from({ length: SIZE }, () => new Int8Array(SIZE).fill(-1));
+  const isFunc = Array.from({ length: SIZE }, () => new Uint8Array(SIZE));
+
+  const setFn = (r, c, v) => {
+    if (r >= 0 && r < SIZE && c >= 0 && c < SIZE) {
+      mat[r][c] = v ? 1 : 0;
+      isFunc[r][c] = 1;
+    }
+  };
+
+  // Finder patterns + separators
+  const drawFinder = (tr, tc) => {
+    for (let r = -1; r <= 7; r++) {
+      for (let c = -1; c <= 7; c++) {
+        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+        const dark = inBox && (
+          r === 0 || r === 6 || c === 0 || c === 6 ||
+          (r >= 2 && r <= 4 && c >= 2 && c <= 4)
+        );
+        setFn(tr + r, tc + c, dark);
+      }
+    }
+  };
+  drawFinder(0, 0);
+  drawFinder(0, SIZE - 7);
+  drawFinder(SIZE - 7, 0);
+
+  // Alignment pattern at (22, 22) for Version 3
+  for (let r = -2; r <= 2; r++) {
+    for (let c = -2; c <= 2; c++) {
+      const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+      setFn(22 + r, 22 + c, dark);
+    }
+  }
+
+  // Timing patterns
+  for (let i = 8; i < SIZE - 8; i++) {
+    setFn(6, i, i % 2 === 0);
+    setFn(i, 6, i % 2 === 0);
+  }
+
+  // Dark module
+  setFn(SIZE - 8, 8, 1);
+
+  // Reserve & write Format Info (ECC-L, Mask 0)
+  for (let i = 0; i <= 5; i++) setFn(8, i, (FORMAT_L_M0 >> (14 - i)) & 1);
+  setFn(8, 7, (FORMAT_L_M0 >> 8) & 1);
+  setFn(8, 8, (FORMAT_L_M0 >> 7) & 1);
+  setFn(7, 8, (FORMAT_L_M0 >> 6) & 1);
+  for (let i = 9; i <= 14; i++) setFn(14 - i, 8, (FORMAT_L_M0 >> (14 - i)) & 1);
+
+  for (let i = 0; i <= 6; i++) setFn(SIZE - 1 - i, 8, (FORMAT_L_M0 >> (14 - i)) & 1);
+  for (let i = 7; i <= 14; i++) setFn(8, SIZE - 15 + i, (FORMAT_L_M0 >> (14 - i)) & 1);
+
+  // Place data + EC bits in zigzag with Mask 0 ((r + c) % 2 === 0)
+  const codewords = encodeDataV3L(text);
+  let bitIdx = 0;
+  let up = true;
+  for (let col = SIZE - 1; col > 0; col -= 2) {
+    if (col === 6) col--;
+    for (let step = 0; step < SIZE; step++) {
+      const row = up ? SIZE - 1 - step : step;
+      for (let dc = 0; dc < 2; dc++) {
+        const c = col - dc;
+        if (!isFunc[row][c]) {
+          const bit = bitIdx < codewords.length * 8
+            ? (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1
+            : 0;
+          bitIdx++;
+          mat[row][c] = bit ^ (((row + c) & 1) === 0 ? 1 : 0);
+        }
+      }
+    }
+    up = !up;
+  }
+
+  // Render crisp SVG with 4-module quiet zone
+  const q = 4;
+  const dim = SIZE + q * 2;
+  let paths = '';
+  for (let r = 0; r < SIZE; r++) {
+    for (let c = 0; c < SIZE; c++) {
+      if (mat[r][c] === 1) paths += `M${c + q},${r + q}h1v1h-1z`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" width="210" height="210" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#ffffff"/><path d="${paths}" fill="#000000"/></svg>`;
+}
+
+
+
+
+
+// Register Offline-First Service Worker (post-load so Frame 1 stays < 30ms)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+const I18N = {
+  ID: {
+    navHome: 'Beranda', navInvest: 'Tabungan', navMacro: 'Saran',
+    safeDaily: 'Aman Hari Ini', cash: 'Kas', ccDue: 'CC (s/d Tgl 5)',
+    payCC: 'Bayar', save: 'Simpan', requiredHint: 'Ketik angka lalu Simpan',
+    recent: 'TERBARU', noPreset: 'Catatan'
+  },
+  EN: {
+    navHome: 'Home', navInvest: 'Savings', navMacro: 'Advice',
+    safeDaily: 'Safe Today', cash: 'Cash', ccDue: 'CC (by 5th)',
+    payCC: 'Pay', save: 'Save', requiredHint: 'Type amount then Save',
+    recent: 'RECENT', noPreset: 'Entry'
+  }
+};
+
+const ui = {
+  activeTab: 'home',
+  entryType: 'OUTFLOW',
+  selectedPreset: '',
+  cicilan: 1,
+  editingTxId: null,
+  editingInvId: null,
+  editingGaji: false,
+  txFilter: 'ALL',
+  txSearch: '',
+  txGroupByDate: true,
+  show7dChart: false,
+  showSettings: false,
+  multiSelectMode: false,
+  selectedTxIds: new Set(),
+  pendingConfirmAction: null,
+  assetFilter: 'ALL',
+  addAssetType: 'GOLD',
+  liveLookupTimer: null,
+  liveLookupPrice: null,
+  lastTabInvestSyncAt: 0,
+  assetGroupMode: 'ASSET', // ASSET | DATE | BANK
+  spendTab: 'MONTH',
+  toastTimer: null
+};
+
+const $ = (id) => document.getElementById(id);
+
+function t(key) {
+  const lang = getState().settings.language || 'ID';
+  return (I18N[lang] && I18N[lang][key]) || key;
+}
+
+function showToast(msg, canUndo = true) {
+  const toast = $('undoToast');
+  $('toastMsg').textContent = msg;
+  $('btnUndo').classList.toggle('hidden', !canUndo);
+  toast.classList.remove('hidden');
+  clearTimeout(ui.toastTimer);
+  ui.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+}
+
+function askDeleteConfirm(title, body, onConfirm, okLabel = 'Ya, Hapus', okClass = 'btn-danger-sm') {
+  $('confirmTitle').textContent = title;
+  $('confirmBody').textContent = body;
+  const okBtn = $('btnConfirmOk');
+  okBtn.textContent = okLabel;
+  okBtn.className = okClass;
+  okBtn.style.flex = '1';
+  ui.pendingConfirmAction = onConfirm;
+  $('confirmModal').classList.remove('hidden');
+}
+
+function revertCCPayment(st, ccPayTx) {
+  if (!ccPayTx) return;
+  pushUndo('Batal Lunas CC');
+  const ids = Array.isArray(ccPayTx.settled_tx_ids) && ccPayTx.settled_tx_ids.length
+    ? new Set(ccPayTx.settled_tx_ids)
+    : null;
+
+  st.transactions.forEach((tx) => {
+    if (tx.type === 'OUTFLOW' && tx.payment_method === 'CREDIT_CARD' && tx.cc_paid) {
+      if (!ids || ids.has(tx.id)) tx.cc_paid = false;
+    }
+  });
+  st.transactions = st.transactions.filter((tx) => tx.id !== ccPayTx.id);
+  renderAll();
+  showToast('Tagihan CC dikembalikan ke Belum Bayar');
+}
+
+function getFilteredTransactions(st) {
+  const q = (ui.txSearch || '').trim().toLowerCase();
+  return st.transactions.filter((tx) => {
+    if (ui.txFilter === 'CC' && !(tx.payment_method === 'CREDIT_CARD' || tx.type === 'CC_PAY')) return false;
+    if (ui.txFilter !== 'ALL' && ui.txFilter !== 'CC' && tx.type !== ui.txFilter) return false;
+    if (q) {
+      const hay = `${tx.category || ''} ${tx.note || ''} ${tx.payment_method || ''} ${tx.amount_idr || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+// =========================================================================
+// CALM INTERACTIVE NOTIFICATIONS (Non-Intrusive, Snoozeable, Zero Spam)
+// =========================================================================
+function buildCalmNotifications(st, cf, pf) {
+  if (st.settings.notificationMode === 'OFF') return [];
+  const now = Date.now();
+  const snoozed = st.settings.snoozedUntil || {};
+  const dismissed = new Set(st.settings.dismissedIds || []);
+  const blur = !!st.settings.privacyBlur;
+  const items = [];
+
+  // 1. CC Date-5 Interactive Reminder (Calm: Snooze 1d or Mark Paid)
+  if (cf.ccPending > 0 && !(snoozed['cc-due'] > now)) {
+    items.push({
+      id: 'cc-due',
+      icon: '💳',
+      tone: cf.ccShortage > 0 ? 'bad' : 'warn',
+      title: cf.ccShortage > 0 ? 'Kas Kurang untuk CC (<Tgl 5)' : 'Pengingat Tenang CC (<Tgl 5)',
+      body: `Tagihan ${formatIDRShort(cf.ccPending, blur)}${cf.ccDaysLeft != null ? ` · ${cf.ccDaysLeft} hari lagi` : ''}.`,
+      actions: [
+        { label: '✓ Sudah Bayar', act: 'notif-pay-cc', primary: true },
+        { label: '⏰ Tunda 1 Hari', act: 'notif-snooze', id: 'cc-due' }
+      ]
+    });
+  }
+
+  // Only CC reminder in ESSENTIAL mode
+  if (st.settings.notificationMode === 'ESSENTIAL') return items;
+
+  // 2. Spending Pace Gentle Coaching
+  if (cf.paceRatio > 1.1 && !dismissed.has('pace-high') && !(snoozed['pace-high'] > now)) {
+    items.push({
+      id: 'pace-high',
+      icon: '🌿',
+      tone: 'warn',
+      title: 'Ritme Belanja Sedikit Cepat',
+      body: `Aman harian sekarang ${formatIDRShort(cf.safeDailySpend, blur)}/hari agar tetap tenang sampai gajian.`,
+      actions: [
+        { label: 'Lihat Saran', act: 'notif-go-macro', primary: true },
+        { label: 'Tutup', act: 'notif-dismiss', id: 'pace-high' }
+      ]
+    });
+  }
+
+  // 3. FX Rugi Gentle Heads-Up
+  if (pf.portfolioFxIllusion && !dismissed.has('fx-check') && !(snoozed['fx-check'] > now)) {
+    items.push({
+      id: 'fx-check',
+      icon: '💱',
+      tone: 'info',
+      title: 'Info Kurs USD/IDR',
+      body: 'Tabungan untung di Rupiah, sedikit tergerus di Dollar. Cek porsi USD/Emas saat santai.',
+      actions: [
+        { label: 'Buka Tabungan', act: 'notif-go-invest', primary: true },
+        { label: 'Tutup', act: 'notif-dismiss', id: 'fx-check' }
+      ]
+    });
+  }
+
+  return items;
+}
+
+function renderNotifTray(st, cf, pf) {
+  const items = buildCalmNotifications(st, cf, pf);
+  $('notifDot').classList.toggle('hidden', items.length === 0);
+
+  const tray = $('notifTray');
+  if (tray.classList.contains('hidden')) return;
+
+  const hr = new Date().getHours();
+  const isQuiet = hr >= 21 || hr < 8;
+  const modeLbl = st.settings.notificationMode === 'OFF' ? 'Senyap' : st.settings.notificationMode === 'ESSENTIAL' ? 'Penting Saja' : 'Tenang';
+
+  tray.innerHTML = `
+    <div class="flex-between">
+      <strong class="small">🔔 Notifikasi (${modeLbl})</strong>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${isQuiet ? '<span class="badge info">🌙 Jam Tenang</span>' : ''}
+        <button class="link-pill" id="btnCycleNotifMode" type="button">Ubah Mode</button>
+        <button class="link-pill" id="btnCloseNotif" type="button">Tutup</button>
+      </div>
+    </div>
+    ${items.length ? items.map((n) => `
+      <div class="notif-item">
+        <div class="small"><strong>${n.icon} ${n.title}</strong></div>
+        <div class="muted small mt6">${n.body}</div>
+        <div class="notif-actions">
+          ${n.actions.map((a) => `<button type="button" class="${a.primary ? 'btn-accent-sm' : 'btn-ghost-sm'}" data-notif-act="${a.act}" data-notif-id="${a.id || n.id}">${a.label}</button>`).join('')}
+        </div>
+      </div>
+    `).join('') : `<div class="muted small mt8">✓ Semua beres — tidak ada notifikasi yang mengganggu.</div>`}
+  `;
+}
+
+function applyThemeAndHeader() {
+  const st = getState();
+  document.documentElement.setAttribute('data-theme', st.settings.theme || 'dark');
+  $('btnLang').textContent = st.settings.language || 'ID';
+  $('btnBlur').classList.toggle('active', !!st.settings.privacyBlur);
+  $('btnSaveEntry').textContent = t('save');
+  $('txListTitle').textContent = t('recent');
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+
+  const online = navigator.onLine;
+  $('netDot').classList.toggle('offline', !online);
+  $('netBadge').textContent = `${online ? 'Live' : 'Offline'} · ${st.market.usdidr.toLocaleString('id-ID')}`;
+}
+
+function updateModeButton() {
+  const mode = getState().settings.defaultInputMode;
+  const map = { IDR_X1K: 'Rp x1rb', IDR_EXACT: 'Rp Penuh', USD: 'USD $' };
+  $('btnCurrencyMode').textContent = map[mode] || 'Rp x1rb';
+  $('nominalInput').placeholder = mode === 'IDR_EXACT'
+    ? '50000 → Rp 50.000'
+    : mode === 'USD'
+      ? '10 → $10.00'
+      : '45 → Rp 45.000 (atau Rp50000)';
+}
+
+function updateNominalPreview() {
+  const st = getState();
+  const raw = $('nominalInput').value;
+  const parsed = parseSmartInput(raw, st.settings.defaultInputMode, st.market.usdidr);
+  const saveBtn = $('btnSaveEntry');
+  const prev = $('nominalPreview');
+
+  if (!parsed.valid) {
+    saveBtn.disabled = true;
+    prev.innerHTML = `<span class="muted">${t('requiredHint')}</span>`;
+    return null;
+  }
+  saveBtn.disabled = false;
+  const tag = parsed.autoDetectedFull ? ' <span class="badge info">Auto Full IDR</span>' : '';
+  const presetTag = ui.selectedPreset ? ` · <strong>${escapeHtml(ui.selectedPreset)}</strong>` : '';
+  prev.innerHTML = `<span>⇒ <strong>${formatIDR(parsed.amount_idr)}</strong> (${formatUSD(parsed.amount_usd)})${tag}${presetTag}</span>`;
+  return parsed;
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function formatDateHeading(isoStr) {
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return 'Tanggal Lain';
+  const today = new Date();
+  const keyD = d.toISOString().slice(0, 10);
+  const keyT = today.toISOString().slice(0, 10);
+  const keyY = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const full = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+  if (keyD === keyT) return `Hari Ini · ${full}`;
+  if (keyD === keyY) return `Kemarin · ${full}`;
+  return full;
+}
+
+function formatShortDate(isoStr) {
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return '-';
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+// =========================================================================
+// RENDER PIPELINE (Optimistic, Leaf-Focused, Zero-Lag)
+// =========================================================================
+function renderAll() {
+  const st = getState();
+  const cf = computeCashflowMetrics(st);
+  const pf = computePortfolio(st);
+  const macro = computeMacroAnalysis(st, cf);
+  saveState(cf, pf);
+
+  applyThemeAndHeader();
+  updateModeButton();
+  renderNotifTray(st, cf, pf);
+  renderHome(st, cf, pf);
+  if (ui.activeTab === 'invest') renderInvest(st, pf, cf);
+  if (ui.activeTab === 'macro') renderMacro(st, cf, pf, macro);
+}
+
+function renderHome(st, cf, pf) {
+  const blur = !!st.settings.privacyBlur;
+  const extraTag = cf.monthExtraInflow > 0 ? ` + ${formatIDRShort(cf.monthExtraInflow, blur)}` : '';
+  const lastCCPay = st.transactions.find((tx) => tx.type === 'CC_PAY');
+
+  $('homeSummaryCard').innerHTML = `
+    <div class="hero-top" style="margin-bottom:10px;padding-bottom:10px">
+      <div>
+        <div class="hero-big-label">${t('safeDaily')}</div>
+        <div class="hero-big-val ${blur ? 'blur-num' : ''}">${formatIDR(cf.safeDailySpend, blur)}</div>
+        <div class="kpi-sub">Batas belanja hari ini agar cukup s/d gajian</div>
+      </div>
+      <span class="badge ${cf.paceRatio <= 1.05 ? 'good' : 'warn'}">${cf.paceRatio <= 1.05 ? '✓ Aman' : 'Hemat'} · ${cf.cycle.remainingDays}h</span>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="muted">${t('cash')}</span>
+        <strong class="${blur ? 'blur-num' : ''}" style="margin-left:4px">${formatIDRShort(cf.liquidCash, blur)}</strong>
+      </div>
+      <div>
+        <span class="muted">${t('ccDue')}</span>
+        <strong class="${cf.ccPending > 0 ? 'warn' : 'good'} ${blur ? 'blur-num' : ''}" style="margin-left:4px">${formatIDRShort(cf.ccPending, blur)}</strong>
+        ${cf.ccPending > 0
+          ? `<button class="btn-pay" id="btnPayCC" style="min-height:24px;padding:2px 8px;margin-left:4px;font-size:11px">${t('payCC')}</button>`
+          : (lastCCPay ? `<button class="link-pill" id="btnRevertLastCC" data-id="${lastCCPay.id}" style="margin-left:2px;font-size:11px">↩ Batal Lunas</button>` : '')}
+      </div>
+    </div>
+    <div class="more-bar" style="margin-top:9px;padding-top:8px">
+      <span class="small muted">Gaji Default: <strong class="${blur ? 'blur-num' : ''}" style="color:var(--text)">${formatIDRShort(cf.baseGaji, blur)}</strong>${extraTag} · Tgl ${st.settings.paydayDate}</span>
+      <button class="link-pill" id="btnEditGaji" type="button">${ui.editingGaji ? 'Tutup' : '✎ Ubah Gaji'}</button>
+    </div>
+    ${ui.editingGaji ? `
+      <div class="inline-edit" style="margin-top:8px;padding-top:8px">
+        <input id="quickGajiInput" type="text" inputmode="decimal" value="${Math.round(cf.baseGaji / 1000)}" placeholder="Gaji (cth: 15000 = 15jt)">
+        <input id="quickPaydayInput" type="number" min="1" max="28" value="${st.settings.paydayDate}" placeholder="Tgl Gajian">
+        <button class="btn-accent-sm full" id="btnSaveQuickGaji" type="button">Simpan Gaji &amp; Hitung Ulang</button>
+      </div>
+    ` : ''}
+  `;
+
+  // Calm CC Date-5 Banner (Respects Snooze & Silent Mode)
+  const snoozed = st.settings.snoozedUntil || {};
+  const ccSnoozed = snoozed['cc-due'] > Date.now();
+  let bannerHtml = '';
+  if (st.settings.notificationMode !== 'OFF' && !ccSnoozed) {
+    if (cf.ccShortage > 0) {
+      bannerHtml = `<div class="banner danger"><span>💳 Kas kurang <strong>${formatIDRShort(cf.ccShortage, blur)}</strong> utk CC</span><div style="display:flex;gap:5px"><button class="btn-pay" id="btnBannerPayCC">Bayar</button><button class="btn-ghost-sm" id="btnSnoozeCC">Tunda</button></div></div>`;
+    } else if (cf.ccReminderDue) {
+      bannerHtml = `<div class="banner-soft"><span>🔔 CC <strong>${formatIDRShort(cf.ccPending, blur)}</strong> · ${cf.ccDaysLeft}h lagi</span><div style="display:flex;gap:5px"><button class="btn-accent-sm" id="btnBannerPayCC">Bayar</button><button class="btn-ghost-sm" id="btnSnoozeCC">1h</button></div></div>`;
+    }
+  }
+  $('ccReminderBanner').innerHTML = bannerHtml;
+
+  // Presets (100% Optional)
+  $('presetRow').innerHTML = st.presets.map((p) =>
+    `<button type="button" class="mini-chip ${ui.selectedPreset === p ? 'active' : ''}" data-preset="${escapeHtml(p)}">${escapeHtml(p)}</button>`
+  ).join('') + `<button type="button" class="mini-chip" id="btnAddPreset">+ Tag</button>`;
+
+  // Live Cashflow Bar Chart (Masuk / Keluar / Invest)
+  const totalIn = Math.max(0, cf.effectiveInflow);
+  const totalOut = Math.max(0, cf.monthConsumption);
+  const totalInv = Math.max(0, cf.monthInvest);
+  const chartSum = Math.max(1, totalIn + totalOut + totalInv);
+  const pctIn = (totalIn / chartSum) * 100;
+  const pctOut = (totalOut / chartSum) * 100;
+  const pctInv = (totalInv / chartSum) * 100;
+
+  // 7-Day Mini Spend Sparkline
+  const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  const last7 = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    last7.push({ key, lbl: dayNames[d.getDay()], spend: 0 });
+  }
+  for (const tx of st.transactions) {
+    if (tx.type !== 'OUTFLOW') continue;
+    const k = (tx.timestamp || '').slice(0, 10);
+    const slot = last7.find((x) => x.key === k);
+    if (slot) slot.spend += Number(tx.amount_idr) || 0;
+  }
+  const maxDaySpend = Math.max(1, ...last7.map((x) => x.spend));
+  const sparkHtml = last7.map((d) => {
+    const h = d.spend > 0 ? Math.max(6, Math.round((d.spend / maxDaySpend) * 32)) : 4;
+    const cls = d.spend === 0 ? 'empty' : (d.spend === maxDaySpend ? 'peak' : '');
+    return `<div class="spark-col" title="${d.lbl}: ${formatIDRShort(d.spend, blur)}"><div class="spark-bar ${cls}" style="height:${h}px"></div><span class="spark-lbl">${d.lbl}</span></div>`;
+  }).join('');
+
+  $('homeChartCard').innerHTML = `
+    <div class="flex-between">
+      <strong class="small">📊 Ringkasan Bulan Ini</strong>
+      <button type="button" class="link-pill" id="btnToggle7d">${ui.show7dChart ? 'Tutup 7h ▴' : 'Tren 7h ▾'}</button>
+    </div>
+    <div class="chart-stack">
+      <div class="chart-seg in" style="width:${pctIn.toFixed(1)}%"></div>
+      <div class="chart-seg out" style="width:${pctOut.toFixed(1)}%"></div>
+      <div class="chart-seg inv" style="width:${pctInv.toFixed(1)}%"></div>
+    </div>
+    <div class="chart-legend">
+      <div class="chart-item">
+        <div class="small muted"><span class="chart-dot" style="background:var(--good)"></span>Masuk</div>
+        <div class="small ${blur ? 'blur-num' : ''}" style="font-weight:800;margin-top:2px">${formatIDRShort(totalIn, blur)}</div>
+      </div>
+      <div class="chart-item">
+        <div class="small muted"><span class="chart-dot" style="background:var(--bad)"></span>Keluar</div>
+        <div class="small ${blur ? 'blur-num' : ''}" style="font-weight:800;margin-top:2px">${formatIDRShort(totalOut, blur)}</div>
+      </div>
+      <div class="chart-item">
+        <div class="small muted"><span class="chart-dot" style="background:var(--blue)"></span>Invest</div>
+        <div class="small ${blur ? 'blur-num' : ''}" style="font-weight:800;margin-top:2px">${formatIDRShort(totalInv, blur)}</div>
+      </div>
+    </div>
+    ${ui.show7dChart ? `<div class="spark-7d">${sparkHtml}</div>` : ''}
+  `;
+
+  // Multi-Select & Date Group Controls
+  $('btnTxGroupDate').textContent = ui.txGroupByDate ? '📅 Per Tanggal' : '☰ Semua';
+  $('btnMultiSelect').textContent = ui.multiSelectMode ? 'Selesai' : '☑ Pilih';
+  $('multiActionBar').classList.toggle('hidden', !ui.multiSelectMode);
+  const selCount = ui.selectedTxIds.size;
+  $('btnDeleteSelectedTx').textContent = `Hapus (${selCount})`;
+  $('btnDeleteSelectedTx').disabled = selCount === 0;
+
+  // Filtered Recent Transactions (Grouped by Date OR Flat with full date)
+  const list = getFilteredTransactions(st).slice(0, 80);
+  const renderTxCard = (tx) => {
+    const sign = tx.type === 'INFLOW' ? '+' : tx.type === 'INVEST' ? '→' : '-';
+    const cls = tx.type === 'INFLOW' ? 'good' : tx.type === 'INVEST' ? 'info' : tx.type === 'CC_PAY' ? 'warn' : '';
+    const isEditing = !ui.multiSelectMode && ui.editingTxId === tx.id;
+    const isChecked = ui.selectedTxIds.has(tx.id);
+    const primaryAmt = tx.input_currency === 'USD'
+      ? `${sign} ${formatUSD(tx.amount_usd, blur)}`
+      : `${sign} ${formatIDR(tx.amount_idr, blur)}`;
+    const dateStr = formatShortDate(tx.timestamp);
+    const payLbl = tx.payment_method === 'CREDIT_CARD' ? 'CC' : tx.payment_method === 'CASH' ? 'Tunai' : tx.payment_method === 'EWALLET' ? 'E-Wallet' : 'Bank';
+    const promoBadge = tx.promo_savings_idr > 0 ? `<span class="badge good">-${formatIDRShort(tx.promo_savings_idr, blur)}</span>` : '';
+
+    const ico = tx.type === 'INFLOW' ? '💰' : tx.type === 'INVEST' ? '🌱' : tx.type === 'CC_PAY' ? '💳' : '🛍️';
+    return `
+      <div class="row-card" data-tx-id="${tx.id}">
+        <div class="row-main" data-action="${ui.multiSelectMode ? 'toggle-select-tx' : 'toggle-edit-tx'}" data-id="${tx.id}">
+          <div class="row-left">
+            ${ui.multiSelectMode ? `<input type="checkbox" class="tx-check" ${isChecked ? 'checked' : ''} tabindex="-1">` : `<span class="row-ico">${ico}</span>`}
+            <div>
+              <div class="row-amt ${cls}">${primaryAmt}</div>
+              <div class="row-meta">${escapeHtml(tx.category || t('noPreset'))} · ${payLbl}${ui.txGroupByDate ? '' : ` · ${dateStr}`} ${promoBadge}</div>
+            </div>
+          </div>
+          ${ui.multiSelectMode ? '' : `
+          <div class="row-actions">
+            ${tx.type === 'CC_PAY' ? `<button type="button" class="btn-ghost-sm" data-action="revert-cc-pay" data-id="${tx.id}" style="min-height:28px;padding:2px 8px;font-size:11px">↩ Batal Lunas</button>` : ''}
+            <button type="button" class="btn-del" data-action="del-tx" data-id="${tx.id}" aria-label="Delete">×</button>
+          </div>`}
+        </div>
+        ${isEditing ? `
+          <div class="inline-edit">
+            <input type="text" inputmode="decimal" id="editTxAmt" value="${tx.input_currency === 'USD' ? tx.amount_usd : tx.amount_idr}" placeholder="Nominal (${tx.input_currency})">
+            <input type="text" id="editTxCat" value="${escapeHtml(tx.category || '')}" placeholder="Label (opsional)">
+            <select id="editTxPay">
+              <option value="CASH" ${tx.payment_method === 'CASH' ? 'selected' : ''}>Tunai</option>
+              <option value="CREDIT_CARD" ${tx.payment_method === 'CREDIT_CARD' ? 'selected' : ''}>Kartu Kredit</option>
+              <option value="EWALLET" ${tx.payment_method === 'EWALLET' ? 'selected' : ''}>E-Wallet</option>
+              <option value="DEBIT" ${tx.payment_method === 'DEBIT' ? 'selected' : ''}>Bank</option>
+            </select>
+            <button type="button" class="btn-accent-sm" data-action="save-edit-tx" data-id="${tx.id}">Simpan (${tx.input_currency})</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  };
+
+  if (!list.length) {
+    $('txList').innerHTML = `<div class="card muted small">Belum ada catatan untuk filter ini.</div>`;
+  } else if (ui.txGroupByDate) {
+    const groups = new Map();
+    for (const tx of list) {
+      const key = (tx.timestamp || '').slice(0, 10) || 'other';
+      if (!groups.has(key)) groups.set(key, { iso: tx.timestamp, items: [], net: 0 });
+      const g = groups.get(key);
+      g.items.push(tx);
+      if (tx.type === 'INFLOW') g.net += Number(tx.amount_idr) || 0;
+      else if (tx.type === 'OUTFLOW') g.net -= Number(tx.amount_idr) || 0;
+    }
+    $('txList').innerHTML = [...groups.values()].map((g) => `
+      <div class="date-group-head">
+        <span>📅 ${formatDateHeading(g.iso)}</span>
+        <span class="${g.net >= 0 ? 'good' : 'bad'} ${blur ? 'blur-num' : ''}">${g.net >= 0 ? '+' : ''}${formatIDRShort(g.net, blur)}</span>
+      </div>
+      ${g.items.map(renderTxCard).join('')}
+    `).join('');
+  } else {
+    $('txList').innerHTML = list.map(renderTxCard).join('');
+  }
+}
+
+function renderAddAssetForm() {
+  const box = $('addAssetCard');
+  const type = ui.addAssetType || 'GOLD';
+  ui.liveLookupPrice = null;
+  const isOnline = navigator.onLine;
+  const isMarketType = type === 'STOCK_ID' || type === 'ETF' || type === 'CRYPTO';
+  let fieldsHtml = '';
+
+  if (type === 'GOLD') {
+    fieldsHtml = `
+      <label class="small muted">Merek / Tempat
+        <input id="newInvBank" placeholder="cth: Antam / Pegadaian" value="Antam">
+      </label>
+      <label class="small muted">Berat Emas (gram)
+        <input id="newInvUnits" type="number" step="any" placeholder="cth: 5">
+      </label>
+      <label class="small muted">Satuan Modal
+        <select id="newInvCostCurr">
+          <option value="IDR" selected>Rupiah (Rp)</option>
+          <option value="USD">Dollar ($)</option>
+        </select>
+      </label>
+      <label class="small muted">Total Modal Beli
+        <input id="newInvCost" type="number" step="any" placeholder="cth: 7500000">
+      </label>
+      <label class="small muted full">Target Hasil (%/thn)
+        <input id="newInvPa" type="number" step="any" value="8">
+      </label>
+    `;
+  } else if (type === 'BANK_DEPOSITO') {
+    fieldsHtml = `
+      <label class="small muted">Nama Produk
+        <input id="newInvName" placeholder="cth: Deposito / SBN">
+      </label>
+      <label class="small muted">Bank / Aplikasi
+        <input id="newInvBank" placeholder="cth: BCA / SeaBank / Bibit">
+      </label>
+      <label class="small muted">Satuan Dana
+        <select id="newInvCostCurr">
+          <option value="IDR" selected>Rupiah (Rp)</option>
+          <option value="USD">Dollar ($)</option>
+        </select>
+      </label>
+      <label class="small muted">Total Dana Disimpan
+        <input id="newInvCost" type="number" step="any" placeholder="cth: 10000000">
+      </label>
+      <label class="small muted">Bunga Dijanjikan (%/thn)
+        <input id="newInvPa" type="number" step="any" value="6">
+      </label>
+      <label class="small muted">Pajak Bunga
+        <select id="newInvTax">
+          <option value="20" selected>20% (Deposito)</option>
+          <option value="10">10% (SBN)</option>
+          <option value="0">0% (Bebas)</option>
+        </select>
+      </label>
+    `;
+  } else if (type === 'STOCK_ID') {
+    fieldsHtml = `
+      <label class="small muted">Kode Saham Indo (IDX)
+        <input id="newInvName" placeholder="cth: BBCA / BBRI / SUPA">
+      </label>
+      <label class="small muted">Aplikasi Sekuritas
+        <input id="newInvBank" placeholder="cth: Stockbit / Ajaib">
+      </label>
+      <label class="small muted">Jumlah Lot (1 lot = 100 lbr)
+        <input id="newInvUnits" type="number" step="any" placeholder="cth: 10">
+      </label>
+      <label class="small muted">Satuan Modal
+        <select id="newInvCostCurr">
+          <option value="IDR" selected>Rupiah (Rp)</option>
+          <option value="USD">Dollar ($)</option>
+        </select>
+      </label>
+      <label class="small muted">Total Modal Beli
+        <input id="newInvCost" type="number" step="any" placeholder="Otomatis / isi manual">
+      </label>
+      <label class="small muted">Harga Sekarang/lbr (Opsional)
+        <input id="newInvCurPx" type="number" step="any" placeholder="${isOnline ? 'Auto saat online' : 'Isi manual offline'}">
+      </label>
+      <label class="small muted full">Target Hasil (%/thn)
+        <input id="newInvPa" type="number" step="any" value="10">
+      </label>
+    `;
+  } else if (type === 'ETF') {
+    fieldsHtml = `
+      <label class="small muted">Kode Saham / ETF US
+        <input id="newInvName" placeholder="cth: VOO / SCHD / AAPL">
+      </label>
+      <label class="small muted">Aplikasi Broker
+        <input id="newInvBank" placeholder="cth: IBKR / Pluang / Gotrade">
+      </label>
+      <label class="small muted">Jumlah Lembar / Unit
+        <input id="newInvUnits" type="number" step="any" placeholder="cth: 2">
+      </label>
+      <label class="small muted">Satuan Modal
+        <select id="newInvCostCurr">
+          <option value="IDR" selected>Rupiah (Rp)</option>
+          <option value="USD">Dollar ($)</option>
+        </select>
+      </label>
+      <label class="small muted">Total Modal Beli
+        <input id="newInvCost" type="number" step="any" placeholder="Otomatis / isi manual">
+      </label>
+      <label class="small muted">Harga Sekarang $ (Opsional)
+        <input id="newInvCurPx" type="number" step="any" placeholder="${isOnline ? 'Auto saat online' : 'Isi manual offline'}">
+      </label>
+      <label class="small muted full">Target Hasil (%/thn)
+        <input id="newInvPa" type="number" step="any" value="10">
+      </label>
+    `;
+  } else {
+    fieldsHtml = `
+      <label class="small muted">Kode Koin Kripto
+        <input id="newInvName" placeholder="cth: BTC / ETH / SOL / USDT">
+      </label>
+      <label class="small muted">Aplikasi Exchange
+        <input id="newInvBank" placeholder="cth: Pintu / Indodax / Binance">
+      </label>
+      <label class="small muted">Jumlah Koin
+        <input id="newInvUnits" type="number" step="any" placeholder="cth: 0.01">
+      </label>
+      <label class="small muted">Satuan Modal
+        <select id="newInvCostCurr">
+          <option value="IDR" selected>Rupiah (Rp)</option>
+          <option value="USD">Dollar ($)</option>
+        </select>
+      </label>
+      <label class="small muted">Total Modal Beli
+        <input id="newInvCost" type="number" step="any" placeholder="Otomatis / isi manual">
+      </label>
+      <label class="small muted">Harga Sekarang $ (Opsional)
+        <input id="newInvCurPx" type="number" step="any" placeholder="${isOnline ? 'Auto saat online' : 'Isi manual offline'}">
+      </label>
+      <label class="small muted full">Target Hasil (%/thn)
+        <input id="newInvPa" type="number" step="any" value="12">
+      </label>
+    `;
+  }
+
+  box.innerHTML = `
+    <div class="flex-between">
+      <strong>Tambah Aset Baru</strong>
+      <button type="button" class="link-pill" id="btnCloseAddAsset">Tutup</button>
+    </div>
+    <div class="inline-edit" style="border-top:none;padding-top:8px;margin-top:4px">
+      <label class="small muted full">Pilih Jenis Aset
+        <select id="newInvType">
+          <option value="GOLD" ${type === 'GOLD' ? 'selected' : ''}>🪙 Emas (Antam / Pegadaian)</option>
+          <option value="BANK_DEPOSITO" ${type === 'BANK_DEPOSITO' ? 'selected' : ''}>🏦 Bank / Deposito / SBN</option>
+          <option value="STOCK_ID" ${type === 'STOCK_ID' ? 'selected' : ''}>🇮🇩 Saham Indonesia (IDX)</option>
+          <option value="ETF" ${type === 'ETF' ? 'selected' : ''}>🇺🇸 Saham / ETF Amerika (US)</option>
+          <option value="CRYPTO" ${type === 'CRYPTO' ? 'selected' : ''}>₿ Kripto (BTC / ETH / USDT)</option>
+        </select>
+      </label>
+      ${fieldsHtml}
+      ${isMarketType ? `<div id="liveLookupHint" class="small muted full">${isOnline ? 'Ketik kode saham/koin → harga live otomatis dicek' : 'Mode Offline — silakan isi modal & harga sekarang secara manual'}</div>` : ''}
+      <button type="button" class="btn-accent-sm full" id="btnSaveNewAsset">Simpan Aset</button>
+    </div>
+  `;
+}
+
+function renderInvest(st, pf, cf) {
+  const blur = !!st.settings.privacyBlur;
+  const goldPx = st.market.goldMode === 'BUYBACK' ? st.market.goldBuybackIdr : st.market.goldSpotIdr;
+
+  $('investSummaryCard').innerHTML = `
+    <div class="flex-between">
+      <div>
+        <div class="muted small">Total Tabungan &amp; Aset</div>
+        <div class="kpi-val ${blur ? 'blur-num' : ''}">${formatIDR(pf.totalValueIdr, blur)}</div>
+        <div class="small muted">Setara ${formatUSD(pf.totalValueUsd, blur)} · Kurs Rp ${st.market.usdidr.toLocaleString('id-ID')}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="small ${pf.totalPnlIdr >= 0 ? 'good' : 'bad'}">Rupiah: ${pf.totalPnlIdr >= 0 ? '+' : ''}${pf.totalPnlIdrPct.toFixed(1)}%</div>
+        <div class="small ${pf.totalPnlUsd >= 0 ? 'good' : 'bad'}">Dollar: ${pf.totalPnlUsd >= 0 ? '+' : ''}${pf.totalPnlUsdPct.toFixed(1)}%</div>
+        <span class="badge ${pf.portfolioFxIllusion ? 'warn' : pf.totalPnlUsd >= 0 ? 'good' : 'bad'}">${pf.portfolioFxIllusion ? 'Turun di $' : pf.totalPnlUsd >= 0 ? '✓ Untung' : 'Rugi'}</span>
+      </div>
+    </div>
+    <div class="gauge-bar">
+      <div class="gauge-idr" style="width:${pf.idrExposurePct.toFixed(0)}%"></div>
+      <div class="gauge-usd" style="width:${pf.hedgeExposurePct.toFixed(0)}%"></div>
+    </div>
+    <div class="flex-between small muted">
+      <span>Porsi Rupiah: ${pf.idrExposurePct.toFixed(0)}%</span>
+      <span>Porsi Emas/USD: ${pf.hedgeExposurePct.toFixed(0)}%</span>
+    </div>
+    <div class="flex-between mt6 small">
+      <span>Emas (${st.market.goldMode === 'SPOT' ? 'Beli' : 'Jual'}): <strong>${formatIDR(goldPx)}/gr</strong></span>
+      <div style="display:flex;gap:4px">
+        <button class="btn-ghost-sm" id="btnSyncAssets" style="min-height:26px;padding:2px 8px">🔄 Harga Live</button>
+        <button class="btn-ghost-sm" id="btnGoldMode" style="min-height:26px;padding:2px 8px">${st.market.goldMode === 'SPOT' ? 'Jual' : 'Beli'}</button>
+        <button class="btn-ghost-sm" id="btnEditGold" style="min-height:26px;padding:2px 8px">Ubah</button>
+      </div>
+    </div>
+  `;
+
+  // Filter items
+  const filtered = pf.items.filter((it) => {
+    if (ui.assetFilter === 'ALL') return true;
+    if (ui.assetFilter === 'GOLD') return it.asset_type === 'GOLD';
+    if (ui.assetFilter === 'BANK') return it.asset_type === 'BANK_DEPOSITO' || it.asset_type === 'SBN_BOND';
+    if (ui.assetFilter === 'STOCK') return it.isEquity;
+    if (ui.assetFilter === 'CRYPTO') return it.asset_type === 'CRYPTO';
+    return true;
+  });
+
+  const renderAssetCard = (it) => {
+    const isEditing = ui.editingInvId === it.id;
+    const gapBadge = it.gapIdr >= 0
+      ? `<span class="badge good">✓ Di atas target</span>`
+      : `<span class="badge bad">Di bawah target</span>`;
+    const peWord = it.peBadge
+      ? (it.peBadge.label === 'CHEAP' ? 'Murah' : it.peBadge.label === 'FAIR' ? 'Wajar' : it.peBadge.label === 'PRICY' ? 'Mahal' : 'Rugi')
+      : '';
+    const peHtml = it.peBadge ? ` · Harga <span class="badge ${it.peBadge.cls}">${peWord}</span>` : '';
+    const statusSimple = it.fxStatus === 'DOUBLE UNTUNG' ? 'Untung Rp & $'
+      : it.fxStatus === 'FX RUGI !' ? 'Untung Rp, Turun di $'
+      : it.fxStatus === 'FX HEDGED' ? 'Aman Kurs' : 'Rugi';
+    const cleanSym = (it.asset_symbol || it.asset_name || '').trim().split(/\s+/)[0].toUpperCase().replace(/\.JK$/i, '');
+    const officialLink = it.asset_type === 'STOCK_ID'
+      ? `https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/${encodeURIComponent(cleanSym)}`
+      : (it.asset_type === 'STOCK_US' || it.asset_type === 'ETF')
+        ? `https://www.nasdaq.com/market-activity/stocks/${encodeURIComponent(cleanSym.toLowerCase())}`
+        : '';
+    const livePxLine = it.isEquity
+      ? `Harga Pasar: <strong>${it.native_currency === 'USD' ? `${formatUSD(it.current_price_native)} (${formatIDRShort((it.current_price_native || 0) * st.market.usdidr)})` : formatIDR(it.current_price_native)}</strong>` +
+        (officialLink ? ` · <a href="${officialLink}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:700">${it.asset_type === 'STOCK_ID' ? 'IDX Resmi ↗' : 'Bursa US ↗'}</a>` : '')
+      : '';
+    const buyDateText = formatShortDate(it.buy_date);
+
+    return `
+      <div class="row-card">
+        <div class="row-main" data-action="toggle-edit-inv" data-id="${it.id}">
+          <div class="row-left">
+            <div>
+              <div class="row-amt">${escapeHtml(it.asset_name)} <span class="muted small">(${escapeHtml(it.bank_or_platform || it.asset_type)})</span></div>
+              ${livePxLine ? `<div class="row-meta">${livePxLine}</div>` : ''}
+              <div class="row-meta">
+                Nilai: <strong class="${blur ? 'blur-num' : ''}">${formatIDRShort(it.valIdr, blur)}</strong> ·
+                Rp <span class="${it.pnlIdr >= 0 ? 'good' : 'bad'}">${it.pnlIdrPct >= 0 ? '+' : ''}${it.pnlIdrPct.toFixed(1)}%</span> ·
+                $ <span class="${it.pnlUsd >= 0 ? 'good' : 'bad'}">${it.pnlUsdPct >= 0 ? '+' : ''}${it.pnlUsdPct.toFixed(1)}%</span>
+              </div>
+              <div class="row-meta">
+                Hasil: <strong>${it.actualPaPct.toFixed(1)}%/thn</strong> ${gapBadge}${peHtml}
+              </div>
+              <div class="row-meta">
+                <span class="badge ${it.fxBadgeClass}">${statusSimple}</span> · Tgl Beli: ${buyDateText}
+              </div>
+              ${it.auto_analysis ? `
+                <div class="row-meta">
+                  <span class="badge ${it.auto_analysis.riskCls}">${it.auto_analysis.risk === 'LOW RISK' ? 'Risiko Rendah' : it.auto_analysis.risk === 'MODERATE' ? 'Risiko Sedang' : 'Risiko Tinggi'}</span>
+                  ${escapeHtml(it.auto_analysis.summary)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn-del" data-action="del-inv" data-id="${it.id}">×</button>
+          </div>
+        </div>
+        ${isEditing ? `
+          <div class="inline-edit">
+            <label class="small muted">Jumlah (${it.asset_type === 'GOLD' ? 'gram' : it.asset_type === 'STOCK_ID' ? 'lembar' : 'unit'})
+              <input type="number" step="any" id="editInvUnits" value="${it.units}">
+            </label>
+            <label class="small muted">Mata Uang Update
+              <select id="editInvCurr">
+                <option value="IDR" ${it.native_currency === 'IDR' ? 'selected' : ''}>Rupiah (Rp)</option>
+                <option value="USD" ${it.native_currency === 'USD' ? 'selected' : ''}>Dollar ($)</option>
+              </select>
+            </label>
+            <label class="small muted">${it.asset_type === 'BANK_DEPOSITO' || it.asset_type === 'SBN_BOND' ? 'Bunga Diterima' : 'Harga Sekarang (Manual)'}
+              <input type="number" step="any" id="editInvPrice" value="${it.asset_type === 'BANK_DEPOSITO' || it.asset_type === 'SBN_BOND' ? (it.actual_interest_idr || 0) : (it.current_price_native || 0)}">
+            </label>
+            <label class="small muted">Target Hasil (%/thn)
+              <input type="number" step="any" id="editInvPa" value="${it.expected_pa_pct || 0}">
+            </label>
+            <button type="button" class="btn-accent-sm full" data-action="save-edit-inv" data-id="${it.id}">Simpan Update</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  };
+
+  const groupLabels = { ASSET: 'Per Aset', DATE: '📅 Per Tanggal', BANK: 'Per Bank' };
+  $('btnGroupBy').textContent = groupLabels[ui.assetGroupMode] || 'Per Aset';
+
+  if (ui.assetGroupMode === 'BANK') {
+    const groups = {};
+    for (const it of filtered) {
+      const k = it.bank_or_platform || 'Lainnya';
+      if (!groups[k]) groups[k] = { val: 0, pnl: 0, count: 0, paSum: 0 };
+      groups[k].val += it.valIdr;
+      groups[k].pnl += it.pnlIdr;
+      groups[k].paSum += it.actualPaPct;
+      groups[k].count++;
+    }
+    $('assetList').innerHTML = Object.entries(groups).map(([bank, g]) => `
+      <div class="row-card">
+        <div class="flex-between">
+          <strong>${escapeHtml(bank)} <span class="muted small">(${g.count})</span></strong>
+          <strong class="${blur ? 'blur-num' : ''}">${formatIDRShort(g.val, blur)}</strong>
+        </div>
+        <div class="flex-between small mt6">
+          <span class="${g.pnl >= 0 ? 'good' : 'bad'}">Untung/Rugi: ${g.pnl >= 0 ? '+' : ''}${formatIDRShort(g.pnl, blur)}</span>
+          <span class="muted">Rata-rata: ${(g.paSum / g.count).toFixed(1)}%/thn</span>
+        </div>
+      </div>
+    `).join('');
+  } else if (ui.assetGroupMode === 'DATE') {
+    const sorted = [...filtered].sort((a, b) => String(b.buy_date || '').localeCompare(String(a.buy_date || '')));
+    const groups = new Map();
+    for (const it of sorted) {
+      const k = it.buy_date || 'other';
+      if (!groups.has(k)) groups.set(k, { date: k, items: [], val: 0 });
+      const g = groups.get(k);
+      g.items.push(it);
+      g.val += it.valIdr;
+    }
+    $('assetList').innerHTML = [...groups.values()].map((g) => `
+      <div class="date-group-head">
+        <span>📅 ${formatDateHeading(g.date)}</span>
+        <span class="${blur ? 'blur-num' : ''}">${formatIDRShort(g.val, blur)}</span>
+      </div>
+      ${g.items.map(renderAssetCard).join('')}
+    `).join('');
+  } else {
+    $('assetList').innerHTML = filtered.map(renderAssetCard).join('');
+  }
+
+  // Promo Radar (Rule #9 safety check)
+  const lockWarn = cf.freeLiquidCash <= 0
+    ? '<div class="banner"><span>⚠ Free Liquid Cash ≤ 0 — Cover CC & Buffer before locking promos.</span></div>'
+    : '';
+  $('promoRadarList').innerHTML = lockWarn + st.promoRadar.map((pr) => `
+    <div class="row-card">
+      <div class="flex-between">
+        <strong>${escapeHtml(pr.title)}</strong>
+        <span class="badge ${pr.safetyCls}">${pr.safety}</span>
+      </div>
+      <div class="row-meta">${escapeHtml(pr.provider)} · Score ${pr.worthScore}/100 · ${escapeHtml(pr.summary)}</div>
+    </div>
+  `).join('');
+}
+
+function renderMacro(st, cf, pf, macro) {
+  const blur = !!st.settings.privacyBlur;
+  const m = st.market;
+
+  const regimeIndo = macro.regime === 'CALM' ? 'Ekonomi Tenang' : macro.regime === 'HEDGE FX' ? 'Waspada Kurs $' : 'Mode Hemat';
+  $('macroScoreCard').innerHTML = `
+    <div class="flex-between">
+      <div>
+        <div class="muted small">Kondisi Ekonomi Saat Ini</div>
+        <div class="kpi-val"><span class="badge ${macro.badgeClass}" style="font-size:12px;padding:4px 10px">${regimeIndo}</span></div>
+      </div>
+      <div style="text-align:right" class="small">
+        <div>Kurs $: <strong>Rp ${m.usdidr.toLocaleString('id-ID')}</strong></div>
+        <div class="muted">Bunga BI ${m.biRate}% · AS ${m.fedRate}%</div>
+      </div>
+    </div>
+    <div class="row-meta mt6">Skor risiko ${macro.score}/100 · Inflasi RI ${m.idCpi}% · AS ${m.usCpi}%</div>
+  `;
+
+  // Multi-timeframe Spending Review
+  const weeklyIdeal = cf.monthlySpendBudget / 4.33;
+  const yearlyIdeal = cf.monthlySpendBudget * 12;
+  const tfVal = ui.spendTab === 'WEEK'
+    ? `Minggu ini: <strong>${formatIDRShort(cf.weekSpend, blur)}</strong> (batas ${formatIDRShort(weeklyIdeal, blur)})`
+    : ui.spendTab === 'YEAR'
+      ? `Setahun: <strong>${formatIDRShort(cf.yearSpend, blur)}</strong> (batas ${formatIDRShort(yearlyIdeal, blur)})`
+      : `Bulan ini: <strong>${formatIDRShort(cf.monthConsumption, blur)}</strong> dari ${formatIDRShort(cf.monthlySpendBudget, blur)}`;
+  const fitIndo = macro.fitClass === 'good' ? '✓ Belanja Aman' : macro.fitClass === 'warn' ? 'Kurangi Jajan' : 'Perlu Dihemat';
+
+  const hasMacroBackup = !!st.settings.macroAppliedBackup;
+  $('spendingReviewCard').innerHTML = `
+    <div class="flex-between">
+      <strong>Cek Belanja Kamu</strong>
+      <div class="chip-scroll">
+        <button class="mini-chip ${ui.spendTab === 'WEEK' ? 'active' : ''}" data-spend-tab="WEEK">Minggu</button>
+        <button class="mini-chip ${ui.spendTab === 'MONTH' ? 'active' : ''}" data-spend-tab="MONTH">Bulan</button>
+        <button class="mini-chip ${ui.spendTab === 'YEAR' ? 'active' : ''}" data-spend-tab="YEAR">Tahun</button>
+      </div>
+    </div>
+    <div class="mt6 small">${tfVal}</div>
+    <div class="mt6 flex-between">
+      <span class="badge ${macro.fitClass}">${fitIndo}</span>
+      <span class="small muted">Porsi CC: ${cf.ccSharePct.toFixed(0)}% (ideal ≤ ${macro.idealRatios.lifestyle}%)</span>
+    </div>
+    <div class="mt8 flex-between small">
+      <span class="muted">Saran porsi: Belanja ${macro.idealRatios.needs + macro.idealRatios.lifestyle}% · Tabung ${macro.idealRatios.invest + macro.idealRatios.buffer}%</span>
+      <button class="btn-accent-sm" id="btnToggleMacroBudget">${hasMacroBackup ? 'Kembalikan' : 'Ikuti Saran'}</button>
+    </div>
+  `;
+
+  // Saham Probability Screener (Live IDX & US Prices + Official Links + Rule #9)
+  const buyPaused = cf.freeLiquidCash <= 0;
+  const syncLabel = st.market.lastDailySyncAt
+    ? `Update otomatis 1x/hari (${new Date(st.market.lastDailySyncAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`
+    : 'Update otomatis 1x/hari saat online';
+  $('sahamScreenerCard').innerHTML = `
+    <div class="flex-between">
+      <strong>Pilihan Saham Aman (Harga Live)</strong>
+      <span class="badge ${buyPaused ? 'warn' : 'good'}">${buyPaused ? 'Tahan Beli' : 'Siap Nabung'}</span>
+    </div>
+    <div class="flex-between small muted mt6">
+      <span>${navigator.onLine ? syncLabel : 'Offline · Pakai harga terakhir'}</span>
+      <button class="link-pill" id="btnSyncAssets" type="button">🔄 Cek Harga</button>
+    </div>
+    <div class="list-stack mt8">
+      ${st.sahamScreener.map((s) => {
+        const isUsd = s.currency === 'USD' || !(s.market || '').includes('IDX');
+        const pxStr = s.livePrice
+          ? (isUsd ? `${formatUSD(s.livePrice)} (${formatIDRShort(s.livePrice * st.market.usdidr)})` : formatIDR(s.livePrice))
+          : '-';
+        const chg = Number(s.chgPct) || 0;
+        const offUrl = s.officialUrl || (isUsd ? `https://www.nasdaq.com/market-activity/stocks/${s.symbol.toLowerCase()}` : `https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/${s.symbol}`);
+        const tagIndo = s.peTag === 'CHEAP' ? 'Murah' : s.peTag === 'FAIR' ? 'Wajar' : 'Mahal';
+        return `
+        <div class="kpi-box">
+          <div class="flex-between">
+            <strong>${s.symbol} <span class="muted small">(${isUsd ? 'Saham US' : 'Saham Indo'})</span></strong>
+            <span class="badge ${s.riskCls}">Peluang naik ${s.winProb}%</span>
+          </div>
+          <div class="row-meta mt6">
+            Harga: <strong>${pxStr}</strong> <span class="${chg >= 0 ? 'good' : 'bad'}">(${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%)</span>
+            · <a href="${offUrl}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:700">${isUsd ? 'Bursa US ↗' : 'IDX Resmi ↗'}</a>
+          </div>
+          <div class="row-meta">Valuasi: ${tagIndo} · Beli rutin bertahap</div>
+        </div>
+      `;
+      }).join('')}
+    </div>
+    <div class="muted small mt6">Info bantu belajar, bukan ajakan beli. Bagi rata, maks 15% per saham.</div>
+  `;
+
+  // Top Action Recommendations (Rule #9 Priority Hierarchy)
+  const actions = [];
+  if (cf.ccPending > 0) actions.push(`1. Bayar tagihan CC ${formatIDRShort(cf.ccPending, blur)} sebelum tanggal 5.`);
+  if (cf.freeLiquidCash <= 0) actions.push(`2. Amankan dulu uang kas & dana darurat sebelum tambah investasi.`);
+  if (cf.paceRatio > 1.1) actions.push(`3. Jaga belanja harian di bawah ${formatIDRShort(cf.safeDailySpend, blur)} agar cukup s/d gajian.`);
+  if (pf.idrExposurePct > 70) actions.push(`4. Porsi Rupiah ${pf.idrExposurePct.toFixed(0)}% — pertimbangkan tambah Emas / USD secara rutin.`);
+  if (!actions.length) actions.push('✓ Keuanganmu rapi! Kas, tagihan CC, dan tabungan semuanya aman.');
+
+  $('actionAdviceCard').innerHTML = `
+    <strong>Saran Singkat Untukmu</strong>
+    <div class="mt6 small">${actions.map((a) => `<div style="margin-bottom:5px">${a}</div>`).join('')}</div>
+  `;
+
+  // Quick Settings + Export (Collapsible to keep Saran tab super clean)
+  $('settingsCard').innerHTML = `
+    <button type="button" class="collapse-head" id="btnToggleSettings">
+      <span>⚙️ Pengaturan &amp; Backup Data</span>
+      <span class="muted small">${ui.showSettings ? 'Tutup ▴' : 'Buka ▾'}</span>
+    </button>
+    <div class="inline-edit ${ui.showSettings ? '' : 'hidden'}" style="border-top:none;padding-top:10px;margin-top:4px">
+      <label class="small muted">Tanggal Gajian (1–28)
+        <input id="setPayday" type="number" min="1" max="28" value="${st.settings.paydayDate}">
+      </label>
+      <label class="small muted">Gaji Bulanan (Rp)
+        <input id="setGaji" type="number" value="${st.settings.expectedGajiIdr}">
+      </label>
+      <label class="small muted">Dana Darurat (Rp)
+        <input id="setFloor" type="number" value="${st.settings.emergencyFloorIdr}">
+      </label>
+      <label class="small muted">Mode Notifikasi
+        <select id="setNotif">
+          <option value="CALM" ${st.settings.notificationMode === 'CALM' ? 'selected' : ''}>Tenang (Default)</option>
+          <option value="ESSENTIAL" ${st.settings.notificationMode === 'ESSENTIAL' ? 'selected' : ''}>Penting Saja</option>
+          <option value="OFF" ${st.settings.notificationMode === 'OFF' ? 'selected' : ''}>Senyap</option>
+        </select>
+      </label>
+      <label class="small muted full">Auto-Hapus Catatan Lama
+        <select id="setAutoDel">
+          <option value="OFF" ${(st.settings.autoDeletePolicy || 'OFF') === 'OFF' ? 'selected' : ''}>Mati (Simpan Semua)</option>
+          <option value="DAILY" ${st.settings.autoDeletePolicy === 'DAILY' ? 'selected' : ''}>Per Hari (Hapus &gt; 1 Hari)</option>
+          <option value="MONTHLY" ${st.settings.autoDeletePolicy === 'MONTHLY' ? 'selected' : ''}>Per Bulan (Hapus &gt; 30 Hari)</option>
+          <option value="YEARLY" ${st.settings.autoDeletePolicy === 'YEARLY' ? 'selected' : ''}>Per Tahun (Hapus &gt; 1 Tahun)</option>
+        </select>
+      </label>
+      <button type="button" class="btn-accent-sm" id="btnSaveSettings">Simpan</button>
+      <button type="button" class="btn-ghost-sm" id="btnExportCsv">Unduh Excel (CSV)</button>
+      <button type="button" class="btn-ghost-sm" id="btnBackupJson">Simpan Backup (JSON)</button>
+      <button type="button" class="btn-ghost-sm" id="btnRestoreJson">Pulihkan Backup</button>
+      <input type="file" id="restoreJsonFile" accept=".json,application/json" class="hidden">
+      <button type="button" class="btn-ghost-sm full" id="btnResetDemo">Reset Data Contoh</button>
+    </div>
+  `;
+}
+
+// =========================================================================
+// CAR / HANDS-FREE AUDIO BRIEFING (Rule #10: Privacy-Aware TTS)
+// =========================================================================
+function playAudioBriefing() {
+  if (!('speechSynthesis' in window)) {
+    return showToast('Audio briefing not supported on this browser.', false);
+  }
+  const st = getState();
+  const cf = computeCashflowMetrics(st);
+  const pf = computePortfolio(st);
+  const blur = !!st.settings.privacyBlur;
+
+  const text = blur
+    ? `Privacy mode active. Spending pace is ${cf.paceRatio <= 1.05 ? 'on track' : 'above budget'}. ${cf.ccPending > 0 ? 'Credit card bill is pending before date five.' : 'Credit card is paid.'} Portfolio USD status is ${pf.totalPnlUsd >= 0 ? 'positive' : 'negative'}.`
+    : `Safe daily spend today is ${Math.round(cf.safeDailySpend)} Rupiah. Credit card due before date five is ${Math.round(cf.ccPending)} Rupiah. USD to Rupiah is ${st.market.usdidr}. Portfolio real USD profit is ${pf.totalPnlUsd.toFixed(0)} dollars.`;
+
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  window.speechSynthesis.speak(utter);
+  showToast(blur ? '🔊 Playing Privacy-Safe Audio Briefing' : '🔊 Playing Daily Audio Briefing', false);
+}
+
+// =========================================================================
+// AUTO MOBILE WI-FI QR & LIVE LATENCY CHECKER
+// =========================================================================
+let lastMobileUrl = window.location.origin;
+
+async function runWifiAutoCheck() {
+  const diag = $('wifiDiagBox');
+  const qrBox = $('qrBox');
+  const urlText = $('qrUrlText');
+  diag.innerHTML = '<span class="muted">Testing Wi-Fi connection...</span>';
+
+  const t0 = performance.now();
+  try {
+    const res = await fetch('/api/net', { cache: 'no-store' });
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    const data = await res.json();
+    lastMobileUrl = data.mobileUrl || window.location.origin;
+    qrBox.innerHTML = makeQrSvg(lastMobileUrl);
+    urlText.textContent = lastMobileUrl;
+
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const netType = conn && (conn.type || conn.effectiveType) ? ` · Link: ${conn.type || conn.effectiveType}` : '';
+    const extraIps = data.lanIPs && data.lanIPs.length > 1
+      ? `<div class="muted mt6">Other IPs: ${data.lanIPs.slice(1).join(', ')}</div>` : '';
+
+    diag.innerHTML = `
+      <div><span class="badge good">✓ WI-FI OK</span> <strong>Ping: ${ms} ms</strong>${netType}</div>
+      <div class="muted mt6">Online: ${navigator.onLine ? 'Yes' : 'No'} · Host: ${window.location.host}</div>
+      ${extraIps}
+    `;
+  } catch (_) {
+    lastMobileUrl = window.location.origin;
+    qrBox.innerHTML = makeQrSvg(lastMobileUrl);
+    urlText.textContent = lastMobileUrl;
+    diag.innerHTML = `
+      <div><span class="badge warn">OFFLINE / CACHED</span></div>
+      <div class="muted mt6">App is running 100% offline from Service Worker cache. Connect phone &amp; PC to the same Wi-Fi to sync.</div>
+    `;
+  }
+}
+
+// =========================================================================
+// EVENT WIRING
+// =========================================================================
+function bindEvents() {
+  // Bottom Nav (Auto-loads live stock/crypto prices when opening Tabungan while online)
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.activeTab = btn.dataset.tab;
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${ui.activeTab}`));
+      $('mainScroll').scrollTop = 0;
+      renderAll();
+      if (ui.activeTab === 'invest' && navigator.onLine && Date.now() - ui.lastTabInvestSyncAt > 300000) {
+        ui.lastTabInvestSyncAt = Date.now();
+        syncAssetPricesAndAnalyze().then((r) => { if (r.updated > 0) renderAll(); });
+      }
+    });
+  });
+
+  // Top Bar Utilities
+  $('btnNotif').addEventListener('click', () => {
+    $('quickMenu').classList.add('hidden');
+    $('notifTray').classList.toggle('hidden');
+    renderAll();
+  });
+  $('notifTray').addEventListener('click', (e) => {
+    const st = getState();
+    if (e.target.id === 'btnCloseNotif') {
+      $('notifTray').classList.add('hidden');
+      return;
+    }
+    if (e.target.id === 'btnCycleNotifMode') {
+      const modes = ['CALM', 'ESSENTIAL', 'OFF'];
+      st.settings.notificationMode = modes[(modes.indexOf(st.settings.notificationMode) + 1) % modes.length];
+      renderAll();
+      return;
+    }
+    const btn = e.target.closest('[data-notif-act]');
+    if (!btn) return;
+    const act = btn.dataset.notifAct;
+    const id = btn.dataset.notifId;
+
+    if (act === 'notif-pay-cc') {
+      $('notifTray').classList.add('hidden');
+      const payBtn = $('btnPayCC');
+      if (payBtn) payBtn.click();
+    } else if (act === 'notif-snooze') {
+      st.settings.snoozedUntil = st.settings.snoozedUntil || {};
+      st.settings.snoozedUntil[id] = Date.now() + 86400000;
+      renderAll();
+      showToast('Ditunda 1 hari dengan tenang', false);
+    } else if (act === 'notif-dismiss') {
+      st.settings.dismissedIds = st.settings.dismissedIds || [];
+      if (!st.settings.dismissedIds.includes(id)) st.settings.dismissedIds.push(id);
+      renderAll();
+    } else if (act === 'notif-go-macro') {
+      $('notifTray').classList.add('hidden');
+      document.querySelector('.nav-btn[data-tab="macro"]').click();
+    } else if (act === 'notif-go-invest') {
+      $('notifTray').classList.add('hidden');
+      document.querySelector('.nav-btn[data-tab="invest"]').click();
+    }
+  });
+  $('btnMenu').addEventListener('click', () => {
+    $('notifTray').classList.add('hidden');
+    $('quickMenu').classList.toggle('hidden');
+  });
+  $('btnQrConnect').addEventListener('click', () => {
+    $('quickMenu').classList.add('hidden');
+    $('qrModal').classList.remove('hidden');
+    runWifiAutoCheck();
+  });
+  $('btnCloseQr').addEventListener('click', () => $('qrModal').classList.add('hidden'));
+  $('qrModal').addEventListener('click', (e) => {
+    if (e.target.id === 'qrModal') $('qrModal').classList.add('hidden');
+  });
+  $('btnTestWifi').addEventListener('click', runWifiAutoCheck);
+  $('btnCopyUrl').addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(lastMobileUrl).catch(() => {});
+    showToast(`Copied ${lastMobileUrl}`, false);
+  });
+  $('btnAudio').addEventListener('click', playAudioBriefing);
+  $('btnBlur').addEventListener('click', () => {
+    const st = getState();
+    st.settings.privacyBlur = !st.settings.privacyBlur;
+    renderAll();
+  });
+  $('btnLang').addEventListener('click', () => {
+    const st = getState();
+    st.settings.language = st.settings.language === 'ID' ? 'EN' : 'ID';
+    renderAll();
+  });
+  $('btnTheme').addEventListener('click', () => {
+    const st = getState();
+    const order = ['dark', 'light', 'oled'];
+    st.settings.theme = order[(order.indexOf(st.settings.theme) + 1) % order.length];
+    renderAll();
+  });
+
+  // Entry Type Switch
+  $('entryTypeRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    ui.entryType = btn.dataset.type;
+    document.querySelectorAll('#entryTypeRow .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    $('btnToggleMore').classList.toggle('hidden', ui.entryType !== 'OUTFLOW');
+    if (ui.entryType !== 'OUTFLOW') $('moreOptionsBox').classList.add('hidden');
+  });
+
+  // Expandable More Options (Payment / CC / Cicilan / Promo)
+  $('btnToggleMore').addEventListener('click', () => {
+    $('moreOptionsBox').classList.toggle('hidden');
+  });
+  $('payMethodRow').addEventListener('change', (e) => {
+    if (e.target.name === 'payMethod') {
+      $('cicilanRow').classList.toggle('hidden', e.target.value !== 'CREDIT_CARD');
+    }
+  });
+  $('cicilanRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cicilan]');
+    if (!btn) return;
+    ui.cicilan = Number(btn.dataset.cicilan) || 1;
+    document.querySelectorAll('#cicilanRow .mini-chip').forEach((b) => b.classList.toggle('active', b === btn));
+  });
+
+  // Currency Mode Cycle (Rp x1rb -> Rp Penuh -> USD $)
+  $('btnCurrencyMode').addEventListener('click', () => {
+    const st = getState();
+    const modes = ['IDR_X1K', 'IDR_EXACT', 'USD'];
+    st.settings.defaultInputMode = modes[(modes.indexOf(st.settings.defaultInputMode) + 1) % modes.length];
+    updateModeButton();
+    updateNominalPreview();
+    saveState();
+  });
+
+  // Live Nominal Preview & Enter-to-Save
+  $('nominalInput').addEventListener('input', updateNominalPreview);
+  $('nominalInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !$('btnSaveEntry').disabled) $('btnSaveEntry').click();
+  });
+
+  // Save Entry (Optimistic < 4ms)
+  $('btnSaveEntry').addEventListener('click', () => {
+    const parsed = updateNominalPreview();
+    if (!parsed || !parsed.valid) return;
+
+    const st = getState();
+    const payEl = document.querySelector('input[name="payMethod"]:checked');
+    const paymentMethod = ui.entryType === 'OUTFLOW' ? (payEl ? payEl.value : 'CASH') : 'DEBIT';
+    const promoRaw = $('promoSaveInput').value.trim();
+    const promoParsed = promoRaw ? parseSmartInput(promoRaw, st.settings.defaultInputMode, st.market.usdidr) : null;
+
+    pushUndo('Add Entry');
+    const months = paymentMethod === 'CREDIT_CARD' ? ui.cicilan : 1;
+    const perIdr = Math.round(parsed.amount_idr / months);
+    const perUsd = parsed.amount_usd / months;
+
+    for (let i = 0; i < months; i++) {
+      const dt = new Date();
+      if (i > 0) dt.setMonth(dt.getMonth() + i);
+      st.transactions.unshift({
+        id: `tx-${Date.now()}-${i}`,
+        timestamp: dt.toISOString(),
+        type: ui.entryType,
+        input_currency: parsed.currency,
+        amount_idr: perIdr,
+        amount_usd: perUsd,
+        fx_rate_snapshot: st.market.usdidr,
+        category: ui.selectedPreset || '',
+        payment_method: paymentMethod,
+        cc_paid: false,
+        promo_savings_idr: i === 0 && promoParsed && promoParsed.valid ? promoParsed.amount_idr : 0,
+        note: months > 1 ? `Cicilan ${i + 1}/${months}` : ''
+      });
+    }
+
+    $('nominalInput').value = '';
+    $('promoSaveInput').value = '';
+    ui.selectedPreset = '';
+    ui.cicilan = 1;
+    updateNominalPreview();
+    renderAll();
+    showToast(`Saved ${formatIDR(parsed.amount_idr)}`);
+  });
+
+  // Delete Confirmation Modal Events
+  $('btnConfirmCancel').addEventListener('click', () => {
+    ui.pendingConfirmAction = null;
+    $('confirmModal').classList.add('hidden');
+  });
+  $('confirmModal').addEventListener('click', (e) => {
+    if (e.target.id === 'confirmModal') {
+      ui.pendingConfirmAction = null;
+      $('confirmModal').classList.add('hidden');
+    }
+  });
+  $('btnConfirmOk').addEventListener('click', () => {
+    const fn = ui.pendingConfirmAction;
+    ui.pendingConfirmAction = null;
+    $('confirmModal').classList.add('hidden');
+    if (fn) fn();
+  });
+
+  // Quick Nominal Chips (+25rb, +50rb, +100rb, +250rb)
+  $('quickAmtRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-quick-amt]');
+    if (!btn) return;
+    const addK = Number(btn.dataset.quickAmt) || 0;
+    const st = getState();
+    const curRaw = $('nominalInput').value.trim();
+    const mode = st.settings.defaultInputMode;
+    if (mode === 'IDR_EXACT') {
+      const prev = Number(curRaw.replace(/[^0-9.]/g, '')) || 0;
+      $('nominalInput').value = String(prev + addK * 1000);
+    } else if (mode === 'USD') {
+      const prev = Number(curRaw.replace(/[^0-9.]/g, '')) || 0;
+      $('nominalInput').value = String(prev + addK);
+    } else {
+      const prev = Number(curRaw.replace(/[^0-9.]/g, '')) || 0;
+      $('nominalInput').value = String(prev + addK);
+    }
+    updateNominalPreview();
+  });
+
+  // Quick Search Toggle & Live Filter
+  $('btnToggleSearch').addEventListener('click', () => {
+    const wrap = $('txSearchWrap');
+    wrap.classList.toggle('hidden');
+    if (wrap.classList.contains('hidden')) {
+      ui.txSearch = '';
+      $('txSearchInput').value = '';
+      renderAll();
+    } else {
+      $('txSearchInput').focus();
+    }
+  });
+  $('txSearchInput').addEventListener('input', (e) => {
+    ui.txSearch = e.target.value;
+    renderHome(getState(), computeCashflowMetrics(getState()), computePortfolio(getState()));
+  });
+
+  // Transaction Group by Date Toggle
+  $('btnTxGroupDate').addEventListener('click', () => {
+    ui.txGroupByDate = !ui.txGroupByDate;
+    renderAll();
+  });
+
+  // Transaction Filter Chips & Multi-Select Delete
+  $('txFilterRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tx-filter]');
+    if (!btn) return;
+    ui.txFilter = btn.dataset.txFilter;
+    document.querySelectorAll('#txFilterRow .mini-chip').forEach((b) => b.classList.toggle('active', b === btn));
+    renderAll();
+  });
+  $('btnMultiSelect').addEventListener('click', () => {
+    ui.multiSelectMode = !ui.multiSelectMode;
+    ui.selectedTxIds.clear();
+    ui.editingTxId = null;
+    renderAll();
+  });
+  $('btnCancelMulti').addEventListener('click', () => {
+    ui.multiSelectMode = false;
+    ui.selectedTxIds.clear();
+    renderAll();
+  });
+  $('btnSelectAllTx').addEventListener('click', () => {
+    const visible = getFilteredTransactions(getState());
+    if (ui.selectedTxIds.size === visible.length) {
+      ui.selectedTxIds.clear();
+    } else {
+      visible.forEach((tx) => ui.selectedTxIds.add(tx.id));
+    }
+    renderAll();
+  });
+  $('btnDeleteSelectedTx').addEventListener('click', () => {
+    const count = ui.selectedTxIds.size;
+    if (!count) return;
+    askDeleteConfirm(
+      `Hapus ${count} Catatan?`,
+      `Kamu akan menghapus ${count} catatan terpilih sekaligus. Aksi ini masih bisa dibatalkan lewat tombol UNDO selama 3 detik.`,
+      () => {
+        const st = getState();
+        pushUndo(`Hapus ${count} catatan`);
+        st.transactions = st.transactions.filter((tx) => !ui.selectedTxIds.has(tx.id));
+        ui.selectedTxIds.clear();
+        ui.multiSelectMode = false;
+        renderAll();
+        showToast(`${count} catatan dihapus`);
+      }
+    );
+  });
+
+  // Presets (Optional tag chips, focus nominal box)
+  $('presetRow').addEventListener('click', (e) => {
+    if (e.target.id === 'btnAddPreset') {
+      const tag = prompt('New optional preset tag (e.g. Parkir):');
+      if (tag && tag.trim()) {
+        getState().presets.push(tag.trim());
+        renderAll();
+      }
+      return;
+    }
+    const btn = e.target.closest('[data-preset]');
+    if (!btn) return;
+    const val = btn.dataset.preset;
+    ui.selectedPreset = ui.selectedPreset === val ? '' : val;
+    renderHome(getState(), computeCashflowMetrics(getState()), computePortfolio(getState()));
+    updateNominalPreview();
+    $('nominalInput').focus();
+  });
+
+  // Dynamic Dropdown Switch + Live Auto-Lookup while typing Ticker (Online)
+  $('mainScroll').addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'newInvType') {
+      ui.addAssetType = e.target.value;
+      renderAddAssetForm();
+    }
+  });
+  $('mainScroll').addEventListener('input', (e) => {
+    if (!e.target || (e.target.id !== 'newInvName' && e.target.id !== 'newInvUnits')) return;
+    const type = ui.addAssetType;
+    if (type !== 'STOCK_ID' && type !== 'ETF' && type !== 'CRYPTO') return;
+    const hint = $('liveLookupHint');
+    if (!hint) return;
+    if (!navigator.onLine) {
+      hint.textContent = 'Mode Offline — isi modal & harga sekarang secara manual';
+      return;
+    }
+    const sym = ($('newInvName') && $('newInvName').value.trim()) || '';
+    if (sym.length < 2) return;
+    clearTimeout(ui.liveLookupTimer);
+    hint.textContent = `🔍 Mencari harga live ${sym.toUpperCase()}...`;
+    ui.liveLookupTimer = setTimeout(async () => {
+      const res = await lookupLivePrice(type, sym);
+      const curHint = $('liveLookupHint');
+      if (!curHint) return;
+      if (res.ok) {
+        ui.liveLookupPrice = res.price;
+        const curPxEl = $('newInvCurPx');
+        if (curPxEl && !curPxEl.value) curPxEl.value = res.price;
+        const fx = getState().market.usdidr;
+        const pxText = res.currency === 'USD'
+          ? `${formatUSD(res.price)} (${formatIDRShort(res.price * fx)})`
+          : formatIDR(res.price);
+        const rawU = Number($('newInvUnits') && $('newInvUnits').value) || 0;
+        const qty = type === 'STOCK_ID' ? rawU * 100 : rawU;
+        const costEl = $('newInvCost');
+        if (costEl && !costEl.value && qty > 0) {
+          const curr = ($('newInvCostCurr') && $('newInvCostCurr').value) || 'IDR';
+          costEl.value = res.currency === 'USD'
+            ? (curr === 'USD' ? Number((qty * res.price).toFixed(2)) : Math.round(qty * res.price * fx))
+            : Math.round(qty * res.price);
+        }
+        curHint.innerHTML = `<span class="good">✓ Harga live ${escapeHtml(res.symbol)}: <strong>${pxText}</strong></span>`;
+      } else {
+        curHint.textContent = 'Harga live tidak ditemukan — silakan isi modal & harga manual';
+      }
+    }, 550);
+  });
+
+  // Delegated Actions on Main Scroll
+  $('mainScroll').addEventListener('click', (e) => {
+    const st = getState();
+    const target = e.target;
+
+    // Clean Collapsible Toggles (7-Day Chart, Promo Radar, Settings)
+    if (target.id === 'btnToggle7d') {
+      ui.show7dChart = !ui.show7dChart;
+      renderAll();
+      return;
+    }
+    if (target.closest('#btnTogglePromos')) {
+      const box = $('promoRadarList');
+      box.classList.toggle('hidden');
+      $('promoChevron').textContent = box.classList.contains('hidden') ? 'Lihat ▾' : 'Tutup ▴';
+      return;
+    }
+    if (target.closest('#btnToggleSettings')) {
+      ui.showSettings = !ui.showSettings;
+      renderAll();
+      return;
+    }
+
+    // Inline Default Gaji Edit (Auto-recalculates entire budget)
+    if (target.id === 'btnEditGaji') {
+      ui.editingGaji = !ui.editingGaji;
+      renderAll();
+      if (ui.editingGaji && $('quickGajiInput')) $('quickGajiInput').focus();
+      return;
+    }
+    if (target.id === 'btnSaveQuickGaji') {
+      const raw = ($('quickGajiInput').value || '').trim();
+      const parsed = parseSmartInput(raw, 'IDR_X1K', st.market.usdidr, true);
+      if (!parsed.valid) return showToast('Masukkan nominal gaji > 0', false);
+      pushUndo('Ubah Gaji');
+      st.settings.expectedGajiIdr = parsed.amount_idr;
+      st.settings.paydayDate = Math.min(28, Math.max(1, Number($('quickPaydayInput').value) || 25));
+      ui.editingGaji = false;
+      renderAll();
+      showToast(`Gaji default diatur ke ${formatIDRShort(parsed.amount_idr)}`);
+      return;
+    }
+
+    // Quick FX Edit
+    if (target.id === 'btnQuickFx') {
+      const v = Number(prompt('Set USD/IDR rate (works offline):', st.market.usdidr));
+      if (v > 1000) { st.market.usdidr = Math.round(v); renderAll(); }
+      return;
+    }
+
+    // Snooze CC Banner 1 Day
+    if (target.id === 'btnSnoozeCC') {
+      st.settings.snoozedUntil = st.settings.snoozedUntil || {};
+      st.settings.snoozedUntil['cc-due'] = Date.now() + 86400000;
+      renderAll();
+      showToast('Pengingat CC ditunda 1 hari', false);
+      return;
+    }
+
+    // Revert Last CC Payment from Hero Card
+    if (target.id === 'btnRevertLastCC') {
+      const ccPayTx = st.transactions.find((x) => x.id === target.dataset.id) || st.transactions.find((x) => x.type === 'CC_PAY');
+      if (!ccPayTx) return;
+      askDeleteConfirm(
+        'Kembalikan CC ke Belum Bayar?',
+        `Pembayaran CC sebesar ${formatIDR(ccPayTx.amount_idr)} akan dibatalkan, Uang Kas dikembalikan, dan tagihan CC muncul lagi.`,
+        () => revertCCPayment(st, ccPayTx),
+        'Ya, Kembalikan',
+        'btn-accent-sm'
+      );
+      return;
+    }
+
+    // Mark CC Paid with Confirmation Guardrail (Rule #1: Zero Double-Counting + Fully Reversible)
+    if (target.id === 'btnPayCC' || target.id === 'btnBannerPayCC') {
+      const cf = computeCashflowMetrics(st);
+      if (cf.ccPending <= 0) return;
+      askDeleteConfirm(
+        'Tandai Tagihan CC Sudah Bayar?',
+        `Tagihan CC ${formatIDR(cf.ccPending)} akan dicatat lunas & mengurangi Uang Kas. Jika salah pencet, bisa dikembalikan kapan saja lewat tombol "↩ Batal Lunas".`,
+        () => {
+          pushUndo('Bayar CC');
+          const settledIds = [];
+          st.transactions.forEach((tx) => {
+            if (tx.type === 'OUTFLOW' && tx.payment_method === 'CREDIT_CARD' && !tx.cc_paid) {
+              tx.cc_paid = true;
+              settledIds.push(tx.id);
+            }
+          });
+          st.transactions.unshift({
+            id: `ccpay-${Date.now()}`,
+            timestamp: new Date().toISOString(),
+            type: 'CC_PAY',
+            input_currency: 'IDR',
+            amount_idr: cf.ccPending,
+            amount_usd: cf.ccPending / st.market.usdidr,
+            fx_rate_snapshot: st.market.usdidr,
+            category: 'Bayar Tagihan CC',
+            payment_method: 'DEBIT',
+            cc_paid: true,
+            settled_tx_ids: settledIds,
+            promo_savings_idr: 0,
+            note: 'Lunas s/d Tgl 5'
+          });
+          renderAll();
+          showToast(`CC Lunas ${formatIDR(cf.ccPending)}`);
+        },
+        'Ya, Sudah Bayar',
+        'btn-accent-sm'
+      );
+      return;
+    }
+
+    // Transaction Click-Edit-Delete
+    const actEl = target.closest('[data-action]');
+    if (actEl) {
+      const act = actEl.dataset.action;
+      const id = actEl.dataset.id;
+
+      if (act === 'revert-cc-pay') {
+        const ccPayTx = st.transactions.find((x) => x.id === id);
+        if (!ccPayTx) return;
+        askDeleteConfirm(
+          'Kembalikan CC ke Belum Bayar?',
+          `Pembayaran CC ${formatIDR(ccPayTx.amount_idr)} akan dibatalkan & tagihan CC aktif lagi.`,
+          () => revertCCPayment(st, ccPayTx),
+          'Ya, Kembalikan',
+          'btn-accent-sm'
+        );
+      } else if (act === 'toggle-select-tx') {
+        if (ui.selectedTxIds.has(id)) ui.selectedTxIds.delete(id);
+        else ui.selectedTxIds.add(id);
+        renderAll();
+      } else if (act === 'toggle-edit-tx') {
+        ui.editingTxId = ui.editingTxId === id ? null : id;
+        renderAll();
+      } else if (act === 'del-tx') {
+        const idx = st.transactions.findIndex((x) => x.id === id);
+        if (idx >= 0) {
+          const row = st.transactions[idx];
+          askDeleteConfirm(
+            'Hapus Catatan Ini?',
+            `${row.category || t('noPreset')} · ${formatIDR(row.amount_idr)}`,
+            () => {
+              const curIdx = st.transactions.findIndex((x) => x.id === id);
+              if (curIdx >= 0) {
+                pushUndo('Delete');
+                const removed = st.transactions.splice(curIdx, 1)[0];
+                renderAll();
+                showToast(`Dihapus ${formatIDR(removed.amount_idr)}`);
+              }
+            }
+          );
+        }
+      } else if (act === 'save-edit-tx') {
+        const tx = st.transactions.find((x) => x.id === id);
+        if (!tx) return;
+        const val = Number($('editTxAmt').value);
+        if (!(val > 0)) return;
+        pushUndo('Edit');
+        if (tx.input_currency === 'USD') {
+          tx.amount_usd = val;
+          tx.amount_idr = Math.round(val * (tx.fx_rate_snapshot || st.market.usdidr));
+        } else {
+          tx.amount_idr = Math.round(val);
+          tx.amount_usd = val / (tx.fx_rate_snapshot || st.market.usdidr);
+        }
+        tx.category = $('editTxCat').value.trim();
+        tx.payment_method = $('editTxPay').value;
+        ui.editingTxId = null;
+        renderAll();
+        showToast('Updated');
+      } else if (act === 'toggle-edit-inv') {
+        ui.editingInvId = ui.editingInvId === id ? null : id;
+        renderAll();
+      } else if (act === 'del-inv') {
+        const idx = st.investments.findIndex((x) => x.id === id);
+        if (idx >= 0) {
+          const item = st.investments[idx];
+          askDeleteConfirm(
+            'Hapus Aset Ini?',
+            `${item.asset_name} (${item.bank_or_platform || item.asset_type})`,
+            () => {
+              const curIdx = st.investments.findIndex((x) => x.id === id);
+              if (curIdx >= 0) {
+                pushUndo('Delete Asset');
+                const rem = st.investments.splice(curIdx, 1)[0];
+                renderAll();
+                showToast(`Aset ${rem.asset_name} dihapus`);
+              }
+            }
+          );
+        }
+      } else if (act === 'save-edit-inv') {
+        const lot = st.investments.find((x) => x.id === id);
+        if (!lot) return;
+        pushUndo('Update Aset');
+        lot.units = Number($('editInvUnits').value) || lot.units;
+        const rawPx = Number($('editInvPrice').value);
+        const editCurr = ($('editInvCurr') && $('editInvCurr').value) || lot.native_currency || 'IDR';
+        const fx = st.market.usdidr || 16800;
+
+        if (lot.asset_type === 'BANK_DEPOSITO' || lot.asset_type === 'SBN_BOND') {
+          lot.actual_interest_idr = editCurr === 'USD' ? Math.round(rawPx * fx) : Math.round(rawPx);
+        } else if (rawPx > 0) {
+          if (lot.asset_type === 'GOLD') {
+            const idrPerGram = editCurr === 'USD' ? Math.round(rawPx * fx) : Math.round(rawPx);
+            if (st.market.goldMode === 'BUYBACK') st.market.goldBuybackIdr = idrPerGram;
+            else st.market.goldSpotIdr = idrPerGram;
+            lot.current_price_native = idrPerGram;
+          } else if (lot.native_currency === 'USD') {
+            lot.current_price_native = editCurr === 'IDR' ? (rawPx / fx) : rawPx;
+          } else {
+            lot.current_price_native = editCurr === 'USD' ? Math.round(rawPx * fx) : rawPx;
+          }
+        }
+        lot.expected_pa_pct = Number($('editInvPa').value) || 0;
+        ui.editingInvId = null;
+        renderAll();
+        showToast(`Aset diperbarui (${editCurr})`);
+      }
+      return;
+    }
+
+    // Live Auto-Sync Prices & Auto-Analyze All Assets
+    if (target.id === 'btnSyncAssets') {
+      showToast('🔄 Mengambil harga live & analisis...', false);
+      Promise.all([syncLiveFxIfOnline(), syncAssetPricesAndAnalyze()]).then(([, res]) => {
+        renderAll();
+        showToast(res.offline ? 'Mode Offline — pakai harga tersimpan' : `✓ ${res.updated} aset diperbarui & dianalisis`, false);
+      });
+      return;
+    }
+
+    // Invest Tab Controls
+    if (target.id === 'btnGoldMode') {
+      st.market.goldMode = st.market.goldMode === 'SPOT' ? 'BUYBACK' : 'SPOT';
+      renderAll();
+      return;
+    }
+    if (target.id === 'btnEditGold') {
+      const cur = st.market.goldMode === 'BUYBACK' ? st.market.goldBuybackIdr : st.market.goldSpotIdr;
+      const v = Number(prompt(`Set Gold ${st.market.goldMode} IDR/gram:`, cur));
+      if (v > 100000) {
+        if (st.market.goldMode === 'BUYBACK') st.market.goldBuybackIdr = Math.round(v);
+        else st.market.goldSpotIdr = Math.round(v);
+        renderAll();
+      }
+      return;
+    }
+    if (target.closest('#assetFilterRow [data-filter]')) {
+      ui.assetFilter = target.closest('[data-filter]').dataset.filter;
+      document.querySelectorAll('#assetFilterRow .mini-chip').forEach((b) => b.classList.toggle('active', b.dataset.filter === ui.assetFilter));
+      renderAll();
+      return;
+    }
+    if (target.id === 'btnGroupBy') {
+      const order = ['ASSET', 'DATE', 'BANK'];
+      ui.assetGroupMode = order[(order.indexOf(ui.assetGroupMode) + 1) % order.length];
+      renderAll();
+      return;
+    }
+    if (target.id === 'btnCloseAddAsset') {
+      $('addAssetCard').classList.add('hidden');
+      return;
+    }
+    if (target.id === 'btnToggleAddAsset') {
+      const box = $('addAssetCard');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) renderAddAssetForm();
+      return;
+    }
+    if (target.id === 'btnSaveNewAsset') {
+      const type = ui.addAssetType || 'GOLD';
+      const bank = ($('newInvBank') && $('newInvBank').value.trim()) || 'Manual';
+      const rawName = ($('newInvName') && $('newInvName').value.trim()) || '';
+      const rawUnits = Number($('newInvUnits') && $('newInvUnits').value) || 1;
+      const rawCost = Number($('newInvCost') && $('newInvCost').value);
+      const costCurr = ($('newInvCostCurr') && $('newInvCostCurr').value) || 'IDR';
+      const taxPct = $('newInvTax') ? Number($('newInvTax').value) : 0;
+
+      if (!(rawCost > 0)) return showToast('Isi total modal beli > 0', false);
+      if (type !== 'GOLD' && !rawName) return showToast('Isi nama / kode aset dulu', false);
+
+      const fx = st.market.usdidr;
+      const costIdr = costCurr === 'USD' ? Math.round(rawCost * fx) : Math.round(rawCost);
+      const costUsd = costCurr === 'USD' ? rawCost : costIdr / fx;
+      const isUsd = type === 'ETF' || type === 'CRYPTO';
+      // IDX stocks: user enters Lot -> store as shares (lot * 100) so share price matches IDX live quote!
+      const units = type === 'STOCK_ID' ? rawUnits * 100 : (type === 'BANK_DEPOSITO' ? 1 : rawUnits);
+      const displayName = type === 'GOLD'
+        ? `Emas ${rawUnits}g (${bank})`
+        : (type === 'STOCK_ID' ? `${rawName.toUpperCase()} (${rawUnits} lot)` : rawName);
+      const symbol = type === 'GOLD'
+        ? 'XAU'
+        : rawName.trim().split(/\s+/)[0].toUpperCase();
+      const manualCurPx = Number($('newInvCurPx') && $('newInvCurPx').value) || 0;
+      const unitPx = isUsd ? costUsd / units : costIdr / units;
+      const curPx = manualCurPx > 0 ? manualCurPx : (ui.liveLookupPrice > 0 ? ui.liveLookupPrice : unitPx);
+
+      const newLotId = `inv-${Date.now()}`;
+      pushUndo('Tambah Aset');
+      st.investments.unshift({
+        id: newLotId,
+        asset_type: type,
+        asset_symbol: symbol,
+        asset_name: displayName,
+        bank_or_platform: bank,
+        native_currency: isUsd ? 'USD' : 'IDR',
+        units,
+        buy_price_native: unitPx,
+        current_price_native: curPx,
+        actual_interest_idr: 0,
+        expected_pa_pct: Number($('newInvPa') && $('newInvPa').value) || 8,
+        tax_pct: taxPct,
+        buy_fx_rate_usdidr: fx,
+        cost_basis_idr: costIdr,
+        cost_basis_usd: costUsd,
+        buy_date: new Date().toISOString().slice(0, 10),
+        dividends_idr: 0,
+        promo_bonus_idr: 0
+      });
+      $('addAssetCard').classList.add('hidden');
+      renderAll();
+      showToast(`Tersimpan: ${displayName}`);
+      // Auto-fetch live price & analyze right away when online
+      syncAssetPricesAndAnalyze(newLotId).then((res) => {
+        if (res.updated > 0) {
+          renderAll();
+          showToast(`✓ Harga live ${symbol} diperbarui!`, false);
+        }
+      });
+      return;
+    }
+
+    // Macro Tab Controls
+    if (target.closest('[data-spend-tab]')) {
+      ui.spendTab = target.closest('[data-spend-tab]').dataset.spendTab;
+      renderAll();
+      return;
+    }
+    if (target.id === 'btnToggleMacroBudget') {
+      const cf = computeCashflowMetrics(st);
+      const macro = computeMacroAnalysis(st, cf);
+      pushUndo('Budget Ratio');
+      if (st.settings.macroAppliedBackup) {
+        Object.assign(st.settings, st.settings.macroAppliedBackup);
+        st.settings.macroAppliedBackup = null;
+        showToast('Reverted to your custom budget');
+      } else {
+        st.settings.macroAppliedBackup = {
+          needsPct: st.settings.needsPct,
+          lifestylePct: st.settings.lifestylePct,
+          investPct: st.settings.investPct,
+          bufferPct: st.settings.bufferPct
+        };
+        st.settings.needsPct = macro.idealRatios.needs;
+        st.settings.lifestylePct = macro.idealRatios.lifestyle;
+        st.settings.investPct = macro.idealRatios.invest;
+        st.settings.bufferPct = macro.idealRatios.buffer;
+        showToast('Applied Macro-Safe Budget');
+      }
+      renderAll();
+      return;
+    }
+    if (target.id === 'btnSaveSettings') {
+      pushUndo('Simpan Pengaturan');
+      st.settings.paydayDate = Math.min(28, Math.max(1, Number($('setPayday').value) || 25));
+      st.settings.expectedGajiIdr = Math.max(0, Number($('setGaji').value) || 15000000);
+      st.settings.emergencyFloorIdr = Math.max(0, Number($('setFloor').value) || 0);
+      st.settings.notificationMode = $('setNotif').value;
+      st.settings.autoDeletePolicy = $('setAutoDel') ? $('setAutoDel').value : 'OFF';
+      const pruned = applyAutoDeletePolicy();
+      renderAll();
+      showToast(pruned > 0 ? `Tersimpan · ${pruned} catatan lama dihapus otomatis` : 'Pengaturan tersimpan', pruned > 0);
+      return;
+    }
+    if (target.id === 'btnExportCsv') {
+      const rows = [['Date', 'Type', 'Currency', 'IDR', 'USD', 'FX', 'Category', 'Payment', 'Note']];
+      st.transactions.forEach((tx) => rows.push([
+        tx.timestamp, tx.type, tx.input_currency, tx.amount_idr, tx.amount_usd.toFixed(2),
+        tx.fx_rate_snapshot, tx.category || '', tx.payment_method, tx.note || ''
+      ]));
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `cashflow-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast('Exported CSV', false);
+      return;
+    }
+    if (target.id === 'btnBackupJson') {
+      const json = JSON.stringify(st, null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      a.download = `cashflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('Backup JSON diunduh', false);
+      return;
+    }
+    if (target.id === 'btnRestoreJson') {
+      const f = $('restoreJsonFile');
+      if (f) {
+        f.value = '';
+        f.onchange = () => {
+          const file = f.files && f.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              restoreFromBackupJson(String(reader.result || ''));
+              renderAll();
+              showToast('✓ Backup berhasil dipulihkan!');
+            } catch (_) {
+              showToast('File backup tidak valid', false);
+            }
+          };
+          reader.readAsText(file);
+        };
+        f.click();
+      }
+      return;
+    }
+    if (target.id === 'btnResetDemo') {
+      resetAllData();
+      renderAll();
+      showToast('Demo data restored');
+    }
+  });
+
+  // 3-Second Undo Button
+  $('btnUndo').addEventListener('click', () => {
+    const lbl = popUndo();
+    if (lbl) {
+      $('undoToast').classList.add('hidden');
+      renderAll();
+    }
+  });
+
+  // Warm-Resume Auto 1x/Day Refresh (Skipped when offline)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      autoDailySyncIfDue().then((updated) => { if (updated) renderAll(); });
+    }
+  });
+  window.addEventListener('online', () => {
+    applyThemeAndHeader();
+    autoDailySyncIfDue().then((updated) => { if (updated) renderAll(); });
+  });
+  window.addEventListener('offline', applyThemeAndHeader);
+}
+
+// Instant Frame-1 Boot (Runs auto-delete retention quietly before first paint)
+applyAutoDeletePolicy();
+bindEvents();
+renderAll();
+// Post-Frame-1 Auto 1x/Day Market & FX Sync (Silent when offline)
+setTimeout(() => { autoDailySyncIfDue().then((u) => { if (u) renderAll(); }); }, 900);
+
+})();
+</script>
+</body>
+</html>

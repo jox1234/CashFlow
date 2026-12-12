@@ -1,0 +1,8 @@
+# Gradle build caches & local machine paths (keep final Cashflow-FX.apk!)
+Mobile Apps/android-apk/.gradle/
+Mobile Apps/android-apk/app/build/
+Mobile Apps/android-apk/build/
+Mobile Apps/android-apk/local.properties
+*.log
+.DS_Store
+Thumbs.db
